@@ -74,7 +74,7 @@ const NewsletterSubscribeForm = ({
 
       setSubmitState({
         status: "success",
-        message: payload.message || "Thanks, you're subscribed.",
+        message: payload.message || "Thanks, we’ve received your request for email updates.",
       });
       setEmail("");
       setName("");
@@ -95,6 +95,7 @@ const NewsletterSubscribeForm = ({
         autoComplete="name"
         type="text"
         name="name"
+        maxLength={120}
         value={name}
         onChange={(event) => setName(event.target.value)}
         placeholder={namePlaceholder}
@@ -108,6 +109,7 @@ const NewsletterSubscribeForm = ({
         autoComplete="tel"
         type="tel"
         name="phone"
+        maxLength={40}
         value={phone}
         onChange={(event) => setPhone(event.target.value)}
         placeholder={phonePlaceholder}
@@ -121,6 +123,7 @@ const NewsletterSubscribeForm = ({
         autoComplete="email"
         type="email"
         name="email"
+        maxLength={254}
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         placeholder={placeholder}

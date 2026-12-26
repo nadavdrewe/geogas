@@ -54,6 +54,7 @@ const CompetitionEntryForm = ({
         | null;
 
       if (!response.ok || !payload?.ok) {
+        setWebsite("");
         setSubmitState({
           status: "error",
           message: payload?.error ?? "Unable to enter the competition right now.",
@@ -136,7 +137,7 @@ const CompetitionEntryForm = ({
           onChange={(event) => setPhone(event.target.value)}
           autoComplete="tel"
           inputMode="tel"
-          pattern="[0-9+().\-\s]{7,40}"
+          pattern="[0-9+\(\).\-\s]{7,40}"
           maxLength={40}
           disabled={submitState.status === "sending"}
           required

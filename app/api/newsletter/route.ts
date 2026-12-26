@@ -1,3 +1,4 @@
+import { sendBookingEmail } from "@/lib/bookingEmail";
 import { NextResponse } from "next/server";
 import {
   consumeRateLimit,
@@ -107,6 +108,23 @@ export async function POST(request: Request) {
       process.env.LEAD_WEBHOOK_URL;
 
     if (!webhookUrl) {
+      // Request only. A staff member must add the address to the mailing list.
+      const sent = await sendBookingEmail({
+        kind: "newsletter",
+        name,
+        phone,
+        email,
+        source: "home-subscribe-form",
+        service: "Email updates",
+        details: "Request for seasonal boiler and safety emails. Process as a newsletter signup only. No callback or visit requested.",
+        receivedAt: subscription.createdAt,
+      });
+      if (sent) {
+        return NextResponse.json({
+          ok: true,
+          message: "Thanks, we’ve received your request for email updates.",
+        });
+      }
       return NextResponse.json(
         { error: "Subscriptions are temporarily unavailable. Please try again later." },
         { status: 503 }
@@ -131,7 +149,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      message: "Thanks, you're subscribed.",
+      message: "Thanks, we’ve received your request for email updates.",
     });
   } catch {
     return NextResponse.json(

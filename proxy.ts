@@ -21,6 +21,8 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+// The exact admin upload handler authenticates before reading multipart data.
+// Keep its files out of the proxy’s 10 MiB body buffer.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)"],
+  matcher: ["/((?!api/admin/upload$|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)"],
 };

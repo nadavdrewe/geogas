@@ -9,6 +9,7 @@ export type BookingEmail = {
   details?: string;
   source: string;
   receivedAt: string;
+  kind?: "newsletter";
   sourceQuestion?: string;
   sourceAnswer?: string;
 };
@@ -31,8 +32,13 @@ const escapeHtml = (value: string): string =>
 
 const formatValue = (value?: string): string => value?.trim() || "Not provided";
 
+const emailHeading = (booking: BookingEmail) =>
+  booking.kind === "newsletter"
+    ? "Geo Gas newsletter signup request"
+    : "New GEO Gas website booking request";
+
 const asTextLines = (booking: BookingEmail): string[] => [
-  "New GEO Gas website booking request",
+  emailHeading(booking),
   "",
   `Received: ${booking.receivedAt}`,
   `Source: ${booking.source}`,
@@ -65,7 +71,7 @@ const asHtml = (booking: BookingEmail): string => {
        <p><strong>Answer:</strong><br />${escapeHtml(booking.sourceAnswer ?? "").replace(/\n/g, "<br />")}</p>`
     : "";
 
-  return `<h1 style="font-size: 20px;">New GEO Gas website booking request</h1>
+  return `<h1 style="font-size: 20px;">${emailHeading(booking)}</h1>
     <table style="border-collapse: collapse;">
       ${row("Received", booking.receivedAt)}
       ${row("Source", booking.source)}
@@ -124,7 +130,9 @@ export const sendBookingEmail = async (booking: BookingEmail): Promise<boolean> 
     from: `GEO Gas Website <${configuration.user}>`,
     to: configuration.recipient,
     replyTo: booking.email,
-    subject: `New booking: ${booking.name}${booking.service ? ` — ${booking.service}` : ""}`,
+    subject: booking.kind === "newsletter"
+      ? `Newsletter request: ${booking.name}`
+      : `New booking: ${booking.name}${booking.service ? ` — ${booking.service}` : ""}`,
     text: asTextLines(booking).join("\n"),
     html: asHtml(booking),
   });

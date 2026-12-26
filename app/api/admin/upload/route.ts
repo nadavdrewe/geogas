@@ -11,7 +11,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
-const MAX_FILE_SIZE = 50 * 1024 * 1024;
+// Leave space for multipart headers under the 50 MiB reverse proxy limit.
+const MAX_FILE_SIZE = 50_000_000;
 const ALLOWED_EXTENSIONS = new Set([
   ".jpg",
   ".jpeg",
@@ -52,7 +53,7 @@ const sanitizeFileName = (fileName: string): string => {
 const listUploads = async (): Promise<string[]> => {
   try {
     const files = await readdir(UPLOADS_DIR);
-    return files.sort().reverse().map(toPublicPath);
+    return files.filter((name) => ALLOWED_EXTENSIONS.has(path.extname(name).toLowerCase())).sort().reverse().map(toPublicPath);
   } catch {
     return [];
   }
@@ -119,7 +120,7 @@ export async function POST(request: Request) {
 
     await mkdir(UPLOADS_DIR, { recursive: true });
     const buffer = Buffer.from(await upload.arrayBuffer());
-    await writeFile(filePath, buffer);
+    await writeFile(filePath, buffer, { flag: "wx" });
 
     const files = await listUploads();
     return NextResponse.json({

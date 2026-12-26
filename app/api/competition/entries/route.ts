@@ -145,13 +145,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Bots commonly fill this field. Accept without storing so real entrants see
-    // no unnecessary failure message while automated submissions do not reach the draw.
+    // Autofill can populate hidden fields. Never confirm an unsaved entry.
     if (clean(body.website)) {
-      return NextResponse.json({
-        ok: true,
-        message: "Thanks, your competition entry has been received.",
-      });
+      return NextResponse.json(
+        { error: "Your entry was not saved. Please check the form and try again." },
+        { status: 400 }
+      );
     }
 
     const error = validate(body);
