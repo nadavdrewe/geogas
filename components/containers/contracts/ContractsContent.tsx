@@ -29,7 +29,10 @@ const ContractsContent = () => {
 
         <div className="contracts__page-plans-heading" id="contract-plans">
           <h2>Compare plans</h2>
-          <p>Compare benefits alongside the <a href="#contract-exclusions">limits and exclusions</a> before requesting cover.</p>
+          <p>Check what each plan covers before you choose.</p>
+          <a className="gg-text" href="#contract-exclusions">
+            Check limits and exclusions <span aria-hidden="true">↓</span>
+          </a>
         </div>
         <div className="row contracts__page-plans-row">
           {contractsContent.packages.map((pkg) => (

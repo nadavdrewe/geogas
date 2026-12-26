@@ -12,7 +12,7 @@
 }
 :is(#service-options, #service-support, #service-limits, #about-team, #about-cover, #about-reputation, [id^="help-advice-"]) { scroll-margin-top: 30px; }
 
-body:has(.header-two) {
+body:has(.header-two, .gg-header) {
   .detail-list {
     &__tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
     &__tools p { margin: 0; color: #526171; font-size: 14px; line-height: 1.6; }
@@ -34,6 +34,13 @@ body:has(.header-two) {
     &__body li { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
     &__body li i { color: #b32235; }
   }
+  @media (max-width: 575px) {
+    .detail-list__tools { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .detail-list summary { padding: 14px; gap: 12px; min-height: 50px; }
+    .detail-list__body { padding: 0 14px 14px; }
+  }
+}
+body:has(.header-two) {
   .services__two.section-padding-three {
     .services__two-item--home { min-height: 320px; padding: 24px; }
     .services__two-item-footer > a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -133,9 +140,6 @@ body:has(.header-two) {
     .contracts__page .contracts__page-brochure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 575px) {
-    .detail-list__tools { align-items: flex-start; flex-direction: column; gap: 8px; }
-    .detail-list summary { padding: 16px; gap: 12px; }
-    .detail-list__body { padding: 0 16px 16px; }
     .section-links { padding: 16px; }
     .section-links ul { display: grid; grid-template-columns: 1fr; }
     .section-links a { width: 100%; justify-content: space-between; }

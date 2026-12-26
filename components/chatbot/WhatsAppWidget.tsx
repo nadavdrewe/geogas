@@ -20,9 +20,11 @@ const WhatsAppWidget = () => {
     if (isOpen) closeRef.current?.focus();
   }, [isOpen]);
 
-  // Leave the service links and contact controls clear on narrow screens.
+  // Keep the floating trigger clear of forms, reading controls and footer links.
   useEffect(() => {
-    const sections = document.querySelectorAll("#service-options, .gg-enquiry, [data-comic]");
+    const sections = document.querySelectorAll(
+      "#service-options, .gg-enquiry, .gg-assistant, .gg-foot, .detail-list, [data-comic]",
+    );
     if (!sections.length) {
       setOverlaps(false);
       return;
@@ -90,7 +92,7 @@ const WhatsAppWidget = () => {
                 <div className="whatsapp-widget__panel-brand">
                   <span className="whatsapp-widget__brand" aria-hidden="true">
                     <Image
-                      src="/img/geologodark.png"
+                      src="/img/geologowhite.png"
                       alt=""
                       width={277}
                       height={115}

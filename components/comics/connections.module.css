@@ -42,6 +42,10 @@
   color: #ae1421;
 }
 .heading a,
+.help a {
+  min-height: 44px;
+}
+.heading a,
 .help a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;

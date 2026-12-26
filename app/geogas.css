@@ -972,9 +972,32 @@ body:has(.gg-header) [data-aos] {
   margin-bottom: 8px;
 }
 body:has(.gg-header) .whatsapp-widget {
+  inset-inline-start: auto;
   right: 18px;
-  bottom: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  /* Only the visible controls should intercept taps, even with the panel open. */
+  pointer-events: none;
   z-index: 1001;
+}
+body:has(.gg-header) .whatsapp-widget > :is(button, .whatsapp-widget__panel) {
+  pointer-events: auto;
+}
+body:has(.gg-header) .whatsapp-widget__panel {
+  max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+body:has(.gg-header) .whatsapp-widget__close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+body:has(.gg-header) .whatsapp-widget__cta {
+  min-height: 46px;
+  background: #107850;
+}
+body:has(.gg-header) .whatsapp-widget__cta:hover {
+  background: #095d3d;
 }
 body:has(.gg-header) .whatsapp-widget .whatsapp-widget__trigger {
   border-radius: 50%;
@@ -1193,8 +1216,8 @@ body:has(.gg-header) .whatsapp-widget__label {
   .gg-strip .gg-wrap {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 17px;
-    padding: 20px 0;
+    gap: 0 17px;
+    padding: 8px 0;
   }
   .gg-pair {
     gap: 4vw;
@@ -1204,8 +1227,62 @@ body:has(.gg-header) .whatsapp-widget__label {
     padding: 14px 17px;
     font-size: 15px;
   }
-  .gg-bar .gg-wrap {
-    min-height: 36px;
+  .gg-bar a,
+  .gg-strip a,
+  .gg-drawer > a,
+  .gg-feedback a,
+  a.gg-text,
+  .site-search__filters a,
+  .contracts__page-viewer-link {
+    min-height: 44px;
+  }
+  .gg-notice a,
+  .gg-end div > a,
+  .gg-promo a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 6px;
+  }
+  .gg-notice a {
+    margin-block: -8px;
+  }
+  .gg-tools button {
+    width: 44px;
+  }
+  .gg-drawer > a:not(.gg-mobile-visit),
+  .contracts__page-viewer-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gg-foot a:not(.gg-brand) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    min-width: 44px;
+    margin: 0;
+    padding-block: 6px;
+  }
+  .gg-foot h2 {
+    margin-bottom: 8px;
+  }
+  .gg-assistant .chatbot__section :is(input, select, textarea) {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .gg-assistant .chatbot__form input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+  .gg-assistant .chatbot__section button {
+    min-height: 44px;
+  }
+  .gg-assistant .chatbot__section .container {
+    padding-inline: 0;
+  }
+  .gg-assistant .chatbot__shell > * {
+    min-width: 0;
   }
 }
 @media (max-width: 800px) {
@@ -1309,7 +1386,7 @@ body:has(.gg-header) .whatsapp-widget__label {
     margin-left: 2px;
   }
   .gg-strip .gg-wrap {
-    gap: 15px 8px;
+    gap: 0 8px;
   }
   .gg-strip :is(a, span) {
     gap: 7px;
@@ -1363,7 +1440,8 @@ body:has(.gg-header) .whatsapp-widget__label {
     flex-direction: column;
     align-items: start;
     font-size: 15px;
-    gap: 12px;
+    gap: 4px;
+    padding-block: 18px;
   }
   .gg-updates form.newsletter-subscribe-form {
     display: grid;
@@ -1382,8 +1460,23 @@ body:has(.gg-header) .whatsapp-widget__label {
   .gg-site .gg-assistant details {
     padding: 0 14px;
   }
-  .gg-assistant .container {
+  .gg-assistant .chatbot__section .chatbot__shell {
     padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .gg-assistant .chatbot__conversation {
+    padding: 0;
+    border: 0;
+  }
+  .gg-assistant .chatbot__heading h2 {
+    text-transform: none;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .gg-assistant .chatbot__message {
+    overflow-wrap: anywhere;
   }
   .gg-assistant summary,
   .gg-updates summary,
@@ -1398,7 +1491,10 @@ body:has(.gg-header) .whatsapp-widget__label {
   }
   body:has(.gg-header) .whatsapp-widget {
     right: 10px;
-    bottom: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  body:has(.gg-header) .whatsapp-widget__panel {
+    max-height: calc(100dvh - 76px - env(safe-area-inset-bottom));
   }
   body:has(.gg-header) .whatsapp-widget .whatsapp-widget__trigger {
     height: 46px;

@@ -211,7 +211,8 @@ export default function HeaderTwo() {
                 id="gg-query"
                 name="q"
                 type="search"
-                placeholder="Try boiler repair or pricing"
+                placeholder="Boiler repair"
+                enterKeyHint="search"
                 required
                 maxLength={100}
               />

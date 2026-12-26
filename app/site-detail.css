@@ -717,7 +717,7 @@ body:has(.gg-header) .gg-trades button:focus-visible {
 }
 .gg-rate-finder .gg-rates .gg-text {
   margin-top: 17px;
-  min-height: 38px;
+  min-height: 44px;
 }
 @media (max-width: 1000px) {
   .gg-trades button {
@@ -790,7 +790,7 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   font-size: 15px;
 }
 .gg-content .gg-facts .gg-text {
-  min-height: 38px;
+  min-height: 44px;
 }
 .gg-content .gg-detail .gg-actions .gg-btn {
   background: var(--gold);
@@ -1284,6 +1284,23 @@ body:has(.gg-header) .competition-page__hero {
   .gg-content .container,
   .gg-site .contracts__page > .container {
     width: 91%;
+  }
+}
+@media (max-width: 1040px) {
+  :is(.gg-title, .gg-detail) nav[aria-label="Breadcrumb"] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    margin-block: -10px;
+  }
+  .gg-site .site-search__item h3 a {
+    display: block;
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+  .gg-detail nav[aria-label="Breadcrumb"] {
+    align-items: center;
   }
 }
 @media (max-width: 800px) {
