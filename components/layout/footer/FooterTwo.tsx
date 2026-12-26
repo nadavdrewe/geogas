@@ -40,6 +40,7 @@ export default function FooterTwo() {
                 {l.label}
               </Link>
             ))}
+            <Link href="/#home-reviews">Read or leave a review</Link>
             <Link href="/faq">FAQs</Link>
             <Link href="/help-and-advice">Help &amp; advice</Link>
             <Link href="/comics">Everyday Heroes comics</Link>
@@ -62,12 +63,10 @@ export default function FooterTwo() {
             </a>
             <Link
               href="/#assistant"
-              onClick={() => {
-                const panel =
-                  document.querySelector<HTMLDetailsElement>(
-                    "#assistant details",
-                  );
-                if (panel) panel.open = true;
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                window.dispatchEvent(new Event("geogas:assistant"));
               }}
             >
               Ask our online assistant

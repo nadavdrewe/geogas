@@ -121,6 +121,25 @@ for (const url of locations) {
   assert.equal(url.origin, canonicalSite, "Mixed sitemap hosts");
   const filename = (route === "/" ? "index" : route.slice(1)) + ".html";
   const html = fs.readFileSync(path.join(root, filename), "utf8");
+  assert.equal(
+    html.match(/class="gg-assist-trigger"/g)?.length,
+    1,
+    route + " needs a single assistant",
+  );
+  assert.ok(
+    html.includes('class="whatsapp-widget__trigger"'),
+    route + " needs WhatsApp",
+  );
+  if (["/", "/contracts", "/about", "/gas-engineer-london"].includes(route)) {
+    for (const link of [
+      "search.google.com/local/writereview?",
+      "checkatrade.com/give-feedback/",
+      "trustpilot.com/evaluate/",
+      "facebook.com/GeoGasServices/reviews/",
+      "hamuch.com/69508/",
+    ])
+      assert.ok(html.includes(link), route + " missing " + link);
+  }
   const links = new Set();
   for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
     const target = new URL(href, url);

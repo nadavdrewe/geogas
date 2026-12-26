@@ -1,0 +1,27 @@
+// Available without a network round trip. See SGN's smell-gas advice and
+// NHS carbon monoxide poisoning guidance for England.
+export const gasEmergencyAdvice =
+  "Get everyone outside immediately. Avoid flames and electrical switches. Use a phone only once outside. Call the National Gas Emergency Service on 0800 111 999 from a safe place. Stay out until told it’s safe. For immediate danger, breathing difficulty, confusion or collapse call 999. If you think you’ve been exposed to carbon monoxide, seek urgent medical advice via NHS 111.";
+
+export function gasEmergency(input: string) {
+  const t = input.toLowerCase().replace(/[^a-z0-9]+/g, " ");
+  if (
+    /\b(?:gas (?:is )?(?:leak|smell|escap|hiss|emergency)|leak\w* (?:of )?gas|(?:smell|sniff|odour|odor|hiss)\w* .{0,45}gas\b|gas\b.{0,32}(?:smell|odour|odor|hissing|leaking)|rotten eggs?|boiler fumes|fumes from|gas left on|left .{0,20}gas on|alarm going off|monoxide poisoning)/.test(
+      t,
+    )
+  )
+    return true;
+  const co =
+    /\b(?:carbon monoxide|co alarm|co detector|co leak|co poisoning|co monitor)\b/.test(
+      t,
+    );
+  if (!co) return false;
+  return (
+    /\b(?:beep|chirp|ring|sound|flash|trigger|activat|went off|goes off|going off|gone off|alert|suspect|expos|symptom|dizz|headache|sick|unwell|leak|poison|help|urgent)/.test(
+      t,
+    ) ||
+    !/\b(?:buy|sell|price|cost|how much|install|fit|supply|supplie|quote|purchase)\b/.test(
+      t,
+    )
+  );
+}

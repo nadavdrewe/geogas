@@ -1,3 +1,4 @@
+import Reviews from "@/components/site/Reviews";
 import CrewArt from "@/components/site/CrewArt";
 import type { Metadata } from "next";
 import Link from "@/components/site/SiteLink";
@@ -223,6 +224,7 @@ export default async function London() {
             so we can check coverage.
           </p>
         </section>
+        <Reviews id="london-reviews" />
         <section className="gg-muted" id="gas-supplier">
           <div className="gg-wrap gg-section gg-pair">
             <div>

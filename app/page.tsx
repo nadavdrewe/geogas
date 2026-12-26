@@ -1,3 +1,4 @@
+import Reviews from "@/components/site/Reviews";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/site/SiteLink";
@@ -164,21 +165,14 @@ export default async function Home() {
             </div>
           </div>
         </section>
+        <Reviews />
         <section className="gg-wrap gg-section gg-pair" id="home-faq">
-          <div id="home-reviews">
+          <div>
             <span className="gg-label">Before you book</span>
             <h2>Common questions</h2>
             <Link className="gg-text" href="/faq">
               View all FAQs <ArrowRight size={18} />
             </Link>
-            <div className="gg-feedback">
-              Read customer reviews
-              {content.global.reviewPlatforms.slice(0, 2).map((item) => (
-                <a key={item.name} href={item.href}>
-                  {item.name} <ArrowUpRight size={15} />
-                </a>
-              ))}
-            </div>
           </div>
           <div className="gg-faq">
             <details>

@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { PricingCategory } from "@/data/siteContent";
+import { needsConfirmation } from "@/lib/pricingHours";
 import { requestPath } from "./jobs";
 
 export function trade(title: string) {
@@ -21,14 +22,6 @@ export function trade(title: string) {
   if (/drains/i.test(title))
     return { label: title, Icon: Waves, job: "drains" };
   return { label: title, Icon: Wrench, job: "" };
-}
-
-export function needsConfirmation(category: PricingCategory) {
-  return (
-    trade(category.title).job === "plumbing" &&
-    category.rates.some((r) => r.period === "12am - 6am") &&
-    !category.rates.some((r) => r.period.startsWith("6am"))
-  );
 }
 
 export default function RateFinder({

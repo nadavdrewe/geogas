@@ -1,3 +1,4 @@
+import Reviews from "@/components/site/Reviews";
 import { sectionMetadata } from "@/lib/seo/sectionMetadata";
 import ProfileAnchor from "@/components/comics/ProfileAnchor";
 import { issues, issuePath } from "@/lib/comics";
@@ -117,25 +118,7 @@ export default async function Page() {
           })}
         </div>
       </section>
-      <section className="gg-muted" id="about-reputation">
-        <div className="gg-wrap gg-section gg-pair">
-          <div>
-            <span className="gg-label">Customer feedback</span>
-            <h2>Read our reviews</h2>
-            <p>
-              See what customers have said about our visits, repairs and
-              service.
-            </p>
-          </div>
-          <div className="gg-area">
-            {content.global.reviewPlatforms.map((item) => (
-              <a key={item.name} href={item.href}>
-                {item.name} ↗
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Reviews id="about-reputation" />
       <ComicStripSection />
       <div className="gg-work">
         <Blog />

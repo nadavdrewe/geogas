@@ -1,8 +1,30 @@
 "use client";
 import { signal } from "@/components/site/Signals";
 
+import { usePathname } from "next/navigation";
+import {
+  Copy,
+  Check,
+  X,
+  ArrowUp,
+  Phone,
+  RotateCcw,
+  Square,
+  ArrowUpRight,
+  Zap,
+} from "lucide-react";
+import { gasEmergency, gasEmergencyAdvice } from "@/lib/gasEmergency";
+import { requestPath } from "@/components/site/jobs";
+import styles from "./assistant.module.css";
 import Link from "@/components/site/SiteLink";
-import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ChangeEvent,
+  FormEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 
 type ChatRole = "user" | "assistant";
@@ -16,7 +38,7 @@ type ChatMessage = {
   sourceKinds?: ChatSourceKind[];
   confidence?: "low" | "medium" | "high";
   isTyping?: boolean;
-  createdAt: number;
+  sequence: number;
 };
 
 type ChatbotStreamChunkEvent = {
@@ -38,9 +60,7 @@ type ChatbotStreamErrorEvent = {
 };
 
 type ChatbotStreamEvent =
-  | ChatbotStreamChunkEvent
-  | ChatbotStreamFinalEvent
-  | ChatbotStreamErrorEvent;
+  ChatbotStreamChunkEvent | ChatbotStreamFinalEvent | ChatbotStreamErrorEvent;
 
 type LeadFormState = {
   name: string;
@@ -51,89 +71,40 @@ type LeadFormState = {
   note: string;
 };
 
-const THREAD_STORAGE_KEY = "geogas-chat-thread-v1";
-
-const formatMessage = (text: string): string[] => {
-  return text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
-};
-
-const formatMessageTime = (timestamp: number): string => {
-  if (!Number.isFinite(timestamp) || timestamp <= 0) {
-    return "Now";
-  }
-
-  const date = new Date(timestamp);
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  return `${hours}:${minutes}`;
-};
-
-const sanitizeStoredMessages = (value: unknown): ChatMessage[] => {
-  if (!Array.isArray(value)) return [];
-
-  return value.reduce<ChatMessage[]>((acc, item) => {
-    const role: ChatRole = item?.role === "assistant" ? "assistant" : "user";
-    const text = typeof item?.text === "string" ? item.text : "";
-    if (!text.trim()) return acc;
-
-    const createdAt =
-      typeof item?.createdAt === "number" && Number.isFinite(new Date(item.createdAt).getTime())
-        ? item.createdAt
-        : Date.now();
-
-    const sources = Array.isArray(item?.sources)
-      ? item.sources.filter(
-          (source: unknown): source is string => typeof source === "string"
-        )
-      : undefined;
-
-    const sourceKinds = Array.isArray(item?.sourceKinds)
-      ? item.sourceKinds.filter(
-          (kind: unknown): kind is ChatSourceKind =>
-            kind === "pricing" ||
-            kind === "brochure" ||
-            kind === "contracts" ||
-            kind === "seo"
-        )
-      : undefined;
-
-    const confidence =
-      item?.confidence === "high" ||
-      item?.confidence === "medium" ||
-      item?.confidence === "low"
-        ? item.confidence
-        : undefined;
-
-    acc.push({
-      id:
-        typeof item?.id === "string" && item.id
-          ? item.id
-          : `${role}-${createdAt}`,
-      role,
-      text,
-      sources,
-      sourceKinds,
-      confidence,
-      createdAt,
-    });
-
-    return acc;
-  }, []);
-};
-
-const GeoChatbotSection = () => {
+const topics = [
+  ["Boiler service", "How much does a boiler service cost?"],
+  ["Urgent repairs", "How do I arrange an urgent call-out?"],
+  ["Landlord checks", "What does a landlord CP12 check cost?"],
+  ["Home cover", "Compare GEO Starter and GEO Complete cover."],
+  ["Areas we cover", "Which areas do you cover and when can I call?"],
+  ["Call-out prices", "What are your call-out rates?"],
+];
+function sourceName(path: string) {
+  if (path === "/#home-reviews") return "Customer reviews";
+  if (path === "/gas-supplier-london") return "Find my gas supplier";
+  if (path === "/contracts") return "Home cover";
+  if (path === "/contact") return "Contact the team";
+  return path
+    .slice(1)
+    .replaceAll("-", " ")
+    .replace(/^./, (c) => c.toUpperCase());
+}
+export default function GeoChatbotSection() {
+  return usePathname().startsWith("/admin") ? null : <ChatDialog />;
+}
+function ChatDialog() {
   const { content } = useSiteContent();
   const chatbotContent = content.chatbot;
-  const initialMessageText = chatbotContent.initialMessage;
-
+  const page = usePathname().slice(1);
+  const panel = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const initialMessageText =
+    "Hi, I’m Geo, the Geo Gas AI assistant. What can I help you with today?";
   const initialMessage: ChatMessage = {
     id: "initial-assistant",
     role: "assistant",
     text: initialMessageText,
-    createdAt: 0,
+    sequence: 0,
   };
 
   const defaultLeadForm = useMemo<LeadFormState>(
@@ -142,101 +113,81 @@ const GeoChatbotSection = () => {
       email: "",
       phone: "",
       postcode: "",
-      service: chatbotContent.defaultService,
+      service: "",
       note: "",
     }),
-    [chatbotContent.defaultService]
+    [],
   );
 
-  const [messages, setMessages] = useState<ChatMessage[]>(() => [initialMessage]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    initialMessage,
+  ]);
   const [inputValue, setInputValue] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [suggestions, setSuggestions] = useState<string[]>(
-    chatbotContent.quickPrompts
-  );
-  const [selectedFaqPrompt, setSelectedFaqPrompt] = useState<string>(
-    chatbotContent.faqShortcuts[0]?.prompt ?? ""
-  );
+  const [suggestions, setSuggestions] = useState<string[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [leadForm, setLeadForm] = useState<LeadFormState>(defaultLeadForm);
   const [leadStatus, setLeadStatus] = useState<"idle" | "sending" | "success">(
-    "idle"
+    "idle",
   );
   const [leadError, setLeadError] = useState<string | null>(null);
-  const [showQuickTools, setShowQuickTools] = useState(false);
+
   const [showLeadForm, setShowLeadForm] = useState(false);
   const messagesRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    setMessages((currentMessages) => {
-      const currentInitialMessage = currentMessages[0];
-      const isUntouchedConversation =
-        currentMessages.length === 1 &&
-        currentInitialMessage?.id === "initial-assistant" &&
-        currentInitialMessage.createdAt === 0;
-
-      if (
-        isUntouchedConversation &&
-        currentInitialMessage?.text !== initialMessageText
-      ) {
-        return [
-          {
-            id: "initial-assistant",
-            role: "assistant",
-            text: initialMessageText,
-            createdAt: 0,
-          },
-        ];
-      }
-
-      return currentMessages;
-    });
-  }, [initialMessageText]);
-
-  useEffect(() => {
-    if (leadStatus === "idle") {
-      setLeadForm(defaultLeadForm);
+    const dialog = panel.current;
+    function show() {
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      setOpen(true);
     }
-  }, [defaultLeadForm, leadStatus]);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(THREAD_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as {
-        messages?: unknown;
-        suggestions?: string[];
-      };
-      const safeMessages = sanitizeStoredMessages(parsed.messages);
-      if (safeMessages.length > 0) {
-        setMessages(safeMessages);
-      }
-      if (parsed.suggestions && parsed.suggestions.length > 0) {
-        setSuggestions(parsed.suggestions.slice(0, 4));
-      }
-    } catch {
-      window.localStorage.removeItem(THREAD_STORAGE_KEY);
+    function reveal() {
+      if (location.hash === "#assistant") show();
     }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    window.addEventListener("geogas:assistant", show);
+    return () => {
+      window.removeEventListener("hashchange", reveal);
+      window.removeEventListener("geogas:assistant", show);
+      abortRef.current?.abort();
+    };
   }, []);
-
   useEffect(() => {
-    window.localStorage.setItem(
-      THREAD_STORAGE_KEY,
-      JSON.stringify({ messages, suggestions })
-    );
-  }, [messages, suggestions]);
-
+    const viewport = window.visualViewport;
+    if (!open || !viewport) return;
+    function fit() {
+      const d = panel.current;
+      if (!d || !viewport) return;
+      d.style.setProperty("--vh", viewport.height + "px");
+      d.style.setProperty("--vy", viewport.offsetTop + "px");
+    }
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+    };
+  }, [open]);
   useEffect(() => {
     const node = messagesRef.current;
-    if (!node) return;
-    node.scrollTop = node.scrollHeight;
-  }, [messages]);
+    if (node && open)
+      node.scrollTop = showLeadForm
+        ? 0
+        : Math.min(
+            node.scrollHeight,
+            (node.querySelector<HTMLElement>('[role="log"] > div:last-child')
+              ?.offsetTop ?? node.scrollHeight) - 12,
+          );
+  }, [messages, open, showLeadForm, isSending, leadStatus]);
 
   const canSend = useMemo(
     () => inputValue.trim().length > 0 && !isSending,
-    [inputValue, isSending]
+    [inputValue, isSending],
   );
 
   const lastAssistantMessage = useMemo(() => {
@@ -246,28 +197,19 @@ const GeoChatbotSection = () => {
         (message) =>
           message.role === "assistant" &&
           !message.isTyping &&
-          message.text.trim().length > 0
+          message.text.trim().length > 0,
       );
   }, [messages]);
 
   const lastUserMessage = useMemo(() => {
     return [...messages]
       .reverse()
-      .find((message) => message.role === "user" && message.text.trim().length > 0);
+      .find(
+        (message) => message.role === "user" && message.text.trim().length > 0,
+      );
   }, [messages]);
 
-  const showLeadCapture = useMemo(() => {
-    if (!lastAssistantMessage || !lastUserMessage) return false;
-
-    const hasPricingSource = lastAssistantMessage.sourceKinds?.includes("pricing");
-    const looksLikePricingAnswer =
-      /£|\b(price|pricing|cost|quote|rate|vat|call[- ]?out)\b/i.test(
-        lastAssistantMessage.text
-      );
-
-    return Boolean(hasPricingSource || looksLikePricingAnswer);
-  }, [lastAssistantMessage, lastUserMessage]);
-
+  const danger = lastAssistantMessage?.text === gasEmergencyAdvice;
   const updateAssistantMessage = (
     messageId: string,
     patch: Partial<
@@ -275,18 +217,18 @@ const GeoChatbotSection = () => {
         ChatMessage,
         "text" | "sources" | "isTyping" | "confidence" | "sourceKinds"
       >
-    >
+    >,
   ) => {
     setMessages((prev) =>
       prev.map((message) =>
-        message.id === messageId ? { ...message, ...patch } : message
-      )
+        message.id === messageId ? { ...message, ...patch } : message,
+      ),
     );
   };
 
   const processStreamLine = (
     line: string,
-    assistantId: string
+    assistantId: string,
   ): { done: boolean } => {
     const event = JSON.parse(line) as ChatbotStreamEvent;
 
@@ -299,8 +241,8 @@ const GeoChatbotSection = () => {
                 text: `${message.text}${event.delta}`,
                 isTyping: true,
               }
-            : message
-        )
+            : message,
+        ),
       );
       return { done: false };
     }
@@ -312,9 +254,7 @@ const GeoChatbotSection = () => {
         confidence: event.confidence,
         sourceKinds: event.sourceKinds,
       });
-      if (event.suggestions?.length) {
-        setSuggestions(event.suggestions.slice(0, 4));
-      }
+      setSuggestions(event.suggestions.slice(0, 2));
       return { done: true };
     }
 
@@ -327,27 +267,46 @@ const GeoChatbotSection = () => {
 
   const sendMessage = async (rawText?: string) => {
     const text = (rawText ?? inputValue).trim();
-    if (!text || isSending) return;
+    if (!text || isSending || abortRef.current) return;
+    if (gasEmergency(text) || danger) {
+      const now = messages.length;
+      setMessages((prev) => [
+        ...prev,
+        { id: "q" + now, role: "user", text, sequence: now },
+        {
+          id: "s" + now,
+          role: "assistant",
+          text: gasEmergencyAdvice,
+          sequence: now,
+        },
+      ]);
+      setInputValue("");
+      setSuggestions([]);
+      setError(null);
+      return;
+    }
 
     const history = messages
-      .filter((message) => message.text.trim().length > 0)
+      .filter(
+        (message) => message.sequence > 0 && message.text.trim().length > 0,
+      )
       .slice(-8)
       .map((message) => ({ role: message.role, text: message.text }));
 
     const userMessage: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${messages.length}`,
       role: "user",
       text,
-      createdAt: Date.now(),
+      sequence: messages.length,
     };
 
-    const assistantId = `assistant-${Date.now()}-stream`;
+    const assistantId = `assistant-${messages.length}-stream`;
     const assistantPlaceholder: ChatMessage = {
       id: assistantId,
       role: "assistant",
       text: "",
       isTyping: true,
-      createdAt: Date.now(),
+      sequence: messages.length,
     };
 
     const abortController = new AbortController();
@@ -359,7 +318,7 @@ const GeoChatbotSection = () => {
     setLeadStatus("idle");
     setLeadError(null);
     setShowLeadForm(false);
-    setShowQuickTools(false);
+
     setIsSending(true);
 
     try {
@@ -368,13 +327,12 @@ const GeoChatbotSection = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ message: text, history }),
+        body: JSON.stringify({ message: text, history, page }),
         signal: abortController.signal,
       });
 
       if (!response.ok) {
-        const payload = (await response.json()) as { error?: string };
-        throw new Error(payload.error || "Unable to process chatbot request.");
+        throw new Error(String(response.status));
       }
 
       if (!response.body) {
@@ -413,7 +371,7 @@ const GeoChatbotSection = () => {
       }
 
       if (!hasFinal) {
-        updateAssistantMessage(assistantId, { isTyping: false });
+        throw new Error("Interrupted");
       }
     } catch (sendError) {
       const aborted = abortController.signal.aborted;
@@ -425,12 +383,11 @@ const GeoChatbotSection = () => {
           : "I hit an error while responding. Please try again.",
       });
 
+      setSuggestions([]);
       setError(
-        aborted
-          ? null
-          : sendError instanceof Error
-            ? sendError.message
-            : "Chatbot request failed."
+        !aborted && sendError instanceof Error && sendError.message === "429"
+          ? "Chat limit reached. Please try later or call our team."
+          : null,
       );
     } finally {
       setIsSending(false);
@@ -445,21 +402,24 @@ const GeoChatbotSection = () => {
   const clearConversation = () => {
     if (isSending) return;
     setMessages([initialMessage]);
-    setSuggestions(chatbotContent.quickPrompts);
-    setSelectedFaqPrompt(chatbotContent.faqShortcuts[0]?.prompt ?? "");
+    setSuggestions([]);
+    setInputValue("");
     setError(null);
     setCopiedId(null);
     setLeadForm(defaultLeadForm);
     setLeadStatus("idle");
     setLeadError(null);
     setShowLeadForm(false);
-    setShowQuickTools(false);
-    window.localStorage.removeItem(THREAD_STORAGE_KEY);
   };
 
   const copyMessage = async (message: ChatMessage) => {
     if (!message.text.trim()) return;
-    await navigator.clipboard.writeText(message.text);
+    try {
+      await navigator.clipboard.writeText(message.text);
+    } catch {
+      setError("Select the text to copy it.");
+      return;
+    }
     setCopiedId(message.id);
     window.setTimeout(() => {
       setCopiedId((current) => (current === message.id ? null : current));
@@ -468,7 +428,9 @@ const GeoChatbotSection = () => {
 
   const updateLeadField =
     (field: keyof LeadFormState) =>
-    (event: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement>) => {
+    (
+      event: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement>,
+    ) => {
       const value = event.target.value;
       setLeadForm((prev) => ({ ...prev, [field]: value }));
     };
@@ -512,12 +474,10 @@ const GeoChatbotSection = () => {
       signal("assistant_accepted");
       setLeadStatus("success");
       setLeadForm(defaultLeadForm);
-    } catch (submitError) {
+    } catch {
       setLeadStatus("idle");
       setLeadError(
-        submitError instanceof Error
-          ? submitError.message
-          : "Unable to submit lead right now."
+        "We couldn’t confirm your request. Please check your details or call us.",
       );
     }
   };
@@ -527,297 +487,299 @@ const GeoChatbotSection = () => {
     void sendMessage();
   };
 
-  const askSelectedTopic = () => {
-    if (!selectedFaqPrompt || isSending) return;
-    void sendMessage(selectedFaqPrompt);
-  };
-
+  const close = () => panel.current?.close();
   return (
-    <section className="chatbot__section section-padding pt-0" aria-labelledby="chatbot-heading">
-      <div className="container">
-        <div className="chatbot__shell">
-          <div className="chatbot__intro">
-            <div className="chatbot__heading">
-              <span>{chatbotContent.eyebrow}</span>
-              <h2 id="chatbot-heading">{chatbotContent.title}</h2>
-              <p>{chatbotContent.description}</p>
-              <div className="chatbot__heading-actions">
-                {messages.length > 1 ? (
-                  <button type="button" onClick={clearConversation} disabled={isSending}>
-                    {chatbotContent.newChatLabel}
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="chatbot__toggle"
-                  onClick={() => setShowQuickTools((prev) => !prev)}
-                  aria-expanded={showQuickTools}
-                  aria-controls="chatbot-quick-tools"
-                >
-                  {showQuickTools
-                    ? chatbotContent.hideQuickToolsLabel
-                    : chatbotContent.showQuickToolsLabel}
-                </button>
-              </div>
-            </div>
-
-            {showQuickTools ? (
-              <div className="chatbot__tools" id="chatbot-quick-tools">
-                <div className="chatbot__faq">
-                  <p>{chatbotContent.quickTopicsLabel}</p>
-                  <div className="chatbot__faq-controls">
-                    <select
-                      value={selectedFaqPrompt}
-                      onChange={(event) => setSelectedFaqPrompt(event.target.value)}
-                      aria-label="Choose a quick topic"
-                      disabled={isSending}
-                    >
-                      {chatbotContent.faqShortcuts.map((shortcut) => (
-                        <option key={shortcut.label} value={shortcut.prompt}>
-                          {shortcut.label}
-                        </option>
-                      ))}
-                    </select>
-                    <button type="button" onClick={askSelectedTopic} disabled={isSending}>
-                      {chatbotContent.askTopicLabel}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="chatbot__quick">
-                  {suggestions.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => void sendMessage(prompt)}
-                      disabled={isSending}
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : null}
+    <dialog
+      ref={panel}
+      aria-labelledby="chatbot-heading"
+      className={styles.dialog}
+      onClose={() => setOpen(false)}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div className={styles.shell}>
+        <div className={styles.header}>
+          <span className={styles.badge}>
+            <Zap size={24} fill="currentColor" aria-hidden />
+          </span>
+          <div>
+            <h2 id="chatbot-heading">Ask Geo</h2>
+            <small>Geo Gas AI assistant</small>
           </div>
-
-          <div className="chatbot__workspace">
-            <div className="chatbot__conversation">
-              <div className="chatbot__conversation-head">
-                <h3 id="chatbot-conversation-heading">{chatbotContent.conversationTitle}</h3>
-                <p>{chatbotContent.conversationDescription}</p>
-              </div>
-
-              <div
-                className="chatbot__messages"
-                role="log"
-                aria-labelledby="chatbot-conversation-heading"
-                aria-live="polite"
-                aria-busy={isSending}
-                tabIndex={0}
-                ref={messagesRef}
+          <button
+            disabled={isSending || leadStatus === "sending"}
+            type="button"
+            onClick={clearConversation}
+            title="New chat"
+            aria-label="New chat"
+          >
+            <RotateCcw size={19} />
+          </button>
+          <button type="button" aria-label="Close assistant" onClick={close}>
+            <X size={24} />
+          </button>
+        </div>
+        <a className={styles.safety} href="tel:0800111999">
+          Smell gas? Go outside. Call 0800 111 999{" "}
+          <Phone size={14} aria-hidden />
+        </a>
+        <div ref={messagesRef} className={styles.scroll}>
+          {showLeadForm ? (
+            <div className={styles.callback}>
+              <button
+                type="button"
+                disabled={leadStatus === "sending"}
+                onClick={() => setShowLeadForm(false)}
               >
-                {messages.map((message) => (
-                  <article
-                    key={message.id}
-                    className={
-                      "chatbot__message " +
-                      (message.role === "assistant"
-                        ? "chatbot__message--assistant"
-                        : "chatbot__message--user")
-                    }
-                  >
-                    <div className="chatbot__message-role">
-                      <span>{message.role === "assistant" ? "Geo Bot" : "You"}</span>
-                      {message.createdAt > 0 ? (
-                        <time dateTime={new Date(message.createdAt).toISOString()}>
-                          {formatMessageTime(message.createdAt)}
-                        </time>
-                      ) : null}
-                    </div>
-                    <div className="chatbot__message-content">
-                      {message.text ? (
-                        formatMessage(message.text).map((line, index) => (
-                          <p key={`${message.id}-${index}`}>{line}</p>
-                        ))
-                      ) : (
-                        <p>Thinking through your request...</p>
-                      )}
-                    </div>
-                    {message.isTyping ? (
-                      <div className="chatbot__typing" aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                    ) : null}
-                    {message.role === "assistant" &&
-                    message.id !== "initial-assistant" &&
-                    !message.isTyping &&
-                    message.text ? (
-                      <div className="chatbot__meta">
-                        <button type="button" onClick={() => void copyMessage(message)}>
-                          {copiedId === message.id ? "Copied" : "Copy"}
-                        </button>
-                      </div>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-
-              <label className="chatbot__input-label" htmlFor="chatbot-question">Your question</label>
-              <form className="chatbot__form" onSubmit={onSubmit}>
-                <input
-                  id="chatbot-question"
-                  type="text"
-                  value={inputValue}
-                  onChange={(event) => setInputValue(event.target.value)}
-                  placeholder={chatbotContent.inputPlaceholder}
-                  aria-label="Ask the Geo Gas chatbot"
-                  disabled={isSending}
-                />
-                <button type="submit" disabled={!canSend}>
-                  {isSending
-                    ? chatbotContent.askButtonLoadingLabel
-                    : chatbotContent.askButtonLabel}
-                </button>
-                {isSending ? (
-                  <button
-                    type="button"
-                    className="chatbot__stop"
-                    onClick={stopStreaming}
-                  >
-                    {chatbotContent.stopButtonLabel}
-                  </button>
-                ) : null}
-              </form>
-
-              <div className="chatbot__status">
-                <span />
-                <p>{chatbotContent.statusText}</p>
-              </div>
-              {error ? <p className="chatbot__error" role="alert">{error}</p> : null}
-            </div>
-
-            {showLeadCapture || leadStatus === "success" ? (
-              <div className="chatbot__handoff">
-                <div className="chatbot__handoff-head">
-                  <div>
-                    <h4>{chatbotContent.leadCaptureHeading}</h4>
-                    <p>{chatbotContent.leadCaptureDescription}</p>
-                  </div>
-                  {leadStatus !== "success" ? (
-                    <button
-                      type="button"
-                      className="chatbot__handoff-toggle"
-                      onClick={() => setShowLeadForm((prev) => !prev)}
-                      aria-expanded={showLeadForm}
-                      aria-controls="chatbot-lead-form"
-                    >
-                      {showLeadForm ? "Hide details" : "Add my details"}
-                    </button>
-                  ) : null}
-                </div>
-                {leadStatus === "success" ? (
-                  <div className="chatbot__handoff-success" role="status">
-                    <p>{chatbotContent.leadSuccessMessage}</p>
-                    <div className="chatbot__handoff-actions">
-                      <a href={content.global.emergencyPhoneHref}>
-                        {chatbotContent.leadEmergencyCtaLabel}
-                      </a>
-                      <Link href="/contact">{chatbotContent.leadContactCtaLabel}</Link>
-                    </div>
-                  </div>
-                ) : showLeadForm ? (
+                ← Back to chat
+              </button>
+              <h3>Request a callback</h3>
+              {leadStatus === "success" ? (
+                <p role="status">
+                  Request sent. Our team will contact you to confirm details.
+                </p>
+              ) : (
+                <>
+                  <p>
+                    We’ll send your details and the last question and answer to
+                    Geo Gas. A visit is only booked once the team confirms it.
+                  </p>
                   <form
-                    className="chatbot__handoff-form"
+                    className={styles.lead}
                     id="chatbot-lead-form"
                     onSubmit={submitLead}
                   >
-                    <label htmlFor="chatbot-lead-name">Full name
-                    <input
-                      id="chatbot-lead-name"
-                      autoComplete="name"
-                      type="text"
-                      value={leadForm.name}
-                      onChange={updateLeadField("name")}
-                      placeholder={chatbotContent.fieldPlaceholders.name}
-                      aria-label="Full name"
-                      required
-                    />
+                    <label htmlFor="chatbot-lead-name">
+                      Full name
+                      <input
+                        id="chatbot-lead-name"
+                        autoComplete="name"
+                        type="text"
+                        value={leadForm.name}
+                        onChange={updateLeadField("name")}
+                        placeholder={chatbotContent.fieldPlaceholders.name}
+                        aria-label="Full name"
+                        required
+                      />
                     </label>
-                    <label htmlFor="chatbot-lead-email">Email address
-                    <input
-                      id="chatbot-lead-email"
-                      autoComplete="email"
-                      type="email"
-                      value={leadForm.email}
-                      onChange={updateLeadField("email")}
-                      placeholder={chatbotContent.fieldPlaceholders.email}
-                      aria-label="Email address"
-                      required
-                    />
+                    <label htmlFor="chatbot-lead-email">
+                      Email address
+                      <input
+                        id="chatbot-lead-email"
+                        autoComplete="email"
+                        type="email"
+                        value={leadForm.email}
+                        onChange={updateLeadField("email")}
+                        placeholder={chatbotContent.fieldPlaceholders.email}
+                        aria-label="Email address"
+                        required
+                      />
                     </label>
-                    <label htmlFor="chatbot-lead-phone">Phone number
-                    <input
-                      id="chatbot-lead-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      value={leadForm.phone}
-                      onChange={updateLeadField("phone")}
-                      placeholder={chatbotContent.fieldPlaceholders.phone}
-                      aria-label="Phone number"
-                      required
-                    />
+                    <label htmlFor="chatbot-lead-phone">
+                      Phone number
+                      <input
+                        id="chatbot-lead-phone"
+                        type="tel"
+                        autoComplete="tel"
+                        value={leadForm.phone}
+                        onChange={updateLeadField("phone")}
+                        placeholder={chatbotContent.fieldPlaceholders.phone}
+                        aria-label="Phone number"
+                        required
+                      />
                     </label>
-                    <label htmlFor="chatbot-lead-postcode">Postcode
-                    <input
-                      id="chatbot-lead-postcode"
-                      autoComplete="postal-code"
-                      type="text"
-                      value={leadForm.postcode}
-                      onChange={updateLeadField("postcode")}
-                      placeholder={chatbotContent.fieldPlaceholders.postcode}
-                      aria-label="Postcode"
-                      required
-                    />
+                    <label htmlFor="chatbot-lead-postcode">
+                      Postcode
+                      <input
+                        id="chatbot-lead-postcode"
+                        autoComplete="postal-code"
+                        type="text"
+                        value={leadForm.postcode}
+                        onChange={updateLeadField("postcode")}
+                        placeholder={chatbotContent.fieldPlaceholders.postcode}
+                        aria-label="Postcode"
+                        required
+                      />
                     </label>
-                    <label htmlFor="chatbot-lead-service">Service required
-                    <input
-                      id="chatbot-lead-service"
-                      type="text"
-                      value={leadForm.service}
-                      onChange={updateLeadField("service")}
-                      placeholder={chatbotContent.fieldPlaceholders.service}
-                      aria-label="Service required"
-                      required
-                    />
+                    <label htmlFor="chatbot-lead-service">
+                      Service required
+                      <input
+                        id="chatbot-lead-service"
+                        type="text"
+                        value={leadForm.service}
+                        onChange={updateLeadField("service")}
+                        placeholder={chatbotContent.fieldPlaceholders.service}
+                        aria-label="Service required"
+                        required
+                      />
                     </label>
-                    <label className="chatbot__lead-note-label" htmlFor="chatbot-lead-note">Additional details (optional)
-                    <textarea
-                      id="chatbot-lead-note"
-                      value={leadForm.note}
-                      onChange={updateLeadField("note")}
-                      placeholder={chatbotContent.fieldPlaceholders.note}
-                      aria-label="Additional details"
-                    />
+                    <label htmlFor="chatbot-lead-note">
+                      Additional details (optional)
+                      <textarea
+                        id="chatbot-lead-note"
+                        value={leadForm.note}
+                        onChange={updateLeadField("note")}
+                        placeholder={chatbotContent.fieldPlaceholders.note}
+                        aria-label="Additional details"
+                      />
                     </label>
                     <button type="submit" disabled={leadStatus === "sending"}>
                       {leadStatus === "sending"
                         ? chatbotContent.submitLeadLoadingLabel
-                        : chatbotContent.submitLeadLabel}
+                        : "Request a callback"}
                     </button>
-                  </form>
-                ) : null}
-                {leadError ? (
-                  <p className="chatbot__lead-error" role="alert">{leadError}</p>
-                ) : null}
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
 
-export default GeoChatbotSection;
+                    {leadError && <p role="alert">{leadError}</p>}
+                  </form>
+                </>
+              )}
+            </div>
+          ) : (
+            <>
+              <div
+                role="log"
+                aria-label="Chat messages"
+                aria-live="polite"
+                aria-busy={isSending}
+              >
+                {messages.map((m) => (
+                  <div
+                    key={m.id}
+                    className={m.role === "user" ? styles.user : styles.reply}
+                  >
+                    <span className="visually-hidden">
+                      {m.role === "user" ? "You" : "Geo"}
+                    </span>
+                    <p>
+                      {m.text || "Checking…"}
+                      {m.isTyping && <span className={styles.dot} />}
+                    </p>
+                    {m.role === "assistant" &&
+                      m.sequence > 0 &&
+                      !m.isTyping && (
+                        <div className={styles.sources}>
+                          {m.text.includes("0800 111 999") ? (
+                            <a href="tel:0800111999">Call 0800 111 999</a>
+                          ) : (
+                            m.sources
+                              ?.filter(
+                                (h) =>
+                                  /^\/[a-z0-9-]+$/.test(h) ||
+                                  h === "/#home-reviews",
+                              )
+                              .slice(0, 2)
+                              .map((h) => (
+                                <Link key={h} href={h} onClick={close}>
+                                  {sourceName(h)} <ArrowUpRight size={14} />
+                                </Link>
+                              ))
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => void copyMessage(m)}
+                            title="Copy reply"
+                            aria-label={
+                              copiedId === m.id ? "Copied" : "Copy reply"
+                            }
+                          >
+                            {copiedId === m.id ? (
+                              <Check size={16} />
+                            ) : (
+                              <Copy size={16} />
+                            )}
+                          </button>
+                        </div>
+                      )}
+                  </div>
+                ))}
+              </div>
+              {error && <p role="alert">{error}</p>}
+              {!isSending && !danger && (
+                <div className={styles.topics}>
+                  {messages.length === 1
+                    ? topics.map(([name, prompt]) => (
+                        <button
+                          type="button"
+                          key={name}
+                          onClick={() => void sendMessage(prompt)}
+                        >
+                          {name}
+                        </button>
+                      ))
+                    : suggestions.map((text) => (
+                        <button
+                          type="button"
+                          key={text}
+                          onClick={() => void sendMessage(text)}
+                        >
+                          {text}
+                        </button>
+                      ))}
+                  {lastUserMessage && (
+                    <button type="button" onClick={() => setShowLeadForm(true)}>
+                      Request a callback
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        {!showLeadForm && (
+          <div className={styles.bottom}>
+            {!danger && (
+              <div className={styles.actions}>
+                <Link href={requestPath(page)} onClick={close}>
+                  Request a visit <ArrowUpRight size={16} />
+                </Link>
+                <a href={content.global.emergencyPhoneHref}>
+                  <Phone size={15} /> Call 24/7
+                </a>
+              </div>
+            )}
+            {danger ? (
+              <button type="button" onClick={clearConversation}>
+                New chat when safe
+              </button>
+            ) : (
+              <form onSubmit={onSubmit} className={styles.composer}>
+                <input
+                  id="chatbot-question"
+                  aria-label="Your question"
+                  placeholder={"Ask a question…"}
+                  autoComplete="off"
+                  maxLength={1000}
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                />
+                {isSending ? (
+                  <button
+                    type="button"
+                    aria-label="Stop reply"
+                    key="stop"
+                    onClick={stopStreaming}
+                  >
+                    <Square fill="currentColor" size={16} />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    aria-label="Send question"
+                    key="send"
+                    disabled={!canSend}
+                  >
+                    <ArrowUp size={23} />
+                  </button>
+                )}
+              </form>
+            )}
+            <small>
+              AI can make mistakes. Keep personal details out of chat.
+            </small>
+          </div>
+        )}
+      </div>
+    </dialog>
+  );
+}

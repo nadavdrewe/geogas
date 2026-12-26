@@ -1565,3 +1565,136 @@ body:has(.gg-header) .whatsapp-widget__label {
     gap: 11px;
   }
 }
+
+/* Shared support controls */
+.gg-assistant > button {
+  width: 100%;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px;
+  font:
+    800 17px/1.4 Manrope,
+    Arial,
+    sans-serif;
+  background: white;
+  color: var(--ink);
+}
+.gg-assistant > button:hover {
+  background: #fff8e2;
+}
+.gg-assistant > button svg {
+  flex: none;
+}
+.gg-assistant > button svg:last-child {
+  margin-left: auto;
+}
+body .whatsapp-widget {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+}
+body .whatsapp-widget__panel {
+  position: fixed;
+  margin: 0;
+  inset: auto 18px 86px auto;
+}
+.whatsapp-widget__panel::backdrop {
+  background: #07152663;
+}
+html:has(.whatsapp-widget__panel[open]) {
+  overflow: hidden;
+}
+body:has(.gg-overlay:not([hidden])) .whatsapp-widget {
+  display: none;
+}
+body .gg-assist-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 54px;
+  padding: 0 17px;
+  border-radius: 30px;
+  background: #ffce2b;
+  color: #131e2b;
+  border: 2px solid #131e2b;
+  box-shadow:
+    0 3px 0 #131e2b,
+    0 6px 18px #10182820;
+  font:
+    800 15px/1 Manrope,
+    Arial,
+    sans-serif;
+}
+body .gg-assist-trigger:hover {
+  background: #ffdf75;
+}
+html:has(.whatsapp-widget) {
+  scroll-padding-bottom: 90px;
+}
+body:has(.whatsapp-widget) .gg-foot {
+  padding-bottom: 88px;
+}
+@media (max-width: 1310px) {
+  html:has(.whatsapp-widget) {
+    scroll-padding: 58px 0 0;
+  }
+  body:has(.whatsapp-widget) .gg-foot {
+    padding-bottom: 20px;
+  }
+  body:has(.gg-header) .whatsapp-widget {
+    position: sticky;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 12px;
+    width: 100%;
+    background: white;
+    border-top: 1px solid #dfe4e8;
+    box-shadow: 0 2px 6px #131e2b18;
+    pointer-events: auto;
+  }
+  body:has(.gg-overlay:not([hidden])) .whatsapp-widget {
+    visibility: hidden;
+  }
+  body:has(.gg-header) .whatsapp-widget .whatsapp-widget__trigger,
+  body:has(.gg-header) .whatsapp-widget .gg-assist-trigger {
+    height: 44px;
+    width: min(45%, 185px);
+    border-radius: 30px;
+    font:
+      800 14px/1 Manrope,
+      Arial,
+      sans-serif;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+  }
+  body:has(.gg-header) .whatsapp-widget__trigger .whatsapp-widget__icon,
+  body:has(.gg-header) .whatsapp-widget__icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  body:has(.gg-header) .whatsapp-widget__label {
+    display: inline;
+  }
+  body:has(.gg-header) .whatsapp-widget__panel {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    max-height: calc(100dvh - 80px);
+  }
+}

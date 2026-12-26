@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteContentProvider } from "@/components/providers/SiteContentProvider";
 import Signals from "@/components/site/Signals";
-import WhatsAppWidget from "@/components/chatbot/WhatsAppWidget";
+import GeoChatbotSection from "@/components/chatbot/GeoChatbotSection";
 import { getSiteContent } from "@/lib/siteContent";
 
 // bootstrap five
@@ -76,7 +76,7 @@ export default async function RootLayout({
         <SiteContentProvider initialContent={content}>
           <Signals />
           {children}
-          <WhatsAppWidget />
+          <GeoChatbotSection />
         </SiteContentProvider>
       </body>
     </html>

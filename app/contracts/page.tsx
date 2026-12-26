@@ -1,3 +1,4 @@
+import Reviews from "@/components/site/Reviews";
 import { sectionMetadata } from "@/lib/seo/sectionMetadata";
 import StandardPage from "@/components/site/StandardPage";
 import type { Metadata } from "next";
@@ -32,6 +33,7 @@ export default function Page() {
       job="contracts"
     >
       <ContractsContent />
+      <Reviews id="contract-reviews" />
     </StandardPage>
   );
 }

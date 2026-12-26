@@ -804,9 +804,3 @@
     font-size: 12px;
   }
 }
-@media (max-width: 1310px) {
-  body:has(.gg-header)
-    .whatsapp-widget[data-overlap]:not(.is-open):not(:focus-within) {
-    display: none;
-  }
-}

@@ -3,7 +3,7 @@
 import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import {
-  Check, ChevronRight, ExternalLink, FileCheck, House, Plus, Scale, X,
+  Check, ChevronRight, FileCheck, House, Plus, Scale, X,
 } from "lucide-react";
 import { coverRequestPath } from "@/components/site/jobs";
 import DisclosureList from "@/components/common/DisclosureList";
@@ -303,48 +303,6 @@ const ContractsContent = () => {
                 {contractsContent.brochureLinkLabel}
                 <i aria-hidden="true"><ChevronRight size="1em" strokeWidth={2.5} /></i>
               </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="row mt-40">
-          <div className="col-xl-12">
-            <div className="contracts__page-reputation">
-              <h3>{contractsContent.reputationTitle}</h3>
-              <p>{contractsContent.reputationDescription}</p>
-              <div className="contracts__page-reputation-badges">
-                {contractsContent.reputationBadges.map((source) => (
-                  <span key={source}>{source}</span>
-                ))}
-              </div>
-              <div className="contracts__page-reputation-grid">
-                {globalContent.reviewPlatforms.map((platform) =>
-                  platform.href ? (
-                    <a
-                      key={platform.name}
-                      className="contracts__page-reputation-item"
-                      href={platform.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <h4>{platform.name}</h4>
-                      <p>{platform.note}</p>
-                      <span>
-                        {platform.ctaLabel || `Open ${platform.name}`}
-                        <i aria-hidden="true"><ExternalLink size="1em" strokeWidth={2.5} /></i>
-                      </span>
-                    </a>
-                  ) : (
-                    <article
-                      key={platform.name}
-                      className="contracts__page-reputation-item"
-                    >
-                      <h4>{platform.name}</h4>
-                      <p>{platform.note}</p>
-                    </article>
-                  )
-                )}
-              </div>
             </div>
           </div>
         </div>

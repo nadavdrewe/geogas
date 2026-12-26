@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WhatsAppWidget from "@/components/chatbot/WhatsAppWidget";
 import Link from "@/components/site/SiteLink";
 import { usePathname } from "next/navigation";
 import {
@@ -238,6 +239,7 @@ export default function HeaderTwo() {
           </div>
         </div>
       </header>
+      <WhatsAppWidget />
       <div id="site-main-content" tabIndex={-1} />
     </>
   );

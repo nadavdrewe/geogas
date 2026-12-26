@@ -1,0 +1,125 @@
+.section {
+  background: #f4f6f8;
+  border-block: 1px solid #dfe4e8;
+  color: var(--ink);
+}
+.head,
+.more,
+.links,
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.head {
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.section .head h2 {
+  margin: 0;
+}
+.section .head > a {
+  background: var(--gold);
+  color: var(--ink);
+}
+.section .head > a:hover {
+  background: #ffe27c;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.grid article {
+  padding: clamp(18px, 2vw, 28px);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 4px var(--ink);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(120deg, transparent 70%, #ffce2b24), white;
+}
+.section .grid h3 {
+  font: 800 21px/1.3 var(--body-font);
+  margin: 0;
+}
+.rating {
+  margin: 16px 0;
+  gap: 10px;
+}
+.rating strong {
+  font: 400 36px/1.1 var(--display);
+}
+.rating small {
+  font: 800 17px var(--body-font);
+  color: #4b5563;
+}
+.rating span {
+  font: 700 14px var(--body-font);
+  margin-left: auto;
+}
+.section .grid p {
+  font: 500 15px/1.65 var(--body-font);
+  margin: 0 0 22px;
+}
+.links {
+  margin-top: auto;
+  border-top: 1px solid #d6dbe2;
+  padding-top: 8px;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+.section :is(.links, .more) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  font: 800 14px/1.45 var(--body-font);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.section :is(.links, .more) svg {
+  flex: none;
+}
+.section .links a:last-child {
+  color: #ac1020;
+}
+.section :is(.links, .more) a:hover {
+  color: #8b0014;
+}
+.more {
+  margin: 20px 0 8px;
+  gap: 0 26px;
+}
+.section .note {
+  color: #485262;
+  font: 500 13px/1.6 var(--body-font);
+  max-width: 90ch;
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .section .grid p {
+    margin-bottom: 14px;
+  }
+  .rating {
+    margin: 10px 0;
+  }
+  .section .head > a {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media (max-width: 375px) {
+  .section .links a {
+    font-size: 13px;
+  }
+  .links {
+    gap: 0 6px;
+  }
+}
