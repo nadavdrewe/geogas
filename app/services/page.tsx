@@ -1,7 +1,7 @@
 import { sectionMetadata } from "@/lib/seo/sectionMetadata";
 import { StoryRow } from "@/components/comics/Connections";
 import { ServiceGrid, SafetyNotice } from "@/components/site/Services";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import StandardPage from "@/components/site/StandardPage";
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/siteContent";

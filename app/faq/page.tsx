@@ -2,7 +2,7 @@ import { sectionMetadata } from "@/lib/seo/sectionMetadata";
 import StandardPage from "@/components/site/StandardPage";
 import type { Metadata } from "next";
 import Questions from "@/components/site/Questions";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 

@@ -1,6 +1,6 @@
 import CrewArt from "@/components/site/CrewArt";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ArrowRight, Phone, MapPin } from "lucide-react";
 import HeaderTwo from "@/components/layout/header/HeaderTwo";
 import FooterTwo from "@/components/layout/footer/FooterTwo";

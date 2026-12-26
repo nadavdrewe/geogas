@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useRef, useState } from "react";
+import Link from "@/components/site/SiteLink";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import SectionLinks from "@/components/layout/SectionLinks";
 
@@ -28,6 +28,25 @@ const aliases: Record<string, string> = {
 export default function GuideIndex({ sections }: { sections: Topic[] }) {
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  // Store the filter on this history entry only. A new visit starts unfiltered.
+  useEffect(() => {
+    function restoreQuery() {
+      const saved = window.history.state?.guideFilter;
+      setQuery(typeof saved === "string" ? saved : "");
+    }
+    restoreQuery();
+    window.addEventListener("popstate", restoreQuery);
+    return () => window.removeEventListener("popstate", restoreQuery);
+  }, []);
+
+  function filterGuides(value: string) {
+    setQuery(value);
+    window.history.replaceState(
+      { ...window.history.state, guideFilter: value },
+      "",
+    );
+  }
+
   const terms = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   const matches = sections
     .map(({ title, description, pages }, index) => ({
@@ -62,14 +81,14 @@ export default function GuideIndex({ sections }: { sections: Topic[] }) {
               ref={input}
               placeholder="Try pressure or Camden"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => filterGuides(e.target.value)}
             />
             {query && (
               <button
                 type="button"
                 aria-label="Clear guide search"
                 onClick={() => {
-                  setQuery("");
+                  filterGuides("");
                   input.current?.focus();
                 }}
               >

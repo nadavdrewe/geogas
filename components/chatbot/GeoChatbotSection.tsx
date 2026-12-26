@@ -1,7 +1,7 @@
 "use client";
 import { signal } from "@/components/site/Signals";
 
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 

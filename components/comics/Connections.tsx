@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import { ArrowRight, BookOpen, Zap } from "lucide-react";
 import { portrait } from "@/lib/brandAssets";

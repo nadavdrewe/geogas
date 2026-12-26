@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { portrait } from "@/lib/brandAssets";
 import { Mail, Phone, Zap, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/common/WhatsAppIcon";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import StandardPage from "@/components/site/StandardPage";
 import { getSiteContent } from "@/lib/siteContent";
 import { searchSiteContent } from "@/lib/siteSearch";

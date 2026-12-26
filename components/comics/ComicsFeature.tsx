@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import Link from "@/components/site/SiteLink";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { issues, issuePath } from "@/lib/comics";
 import { Cover, SeriesTitle } from "./Collection";
@@ -9,6 +9,31 @@ import s from "./comics.module.css";
 
 export function ComicsFeature({ start = 0 }: { start?: number }) {
   const [active, setActive] = useState(start);
+  const fan = useRef<HTMLDivElement>(null);
+  const [showArt, setShowArt] = useState(false);
+
+  // Keep cover links in the initial HTML, but leave bandwidth for navigation
+  // until the reader approaches the strip. The fan has a fixed aspect ratio.
+  useEffect(() => {
+    const element = fan.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setShowArt(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShowArt(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const featured = issues[active];
   const covers = [-1, 0, 1].map(
     (offset) => issues[(active + offset + issues.length) % issues.length],
@@ -34,7 +59,7 @@ export function ComicsFeature({ start = 0 }: { start?: number }) {
           </div>
         </div>
         <div>
-          <div className={s.fan}>
+          <div ref={fan} className={s.fan} onFocus={() => setShowArt(true)}>
             {covers.map((issue) => (
               <Link
                 key={issue.slug}
@@ -42,7 +67,13 @@ export function ComicsFeature({ start = 0 }: { start?: number }) {
                 aria-label={`Read ${issue.title}`}
                 prefetch={false}
               >
-                <Cover issue={issue} />
+                {showArt ? (
+                  <Cover issue={issue} />
+                ) : (
+                  <noscript>
+                    <Cover issue={issue} />
+                  </noscript>
+                )}
               </Link>
             ))}
           </div>

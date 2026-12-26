@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import { coverRequestPath } from "@/components/site/jobs";
 import DisclosureList from "@/components/common/DisclosureList";

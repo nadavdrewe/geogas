@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import StandardPage from "@/components/site/StandardPage";
 
 export default function NotFound() {

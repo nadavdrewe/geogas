@@ -1,5 +1,5 @@
 import {StoryLinks} from "@/components/comics/Connections";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, LibraryBig } from "lucide-react";
 import { issues, issuePath } from "@/lib/comics";

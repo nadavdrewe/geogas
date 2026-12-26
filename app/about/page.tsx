@@ -2,7 +2,7 @@ import { sectionMetadata } from "@/lib/seo/sectionMetadata";
 import ProfileAnchor from "@/components/comics/ProfileAnchor";
 import { issues, issuePath } from "@/lib/comics";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import {
   BRAND_VAN_IMAGE,
   SECOND_VAN_IMAGE,

@@ -2,7 +2,7 @@ import { getSiteContent } from "@/lib/siteContent";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import { buildBreadcrumbs } from "@/lib/seo/schema";
 import SeoStructuredData from "@/components/seo/SeoStructuredData";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ReactNode } from "react";
 import HeaderTwo from "@/components/layout/header/HeaderTwo";
 import FooterTwo from "@/components/layout/footer/FooterTwo";

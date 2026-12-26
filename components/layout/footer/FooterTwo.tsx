@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ArrowUpRight } from "lucide-react";
 import Brand from "@/components/site/Brand";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";

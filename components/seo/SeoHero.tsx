@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ArrowRight, Phone } from "lucide-react";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import { getSeoPageVisuals } from "@/lib/seo/pageVisuals";

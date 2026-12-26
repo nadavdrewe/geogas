@@ -1,6 +1,6 @@
 import RateFinder from "./RateFinder";
 import JobArt from "./JobArt";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ArrowRight, CalendarCheck } from "lucide-react";
 import type { SiteContent } from "@/data/siteContent";
 import { jobs, requestPath, type JobKey } from "./jobs";

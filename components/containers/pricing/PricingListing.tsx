@@ -3,7 +3,7 @@ import { ArrowRight, ArrowDown } from "lucide-react";
 import { requestPath } from "@/components/site/jobs";
 import { needsConfirmation, trade } from "@/components/site/RateFinder";
 import { priceSections } from "@/lib/priceSections";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 import { RequestLink } from "@/components/site/Services";
 
