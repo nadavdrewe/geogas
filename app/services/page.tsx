@@ -1,62 +1,62 @@
+import { sectionMetadata } from "@/lib/seo/sectionMetadata";
+import { StoryRow } from "@/components/comics/Connections";
+import { ServiceGrid, SafetyNotice } from "@/components/site/Services";
+import Link from "next/link";
+import StandardPage from "@/components/site/StandardPage";
 import type { Metadata } from "next";
-import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import BreadCrumb from "@/components/layout/banner/BreadCrumb";
-import ServiceArea from "@/components/containers/service/ServiceArea";
-import InnerPageEngineerSpot from "@/components/containers/InnerPageEngineerSpot";
-import Contact from "@/components/containers/home/Contact";
-import SubscribeArea from "@/components/containers/home/SubscribeArea";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import CustomCursor from "@/components/layout/CustomCursor";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
 import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+
+const path = "/services";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const pageContent = content.pages.services;
 
   return buildPageMetadata({
-    title: pageContent.metaTitle,
-    description: pageContent.metaDescription,
-    path: "/services",
+    ...sectionMetadata("services", pageContent),
+    path,
     siteUrl: content.global.siteUrl,
     siteName: content.global.companyName,
   });
 }
 
-const page = async () => {
-  const content = await getSiteContent();
-  const pageContent = content.pages.services;
-  const heroSpot = pageContent.heroSpot;
-
+export default function Page() {
   return (
-    <>
-      <HeaderTwo />
-      <BreadCrumb title={pageContent.breadcrumbTitle} />
-      <InnerPageEngineerSpot
-        eyebrow={heroSpot.eyebrow}
-        name={heroSpot.name}
-        role={heroSpot.role}
-        imageSrc={heroSpot.imageSrc}
-        imageAlt={heroSpot.imageAlt}
-        heading={heroSpot.heading}
-        description={heroSpot.description}
-        ctaHref={heroSpot.ctaHref}
-        ctaLabel={heroSpot.ctaLabel}
-        secondaryCtaHref={heroSpot.secondaryCtaHref}
-        secondaryCtaLabel={heroSpot.secondaryCtaLabel}
-        accent={heroSpot.accent}
-      />
-      <ServiceArea />
-      <Contact addClass={true} />
-      <SubscribeArea />
-      <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
-    </>
+    <StandardPage
+      path={path}
+      pose="james_hero"
+      scene="workshop"
+      crumb="Services"
+      title="Heating, gas"
+      accent="& plumbing"
+      text="Book a visit, arrange a landlord check or compare home cover."
+    >
+      <ServiceGrid full />
+      <SafetyNotice />
+      <section className="gg-wrap gg-section gg-pair" id="service-support">
+        <div>
+          <h2>Service or cover?</h2>
+          <p>
+            Book a one-off visit or compare ongoing support. Check the plan
+            limits before you choose.
+          </p>
+          <Link className="gg-text" href="/contracts#contract-plans">
+            Compare plans →
+          </Link>
+        </div>
+        <div className="gg-area">
+          <Link href="/gas-safety-certificate">Gas safety certificates →</Link>
+          <Link href="/pricing#callout-rates">Hourly prices →</Link>
+          <Link href="/contracts#contract-exclusions">
+            Annual service checklist →
+          </Link>
+          <Link id="service-limits" href="/contracts#contract-terms">
+            Terms and limits →
+          </Link>
+        </div>
+      </section>
+      <StoryRow selection="services" />
+    </StandardPage>
   );
-};
-
-export default page;
+}

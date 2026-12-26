@@ -3,8 +3,10 @@ import { defaultSiteContent } from "@/data/siteContent";
 
 const defaultContactItems = defaultSiteContent.header.contactItems;
 
-const getOfficePhone = (items: SiteContent["header"]["contactItems"], pattern: RegExp) =>
-  items.find((item) => pattern.test(item.label));
+const getOfficePhone = (
+  items: SiteContent["header"]["contactItems"],
+  pattern: RegExp,
+) => items.find((item) => pattern.test(item.label));
 
 export type SeoCompanyInfo = {
   name: string;
@@ -20,10 +22,11 @@ export type SeoCompanyInfo = {
   whatsappHref: string;
   email: string;
   serviceAreas: string[];
+  profiles: string[];
 };
 
 export const buildSeoCompanyInfo = (
-  content: SiteContent = defaultSiteContent
+  content: SiteContent = defaultSiteContent,
 ): SeoCompanyInfo => ({
   name: content.global.companyName,
   siteUrl: content.global.siteUrl,
@@ -52,11 +55,17 @@ export const buildSeoCompanyInfo = (
     getOfficePhone(defaultContactItems, /sussex/i)?.href ??
     content.global.primaryPhoneHref,
   whatsappHref: `https://wa.me/${content.global.whatsappPhone}?text=${encodeURIComponent(
-    content.global.whatsappMessage
+    content.global.whatsappMessage,
   )}`,
   email: content.global.email,
   serviceAreas: content.global.serviceAreas,
+  profiles: content.global.reviewPlatforms
+    .map(({ href }) => href ?? "")
+    .filter((href) =>
+      /^https:\/\/(www\.checkatrade\.com|uk\.trustpilot\.com|www\.hamuch\.com)\//.test(
+        href,
+      ),
+    ),
 });
 
 export const SEO_COMPANY = buildSeoCompanyInfo();
-

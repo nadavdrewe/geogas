@@ -1,0 +1,165 @@
+import RateFinder from "./RateFinder";
+import JobArt from "./JobArt";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck } from "lucide-react";
+import type { SiteContent } from "@/data/siteContent";
+import { jobs, requestPath, type JobKey } from "./jobs";
+
+const services: {
+  title: string;
+  job: JobKey;
+  text: string;
+  enquiry?: boolean;
+}[] = [
+  {
+    title: "Boiler repairs",
+    job: "boiler-repair",
+    text: "No heating, no hot water or a fault code?",
+  },
+  {
+    title: "Boiler servicing",
+    job: "boiler-service",
+    text: "Annual checks for your boiler, controls and flue.",
+  },
+  {
+    title: "Gas safety checks",
+    job: "landlord-gas-safety-certificate",
+    text: "Landlord inspections and CP12 records.",
+  },
+  {
+    title: "New boilers",
+    job: "boiler-installation",
+    text: "Compare replacements and installation costs.",
+  },
+  {
+    title: "Plumbing",
+    job: "plumbing",
+    text: "Leaks, dripping taps, faulty toilets and pipes.",
+    enquiry: true,
+  },
+  {
+    title: "Drainage",
+    job: "drains",
+    text: "Slow, blocked or leaking internal drains.",
+    enquiry: true,
+  },
+  {
+    title: "Gas engineers",
+    job: "gas-engineer",
+    text: "Gas appliances, pipework and fault finding.",
+  },
+  {
+    title: "Building & carpentry",
+    job: "building",
+    text: "Home repairs, woodwork and finishing touches.",
+    enquiry: true,
+  },
+  {
+    title: "Home cover",
+    job: "contracts",
+    text: "Compare monthly plans and cover limits.",
+  },
+];
+
+export function ServiceGrid({ full = false }: { full?: boolean }) {
+  return (
+    <section
+      className="gg-wrap gg-section"
+      id="service-options"
+      aria-labelledby="home-services-heading"
+    >
+      <div className="gg-heading">
+        <div>
+          <span className="gg-label">Our services</span>
+          <h2 id="home-services-heading">What do you need help with?</h2>
+        </div>
+        <Link
+          className="gg-text"
+          href={full ? "/emergency-boiler-repair" : "/services"}
+        >
+          {full ? "Urgent boiler repairs" : "All services"}{" "}
+          <ArrowRight size={18} />
+        </Link>
+      </div>
+      <div className="gg-grid gg-jobs">
+        {services
+          .slice(0, full ? services.length : 6)
+          .map(({ title, job, text, enquiry }) => (
+            <Link
+              key={job}
+              href={enquiry ? requestPath(job) : "/" + job}
+              id={job === "plumbing" || job === "drains" ? job : undefined}
+              className="gg-job"
+            >
+              <div className="gg-job-art">
+                <JobArt art={jobs[job].art} />
+              </div>
+              <div className="gg-job-copy">
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <span>
+                  {enquiry
+                    ? "Request a visit"
+                    : job === "contracts"
+                      ? "Compare plans"
+                      : "View service"}{" "}
+                  <ArrowRight size={16} strokeWidth={2.5} />
+                </span>
+              </div>
+            </Link>
+          ))}
+      </div>
+    </section>
+  );
+}
+
+export function RateOverview({ content }: { content: SiteContent }) {
+  const pricing = content.pricingPage;
+  return (
+    <section className="gg-muted" id="home-pricing">
+      <div className="gg-wrap gg-pair gg-section">
+        <div>
+          <span className="gg-label">Call-out prices</span>
+          <h2>What will a visit cost?</h2>
+          <p>{pricing.description}</p>
+          <p>
+            For a boiler service or landlord check, see our{" "}
+            <Link href="/pricing#servicing-prices">servicing prices</Link>.
+          </p>
+          <Link className="gg-text" href="/pricing">
+            All rates and fixed prices <ArrowRight size={18} />
+          </Link>
+        </div>
+        <RateFinder categories={pricing.hourlyCategories} />
+      </div>
+    </section>
+  );
+}
+
+export function SafetyNotice() {
+  return (
+    <aside className="gg-notice" aria-label="Gas emergency">
+      <div className="gg-wrap">
+        Smell gas or suspect a carbon monoxide leak? From a safe place, call the
+        National Gas Emergency Service immediately on{" "}
+        <a href="tel:0800111999">0800 111 999</a>.
+      </div>
+    </aside>
+  );
+}
+
+export function RequestLink({
+  job = "",
+  label = "Request a visit",
+}: {
+  job?: string;
+  label?: string;
+}) {
+  return (
+    <Link className="gg-btn" href={requestPath(job)}>
+      <CalendarCheck size={19} />
+      {label}
+      <ArrowRight size={18} />
+    </Link>
+  );
+}

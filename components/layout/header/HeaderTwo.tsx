@@ -1,163 +1,243 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import logo from "@/public/img/geologowhite.png";
-import SearchBox from "./SearchBox";
-import Hamburger from "./Hamburger";
-import OffCanvasMenu from "./OffcanvasMenu";
-import EmergencyCallStrip from "./EmergencyCallStrip";
+import {
+  BookOpen,
+  ArrowUpRight,
+  ChevronDown,
+  MapPin,
+  Menu,
+  Phone,
+  Search,
+  X,
+} from "lucide-react";
+import Brand from "@/components/site/Brand";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
+import { buildSeoCompanyInfo } from "@/lib/seo/company";
+import usePanelFocus from "./usePanelFocus";
 
-const HeaderTwo = () => {
-  const pathname = usePathname();
+const serviceLinks = [
+  ["/services", "All services"],
+  ["/gas-engineer-london", "London gas engineers"],
+  ["/boiler-repair", "Boiler repairs"],
+  ["/emergency-boiler-repair", "Emergency boiler repairs"],
+  ["/boiler-service", "Boiler servicing"],
+  ["/boiler-installation", "New boilers"],
+  ["/landlord-gas-safety-certificate", "Landlord checks"],
+  ["/gas-safety-certificate", "Gas safety"],
+  ["/services#plumbing", "Plumbing & drains"],
+];
+const navigation = [
+  ["/pricing", "Pricing"],
+  ["/contracts", "Home cover"],
+  ["/about", "About us"],
+  ["/guides", "Guides"],
+  ["/comics", "Comics"],
+  ["/contact", "Contact"],
+];
+
+export default function HeaderTwo() {
   const { content } = useSiteContent();
-  const navItems = content.header.navItems;
-
-  // hamburger
-  const [hamburger, setHamburger] = useState(false);
-  const handleHamburger = () => {
-    setHamburger(!hamburger);
-  };
-
-  // search box
+  const company = buildSeoCompanyInfo(content);
+  const pathname = usePathname();
+  const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
-  const handleSearch = () => {
-    setSearch(!search);
-  };
-
-  // offcanvas menu
-  const [toggleMenu, setToggleMenu] = useState(false);
-  const handleToggleMenu = (nextValue?: boolean) => {
-    if (typeof nextValue === "boolean") {
-      setToggleMenu(nextValue);
-      return;
-    }
-
-    setToggleMenu(!toggleMenu);
-  };
-
+  const menuRef = usePanelFocus(menu, setMenu);
+  const searchRef = usePanelFocus(search, setSearch);
+  const services = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const handleResizeHeader = (): void => {
-      setToggleMenu(false);
-    };
-
-    window.addEventListener("resize", handleResizeHeader);
-
+    const dropdown = services.current;
+    function outside(event: Event) {
+      if (dropdown && !dropdown.contains(event.target as Node))
+        dropdown.open = false;
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape" && dropdown?.open) {
+        dropdown.open = false;
+        dropdown.querySelector("summary")?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
     return () => {
-      window.removeEventListener("resize", handleResizeHeader);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
     };
   }, []);
-
+  const links = (items: string[][]) =>
+    items.map(([url, label]) => (
+      <Link
+        key={url}
+        href={url}
+        aria-current={
+          pathname === url
+            ? "page"
+            : url === "/comics" && pathname.startsWith("/comics/")
+              ? "location"
+              : undefined
+        }
+        onClick={() => {
+          setMenu(false);
+          setSearch(false);
+          if (services.current) services.current.open = false;
+        }}
+      >
+        {url === "/comics" && <BookOpen size={16} aria-hidden />} {label}
+      </Link>
+    ));
   return (
     <>
-      <a className="site-skip-link" href="#site-main-content">Skip to content</a>
-      <EmergencyCallStrip contactItems={content.header.contactItems} />
-      <div className="header-two">
-        <div className="container">
-          <div className="row">
-            <div className="col-xl-12">
-              <div className="header-two-area">
-                <div className="row ai-center">
-                  <div className="col-xl-2 col-lg-2 col-7">
-                    <div className="header-one__left logo">
-                      <Link href="/">
-                        <Image src={logo} alt="Geo Gas Services logo" priority />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="col-xl-8 col-lg-8 res-hide">
-                    <div className="header-one__center">
-                      <div className="header-one__center-menu t-center">
-                        <ul id="mobilemenu">
-                          {navItems.map((item) => {
-                            const isActive =
-                              item.href === "/"
-                                ? pathname === "/"
-                                : pathname.startsWith(item.href);
-
-                            return (
-                              <li key={item.href}>
-                                <Link
-                                  href={item.href}
-                                  className={isActive ? "is-active" : ""}
-                                  aria-current={isActive ? "page" : undefined}
-                                >
-                                  {item.label}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-xl-2 col-lg-2 col-5 ms-auto">
-                    <div className="header-one__right">
-                      <div className="header-one__right-search">
-                        <div className="search">
-                          <button
-                            type="button"
-                            className="header-one__right-search-icon open"
-                            onClick={handleSearch}
-                            aria-label="Open site search"
-                            aria-expanded={search}
-                            aria-controls="site-search-panel"
-                          >
-                            <i className="fal fa-search"></i>
-                          </button>
-                        </div>
-                      </div>
-                      <div className="header-one__right-sidebar">
-                        <button
-                          type="button"
-                          className="header-one__right-sidebar-popup-icon"
-                          onClick={handleHamburger}
-                          aria-label="Open contact details"
-                          aria-expanded={hamburger}
-                          aria-controls="site-sidebar"
-                        >
-                          <i className="fa-regular fa-bars-sort"></i>
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        className="header-one__right-responsive-menu menu__bar"
-                        onClick={() => handleToggleMenu()}
-                        aria-label="Open navigation menu"
-                        aria-expanded={toggleMenu}
-                        aria-controls="mobile-navigation"
-                      >
-                        <i className="fa-regular fa-bars"></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <a className="site-skip-link" href="#site-main-content">
+        Skip to content
+      </a>
+      <header className="gg-header">
+        <div className="gg-bar">
+          <div className="gg-wrap">
+            <Link href="/gas-engineer-london">
+              <MapPin size={15} /> London &amp; Sussex
+            </Link>
+            <a
+              className="gg-gas-help"
+              href="tel:0800111999"
+              aria-label="Smell gas? From a safe place call the National Gas Emergency Service on 0800 111 999"
+            >
+              Smell gas? <strong>0800 111 999</strong>
+            </a>
+            <a href={company.emergencyPhoneHref}>
+              <i /> 24/7 <span>emergency</span> call-outs{" "}
+              <strong>{company.emergencyPhoneDisplay}</strong>
+            </a>
           </div>
         </div>
-      </div>
+        <div className="gg-wrap gg-head">
+          <Brand />
+          <nav aria-label="Main navigation">
+            <details ref={services}>
+              <summary>
+                Services <ChevronDown size={16} />
+              </summary>
+              <div>{links(serviceLinks)}</div>
+            </details>
+            {links(navigation)}
+          </nav>
+          <div className="gg-tools">
+            <button
+              aria-label="Open site search"
+              aria-expanded={search}
+              onClick={() => setSearch(true)}
+            >
+              <Search size={21} />
+            </button>
+            <a className="gg-call" href={company.londonOfficePhoneHref}>
+              <Phone size={18} />
+              {company.londonOfficePhoneDisplay}
+            </a>
+            <button
+              className="gg-menu"
+              aria-label="Open navigation menu"
+              aria-expanded={menu}
+              onClick={() => setMenu(true)}
+            >
+              <Menu />
+            </button>
+          </div>
+        </div>
+        <div
+          ref={menuRef}
+          className="gg-overlay"
+          hidden={!menu}
+          role="dialog"
+          aria-label="Site navigation"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMenu(false);
+          }}
+        >
+          <div className="gg-drawer">
+            <button aria-label="Close menu" onClick={() => setMenu(false)}>
+              <X />
+            </button>
+            <Link
+              className="gg-mobile-visit"
+              href="/contact#request"
+              onClick={() => setMenu(false)}
+            >
+              Request a visit <ArrowUpRight size={18} />
+            </Link>
+            <nav aria-label="Mobile navigation">
+              {links([["/", "Home"], ...serviceLinks.slice(0, 2)])}
+              <details>
+                <summary>
+                  Choose a service <ChevronDown size={18} />
+                </summary>
+                {links(serviceLinks.slice(2))}
+              </details>
+              {links([
+                ...navigation,
+                ["/help-and-advice", "Help & advice"],
+                ["/competition", "Competition"],
+              ])}
+            </nav>
+            <a href={company.londonOfficePhoneHref}>
+              London · {company.londonOfficePhoneDisplay}
+            </a>
+            <a href={company.sussexOfficePhoneHref}>
+              Sussex · {company.sussexOfficePhoneDisplay}
+            </a>
+            <a href={company.whatsappHref}>
+              WhatsApp the team <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+        <div
+          ref={searchRef}
+          className="gg-overlay"
+          hidden={!search}
+          role="dialog"
+          aria-label="Search Geo Gas"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSearch(false);
+          }}
+        >
+          <div className="gg-search">
+            <form action="/search" role="search">
+              <label htmlFor="gg-query">Search Geo Gas</label>
+              <input
+                id="gg-query"
+                name="q"
+                type="search"
+                placeholder="Try boiler repair or pricing"
+                required
+                maxLength={100}
+              />
+              <button type="submit" aria-label="Submit search">
+                <Search />
+              </button>
+            </form>
+            <nav className="gg-search-shortcuts" aria-label="Quick links">
+              {links([
+                ["/boiler-repair", "Boiler repairs"],
+                ["/pricing", "Prices"],
+                ["/comics", "Comics"],
+                ["/landlord-gas-safety-certificate", "Landlord checks"],
+                ["/contact#request", "Request a visit"],
+              ])}
+            </nav>
+            <button
+              aria-label="Close site search"
+              onClick={() => setSearch(false)}
+            >
+              <X />
+            </button>
+          </div>
+        </div>
+      </header>
       <div id="site-main-content" tabIndex={-1} />
-      <SearchBox search={search} setSearch={setSearch} />
-      <Hamburger
-        hamburger={hamburger}
-        setHamburger={setHamburger}
-        description={content.header.sidebarDescription}
-        contactTitle={content.header.contactTitle}
-        contactItems={content.header.contactItems}
-      />
-      <OffCanvasMenu
-        toggleMenu={toggleMenu}
-        handleToggleMenu={handleToggleMenu}
-        description={content.header.offcanvasDescription}
-        navItems={content.header.navItems}
-        contactTitle={content.header.contactTitle}
-        contactItems={content.header.contactItems}
-      />
     </>
   );
-};
-
-export default HeaderTwo;
+}

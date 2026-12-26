@@ -1,10 +1,15 @@
 "use client";
 
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
+import { defaultSiteContent } from "@/data/siteContent";
 import SectionLinks from "@/components/layout/SectionLinks";
 
 const toAnchorId = (value: string) =>
-  `help-advice-${value.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-")}`;
+  `help-advice-${value
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")}`;
 
 const HelpAdviceContent = () => {
   const { content } = useSiteContent();
@@ -16,12 +21,25 @@ const HelpAdviceContent = () => {
         <div className="row jc-center">
           <div className="col-xl-10">
             <div className="help-advice__intro">
-              <span className="help-advice__eyebrow">{helpAdviceContent.eyebrow}</span>
-              <h2>{helpAdviceContent.title}</h2>
+              <span className="help-advice__eyebrow">
+                {helpAdviceContent.eyebrow}
+              </span>
+              <h2>
+                {helpAdviceContent.title ===
+                defaultSiteContent.helpAdvicePage.title
+                  ? "Common boiler problems"
+                  : helpAdviceContent.title}
+              </h2>
               <p>{helpAdviceContent.description}</p>
             </div>
 
-            <SectionLinks label="Find advice" links={helpAdviceContent.items.map((item) => ({ href: `#${toAnchorId(item.title)}`, label: item.title }))} />
+            <SectionLinks
+              label="Find advice"
+              links={helpAdviceContent.items.map((item) => ({
+                href: `#${toAnchorId(item.title)}`,
+                label: item.title,
+              }))}
+            />
             <div className="help-advice__grid">
               {helpAdviceContent.items.map((section, index) => (
                 <article

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import { SeoCtaBlock } from "@/lib/seo/types";
 import SeoActionLink from "@/components/seo/SeoActionLink";
-import { BRAND_VAN_IMAGE } from "@/lib/brandAssets";
+import { portrait } from "@/lib/brandAssets";
 
 type SeoContactCardProps = {
   company: SeoCompanyInfo;
@@ -12,16 +12,12 @@ type SeoContactCardProps = {
 const SeoContactCard = ({ company, cta }: SeoContactCardProps) => {
   return (
     <aside className="seo-page__sidebar-card">
-      <div className="seo-page__sidebar-image">
-        <Image
-          src={BRAND_VAN_IMAGE}
-          alt="Geo Gas Services side-view van"
-          width={1280}
-          height={720}
-          sizes="(max-width: 991px) 100vw, 360px"
-        />
+      <div className="gg-engineer-panel">
+        <Image src={portrait("aaron_hero")} alt="" width={540} height={540} />
       </div>
-      {cta.eyebrow ? <span className="seo-page__eyebrow">{cta.eyebrow}</span> : null}
+      {cta.eyebrow ? (
+        <span className="seo-page__eyebrow">{cta.eyebrow}</span>
+      ) : null}
       <h2>{cta.heading}</h2>
       <p>{cta.text}</p>
       <div className="seo-page__sidebar-actions">
@@ -36,9 +32,21 @@ const SeoContactCard = ({ company, cta }: SeoContactCardProps) => {
           label={`Call Sussex office ${company.sussexOfficePhoneDisplay}`}
         />
         {cta.primaryHref && cta.primaryLabel ? (
-          <SeoActionLink className="button-2" href={cta.primaryHref} label={cta.primaryLabel} />
+          <SeoActionLink
+            className="button-2"
+            href={cta.primaryHref}
+            label={
+              cta.primaryHref.startsWith("/contact")
+                ? "Request a visit"
+                : cta.primaryLabel
+            }
+          />
         ) : null}
-        <SeoActionLink className="button-2" href={company.whatsappHref} label="WhatsApp us" />
+        <SeoActionLink
+          className="button-2"
+          href={company.whatsappHref}
+          label="WhatsApp us"
+        />
       </div>
     </aside>
   );

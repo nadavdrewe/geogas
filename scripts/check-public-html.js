@@ -2,6 +2,25 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { createHash } = require("node:crypto");
+const artwork = require("./crew-artwork.json");
+
+// Pin the approved originals and the exact web copies. Checking both keeps
+// a changed drawing from passing just because its thumbnail was regenerated.
+for (const [file, expected] of Object.entries(artwork)) {
+  const data = fs.readFileSync(path.join(__dirname, "..", "public", file));
+  assert.equal(
+    createHash("sha256").update(data).digest("hex"),
+    expected,
+    "Original Everyday Heroes artwork changed: " + file,
+  );
+}
+console.log(
+  "Verified " +
+    Object.keys(artwork).length +
+    " original and published artwork files.",
+);
+
 const root = path.join(__dirname, "..", ".next-build", "server", "app");
 let pages = 0;
 let anchors = 0;
@@ -10,15 +29,50 @@ let faqPages = 0;
 function inspect(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
-    if (entry.isDirectory()) { inspect(file); continue; }
+    if (entry.isDirectory()) {
+      inspect(file);
+      continue;
+    }
     if (!entry.name.endsWith(".html")) continue;
     const html = fs.readFileSync(file, "utf8");
-    assert.ok(!html.includes('aria-label="Close competition entry"'), `${file}: competition popup must not mount`);
+    assert.ok(
+      !html.includes('aria-label="Close competition entry"'),
+      `${file}: competition popup must not mount`,
+    );
+    assert.doesNotMatch(
+      html,
+      /\/geo\/(?:job-[a-z-]+|everyday-heroes(?:-small)?|boiler-hero)\.webp/,
+      file + " contains retired redraws",
+    );
+    // Every illustrated header must use a pinned, original portrait.
+    for (const [, src] of html.matchAll(
+      /<img [^>]*src="(\/geo\/crew\/[^"]+)"/g,
+    )) {
+      assert.ok(
+        Object.hasOwn(artwork, src.slice(1)),
+        "Unapproved portrait on " + file,
+      );
+    }
+    if (html.includes('class="gg-mast-art"')) {
+      const src = html.match(
+        /class="gg-mast-art"[^>]*><img [^>]*src="([^"]+)"/,
+      )?.[1];
+      assert.ok(
+        src?.startsWith("/geo/crew/") && Object.hasOwn(artwork, src.slice(1)),
+        "Unexpected page illustration on " + file,
+      );
+    }
     pages++;
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
-    for (const nav of html.matchAll(/<nav\b[^>]*class="section-links"[^>]*>([\s\S]*?)<\/nav>/g)) {
+    for (const nav of html.matchAll(
+      /<nav\b[^>]*class="section-links"[^>]*>([\s\S]*?)<\/nav>/g,
+    )) {
       for (const link of nav[1].matchAll(/href="#([^"]+)"/g)) {
-        assert.equal(ids.filter((id) => id === link[1]).length, 1, `${file}: invalid contents link #${link[1]}`);
+        assert.equal(
+          ids.filter((id) => id === link[1]).length,
+          1,
+          `${file}: invalid contents link #${link[1]}`,
+        );
         anchors++;
       }
     }
@@ -31,5 +85,331 @@ function inspect(directory) {
 }
 
 inspect(root);
-assert.ok(pages > 0 && anchors > 0 && faqPages > 0, "Expected generated public pages and navigation");
-console.log(`Public HTML checks passed: ${pages} pages, ${anchors} contents anchors, ${faqPages} FAQ pages.`);
+assert.ok(
+  pages > 0 && anchors > 0 && faqPages > 0,
+  "Expected generated public pages and navigation",
+);
+console.log(
+  `Public HTML checks passed: ${pages} pages, ${anchors} contents anchors, ${faqPages} FAQ pages.`,
+);
+
+// Check the HTML Google can fetch, including the static output for [slug].
+const sitemap = fs.readFileSync(path.join(root, "sitemap.xml.body"), "utf8");
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  (match) => new URL(match[1]),
+);
+const paths = new Set(locations.map((url) => url.pathname));
+assert.equal(paths.size, locations.length, "Duplicate sitemap path");
+for (const route of [
+  "/",
+  "/gas-engineer-london",
+  "/gas-supplier-london",
+  "/boiler-repair",
+  "/landlord-gas-safety-certificate",
+  "/pricing",
+  "/contact",
+]) {
+  assert.ok(paths.has(route), "Missing sitemap path " + route);
+}
+const graph = new Map();
+const titles = new Set();
+const descriptions = new Set();
+const canonicalSite = locations[0].origin;
+let structured = 0;
+for (const url of locations) {
+  const route = url.pathname;
+  assert.equal(url.origin, canonicalSite, "Mixed sitemap hosts");
+  const filename = (route === "/" ? "index" : route.slice(1)) + ".html";
+  const html = fs.readFileSync(path.join(root, filename), "utf8");
+  const links = new Set();
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+    const target = new URL(href, url);
+    if (target.origin === canonicalSite && paths.has(target.pathname)) {
+      links.add(target.pathname);
+    }
+  }
+  graph.set(route, links);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.ok(title && !titles.has(title), route + " needs a distinct title");
+  titles.add(title);
+  const description = html.match(
+    /<meta name="description" content="([^"]+)"/,
+  )?.[1];
+  assert.ok(
+    description && !descriptions.has(description),
+    route + " needs a distinct description",
+  );
+  assert.ok(!/Sussex and Sussex/i.test(html), route + " repeats the region");
+  descriptions.add(description);
+  assert.equal(url.protocol, "https:");
+  assert.ok(
+    !url.search && !url.hash,
+    "Sitemap must contain canonical routes only",
+  );
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+  assert.equal(new URL(ogUrl).href, url.href, route + " social URL mismatch");
+  assert.doesNotMatch(
+    html,
+    /<meta name="robots" content="[^"]*noindex/i,
+    route,
+  );
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, route + " needs one H1");
+  const canonicals = [
+    ...html.matchAll(/<link rel="canonical" href="([^"]+)"/g),
+  ];
+  assert.equal(canonicals.length, 1, route + " needs one canonical");
+  assert.equal(
+    new URL(canonicals[0][1]).href,
+    url.href,
+    route + " canonical mismatch",
+  );
+  for (const [, json] of html.matchAll(
+    /<script type="application\/ld\+json">([^<]+)<\/script>/g,
+  )) {
+    const data = JSON.parse(json);
+    assert.ok(
+      data["@context"] && data["@type"],
+      route + " missing schema context or type",
+    );
+    if (data["@type"] === "BreadcrumbList") {
+      const trail = data.itemListElement;
+      assert.equal(
+        trail.at(-1).item,
+        url.href,
+        route + " incorrect breadcrumb destination",
+      );
+      for (const [index, crumb] of trail.entries()) {
+        assert.equal(crumb.position, index + 1);
+        assert.ok(
+          paths.has(new URL(crumb.item).pathname),
+          route + " missing breadcrumb page",
+        );
+      }
+    }
+    structured++;
+  }
+  if (route === "/") {
+    assert.match(html, /href="\/gas-engineer-london"/);
+    assert.match(html, /href="\/contact#request"/);
+  }
+}
+// Only real anchors in the rendered HTML count towards discovery.
+const reachable = new Set(["/", ...graph.get("/")]);
+for (const first of graph.get("/")) {
+  for (const second of graph.get(first)) reachable.add(second);
+}
+for (const route of paths) {
+  assert.ok(reachable.has(route), route + " is more than two links from home");
+}
+assert.ok(structured > 0, "Expected JSON-LD");
+console.log(
+  `Sitemap checks passed for ${paths.size} pages and ${structured} JSON-LD blocks.`,
+);
+
+const pageOutput = (name) =>
+  fs.readFileSync(path.join(root, name + ".html"), "utf8");
+const supplier = pageOutput("gas-supplier-london");
+assert.match(supplier, /<h1[^>]*>Who is my gas supplier.*?in London\?/);
+assert.match(supplier, /href="https:\/\/findmysupplier\.energy\/"/);
+assert.match(supplier, /href="tel:0800111999"/);
+assert.doesNotMatch(supplier, /"@type":"Service"/);
+for (const source of [
+  "index",
+  "gas-engineer-london",
+  "guides",
+  "faq",
+  "gas-engineer",
+]) {
+  assert.ok(
+    pageOutput(source).includes('href="/gas-supplier-london"'),
+    source + " needs a supplier guide link",
+  );
+}
+const london = pageOutput("gas-engineer-london");
+for (const route of paths) {
+  if (!/-(camden|hackney|islington)$/.test(route)) continue;
+  assert.ok(
+    london.includes('href="' + route + '"'),
+    route + " missing from London",
+  );
+  assert.ok(
+    pageOutput(route.slice(1)).includes('href="/gas-engineer-london"'),
+    route + " missing London link",
+  );
+}
+const poses = [
+  "sophia_normal",
+  "james_hero",
+  "geo_normal",
+  "aaron_hero",
+  "matthew_normal",
+  "mia_normal",
+];
+for (const page of ["index", "gas-engineer-london"]) {
+  const crew =
+    pageOutput(page).match(
+      /<div class="gg-crew"[^>]*>([\s\S]*?)<\/div>/,
+    )?.[1] ?? "";
+  assert.deepEqual(
+    [...crew.matchAll(/src="([^"]+)"/g)].map((m) => m[1]),
+    (page === "index"
+      ? poses
+      : ["james_hero", "geo_normal", "aaron_hero", "matthew_normal"]
+    ).map((p) => "/geo/crew/" + p + ".webp"),
+    "Unexpected team lineup on " + page,
+  );
+}
+for (const name of ["index", "gas-engineer-london"]) {
+  const html = pageOutput(name);
+  assert.match(html, /class="gg-rate-finder"/);
+  assert.match(html, /href="\/pricing#servicing-prices"/);
+}
+assert.match(pageOutput("faq"), /id="question-search"/);
+assert.match(pageOutput("guides"), /id="guide-search"/);
+const prices = pageOutput("pricing");
+const plannedRates =
+  /<dt>(?:Boiler servicing|Landlord gas inspection)[^<]*<\/dt><dd>[^<]*<\/dd>/gi;
+assert.deepEqual(
+  london.match(plannedRates),
+  prices.match(plannedRates),
+  "Planned London visit prices must match the pricing page",
+);
+for (const job of ["gas-engineer", "plumbing", "drains"]) {
+  assert.ok(
+    prices.includes('href="/contact?service=' + job + '#request"'),
+    "Missing booking link for " + job,
+  );
+}
+const contact = pageOutput("contact");
+assert.match(
+  contact,
+  /class="gg-urgent"[^>]*>[\s\S]*?src="\/geo\/crew\/matthew_normal\.webp"/,
+);
+for (const van of ["van1", "van2"])
+  assert.ok(
+    pageOutput("about").includes('src="/cartoons/' + van + '.jpeg"'),
+    "Missing original van",
+  );
+
+const about = pageOutput("about");
+const profileImages = [
+  ...about.matchAll(
+    /<span class="gg-profile-picture"><img [^>]*?src="([^"]+)"/g,
+  ),
+];
+assert.equal(
+  profileImages.length,
+  6,
+  "Expected the six original team portraits",
+);
+for (const [, src] of profileImages) {
+  assert.ok(
+    src.startsWith("/geo/crew/") && Object.hasOwn(artwork, src.slice(1)),
+    "Unknown team artwork",
+  );
+}
+assert.doesNotMatch(about, /src="\/geo\/team-comic/);
+const issues = [...paths].filter((route) => route.startsWith("/comics/"));
+const library = pageOutput("comics");
+assert.ok(issues.length >= 6, "Some comics are missing from the sitemap");
+assert.doesNotMatch(
+  library,
+  /src="\/geo\/(?:team-comic|crew\/(?:mia|sophia)_)/,
+);
+const comicCast = {
+  "garden-geyser": ["Aaron", "aaron"],
+  "duck-on-the-loose": ["Matthew", "matthew"],
+  "the-big-freeze": ["Geo", "geo"],
+  "extra-time": ["James", "james"],
+  "the-midnight-drip": ["Matthew", "matthew"],
+  "one-vital-call": ["James", "james"],
+};
+const allPanels = new Set();
+for (const route of issues) {
+  assert.ok(library.includes('href="' + route + '"'), "No cover for " + route);
+  const html = pageOutput(route.slice(1));
+  const panels = html.match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? "";
+  const scenePaths = [
+    ...panels.matchAll(/src="(\/geo\/comics\/[^"]+\.webp)"/g),
+  ].map((match) => match[1]);
+  assert.equal(scenePaths.length, 4, "Expected four scenes in " + route);
+  for (const [index, src] of scenePaths.entries()) {
+    assert.ok(
+      src.endsWith("-" + (index + 1) + ".webp"),
+      "Unexpected panel order on " + route,
+    );
+    assert.ok(
+      !allPanels.has(src) &&
+        fs.existsSync(path.join(__dirname, "..", "public", src)),
+      "Repeated or missing scene " + src,
+    );
+    allPanels.add(src);
+  }
+  assert.match(panels, /src="\/geo\/crew\//);
+  assert.doesNotMatch(panels, /Maya|Sophia|mia_normal|sophia_normal/);
+  const [hero, portrait] = comicCast[route.split("/").pop()];
+  assert.ok(
+    html.includes("Meet " + hero) || html.includes("Meet <!-- -->" + hero),
+    "Incorrect profile on " + route,
+  );
+  for (const [, pose] of html.matchAll(/src="\/geo\/crew\/(\w+)\.webp"/g)) {
+    assert.ok(
+      pose === portrait + "_hero" || pose === portrait + "_normal",
+      "Incorrect portrait on " + route,
+    );
+  }
+  assert.match(html, /Read as text/);
+  assert.match(html, /href="\/comics"/);
+}
+assert.match(pageOutput("comics/one-vital-call"), /href="tel:0800111999"/);
+for (const page of ["about", "index"]) {
+  const feature =
+    pageOutput(page).match(
+      /<section [^>]*id="home-story"[^>]*>([\s\S]*?)<\/section>/,
+    )?.[1] ?? "";
+  assert.match(feature, /href="\/comics"/);
+  assert.match(feature, /href="\/comics\//);
+}
+console.log(
+  "Checked " +
+    issues.length +
+    " comics and " +
+    allPanels.size +
+    " distinct panels.",
+);
+const services = pageOutput("services");
+const plans = pageOutput("contracts");
+const options = new Set(
+  [...contact.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]),
+);
+for (const key of ["geo-starter", "geo-complete"]) {
+  assert.ok(
+    plans.includes('href="/contact?service=' + key + '#request"'),
+    "Missing plan link for " + key,
+  );
+}
+for (const [page, count] of [
+  ["index", 6],
+  ["services", 9],
+]) {
+  const cards = [
+    ...pageOutput(page).matchAll(/<a [^>]*class="gg-job"[^>]*>[\s\S]*?<\/a>/g),
+  ];
+  assert.equal(cards.length, count, "Missing service selections on " + page);
+  for (const [card] of cards) {
+    const image = card.match(
+      /src="(\/geo\/crew\/[a-z]+_(?:hero|normal)\.webp)"/,
+    )?.[1];
+    assert.ok(
+      image && Object.hasOwn(artwork, image.slice(1)),
+      "Missing service artwork",
+    );
+  }
+}
+for (const [, key] of (services + plans).matchAll(
+  /href="\/contact\?service=([^"#]+)#request"/g,
+)) {
+  assert.ok(options.has(key), "Unavailable request option " + key);
+}
+assert.ok(options.has("other"), "Missing free-text enquiry");
+console.log("Service artwork, request options and cover links passed.");

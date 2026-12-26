@@ -1,5 +1,5 @@
 /* Public-site visual system. Keep admin tools outside this scope. */
-body:has(.header-two) {
+body:has(.gg-header) {
   --ui-page-bg: #f7f8fa;
   --ui-ink: #19232e;
   --ui-copy: #526171;
@@ -205,7 +205,7 @@ body:has(.header-two) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.header-two) {
+  body:has(.gg-header) {
     scroll-behavior: auto;
     [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
   }

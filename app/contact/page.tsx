@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo/sectionMetadata";
+import { buildSeoCompanyInfo } from "@/lib/seo/company";
+import { buildBusinessSchema } from "@/lib/seo/schema";
+import SeoStructuredData from "@/components/seo/SeoStructuredData";
 import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import BreadCrumb from "@/components/layout/banner/BreadCrumb";
-import ContactArea from "@/components/containers/ContactArea";
-import InnerPageEngineerSpot from "@/components/containers/InnerPageEngineerSpot";
-import SubscribeArea from "@/components/containers/home/SubscribeArea";
 import FooterTwo from "@/components/layout/footer/FooterTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import CustomCursor from "@/components/layout/CustomCursor";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
+import Enquiry from "@/components/site/Enquiry";
+import { SafetyNotice } from "@/components/site/Services";
+import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -16,45 +15,35 @@ export async function generateMetadata(): Promise<Metadata> {
   const pageContent = content.pages.contact;
 
   return buildPageMetadata({
-    title: pageContent.metaTitle,
-    description: pageContent.metaDescription,
+    ...sectionMetadata("contact", pageContent),
     path: "/contact",
     siteUrl: content.global.siteUrl,
     siteName: content.global.companyName,
   });
 }
 
-const page = async () => {
-  const content = await getSiteContent();
-  const pageContent = content.pages.contact;
-  const heroSpot = pageContent.heroSpot;
-
+export default async function ContactPage() {
+  const company = buildSeoCompanyInfo(await getSiteContent());
   return (
     <>
       <HeaderTwo />
-      <BreadCrumb title={pageContent.breadcrumbTitle} />
-      <InnerPageEngineerSpot
-        eyebrow={heroSpot.eyebrow}
-        name={heroSpot.name}
-        role={heroSpot.role}
-        imageSrc={heroSpot.imageSrc}
-        imageAlt={heroSpot.imageAlt}
-        heading={heroSpot.heading}
-        description={heroSpot.description}
-        ctaHref={heroSpot.ctaHref}
-        ctaLabel={heroSpot.ctaLabel}
-        secondaryCtaHref={heroSpot.secondaryCtaHref}
-        secondaryCtaLabel={heroSpot.secondaryCtaLabel}
-        accent={heroSpot.accent}
-      />
-      <ContactArea />
-      <SubscribeArea />
+      <main className="gg-site">
+        <SeoStructuredData
+          items={[
+            buildBusinessSchema(company),
+            {
+              "@context": "https://schema.org",
+              "@type": "ContactPage",
+              url: company.siteUrl + "/contact",
+              name: "Contact " + company.name,
+              mainEntity: { "@id": company.siteUrl + "/#business" },
+            },
+          ]}
+        />
+        <SafetyNotice />
+        <Enquiry />
+      </main>
       <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
     </>
   );
-};
-
-export default page;
+}

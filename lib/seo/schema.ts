@@ -22,80 +22,109 @@ const buildFaqSchema = (faq: SeoFaqItem[]) => ({
   })),
 });
 
-const buildBreadcrumbSchema = (page: SeoPage, company: SeoCompanyInfo) => ({
+export const buildBreadcrumbs = (
+  company: SeoCompanyInfo,
+  trail: { name: string; path: string }[],
+) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: [
-    {
+  itemListElement: [{ name: "Home", path: "/" }, ...trail].map(
+    ({ name, path }, index) => ({
       "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: company.siteUrl,
+      position: index + 1,
+      name,
+      item: absoluteUrl(path, company),
+    }),
+  ),
+});
+
+const buildBreadcrumbSchema = (page: SeoPage, company: SeoCompanyInfo) =>
+  buildBreadcrumbs(company, [
+    page.type === "location_service"
+      ? { name: "London", path: "/gas-engineer-london" }
+      : page.type === "service"
+        ? { name: "Services", path: "/services" }
+        : { name: "Guides", path: "/guides" },
+    { name: page.h1, path: "/" + page.slug },
+  ]);
+
+export const buildBusinessSchema = (company: SeoCompanyInfo) => ({
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "@id": company.siteUrl + "/#business",
+  name: company.name,
+  url: company.siteUrl,
+  telephone: company.londonOfficePhoneHref.replace("tel:", ""),
+  email: company.email,
+  areaServed: Array.from(
+    new Set([
+      ...company.serviceAreas.filter((area) => area !== "London and Sussex"),
+      "London",
+      "Sussex",
+      "Hackney",
+    ]),
+  ),
+  sameAs: company.profiles,
+  image: company.siteUrl + "/geo/engineer.webp",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: company.londonOfficePhoneHref.replace("tel:", ""),
+      areaServed: "London",
+      contactType: "customer service",
     },
     {
-      "@type": "ListItem",
-      position: 2,
-      name: page.h1,
-      item: `${company.siteUrl}/${page.slug}`,
+      "@type": "ContactPoint",
+      telephone: company.sussexOfficePhoneHref.replace("tel:", ""),
+      areaServed: "Sussex",
+      contactType: "customer service",
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: company.emergencyPhoneHref.replace("tel:", ""),
+      contactType: "emergency repairs",
     },
   ],
 });
 
-const buildBusinessSchema = (page: SeoPage, company: SeoCompanyInfo) => ({
-  "@context": "https://schema.org",
-  "@type": "HVACBusiness",
-  name: company.name,
-  url: company.siteUrl,
-  telephone: company.primaryPhoneDisplay,
-  email: company.email,
-  areaServed: company.serviceAreas,
-  description: page.metaDescription,
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
+const buildPageSchema = (page: SeoPage, company: SeoCompanyInfo) => {
+  const common = {
+    "@context": "https://schema.org",
     name: page.h1,
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: page.h1,
-          description: page.intro,
-          areaServed: company.serviceAreas,
-          url: `${company.siteUrl}/${page.slug}`,
-        },
-      },
-    ],
-  },
-});
-
-const buildPageSchema = (page: SeoPage, company: SeoCompanyInfo) => ({
-  "@context": "https://schema.org",
-  "@type":
-    page.type === "problem" || page.type === "part_guide" || page.type === "guide"
-      ? "Article"
-      : "Service",
-  name: page.h1,
-  headline: page.h1,
-  description: page.metaDescription,
-  url: `${company.siteUrl}/${page.slug}`,
-  about: page.linkTitle,
-  provider: {
-    "@type": "Organization",
-    name: company.name,
-    url: company.siteUrl,
-    telephone: company.primaryPhoneDisplay,
-  },
-  offers: page.pricingGuidance
-    ? {
-        "@type": "Offer",
-        description: page.pricingGuidance,
-      }
-    : undefined,
-});
+    description: page.metaDescription,
+    url: company.siteUrl + "/" + page.slug,
+  };
+  const business = { "@id": company.siteUrl + "/#business" };
+  if (
+    page.type === "problem" ||
+    page.type === "part_guide" ||
+    page.type === "guide"
+  ) {
+    return {
+      ...common,
+      "@type": "Article",
+      headline: page.h1,
+      publisher: business,
+      author: business,
+      inLanguage: "en-GB",
+    };
+  }
+  return {
+    ...common,
+    "@type": "Service",
+    provider: business,
+    serviceType:
+      page.type === "location_service"
+        ? page.serviceKey.replaceAll("-", " ")
+        : page.linkTitle,
+    areaServed:
+      page.type === "location_service" ? page.location : page.areasCovered,
+  };
+};
 
 export const buildSeoSchemas = (page: SeoPage, company: SeoCompanyInfo) => {
   return [
-    buildBusinessSchema(page, company),
+    buildBusinessSchema(company),
     buildPageSchema(page, company),
     buildBreadcrumbSchema(page, company),
     buildFaqSchema(page.faq),
@@ -112,23 +141,6 @@ export const buildGuidesHubSchemas = (company: SeoCompanyInfo) => {
         "Guides, problem pages and parts pages for boiler repair, gas safety and local call-outs across London and Sussex.",
       url: absoluteUrl("/guides", company),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: company.siteUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Guides",
-          item: absoluteUrl("/guides", company),
-        },
-      ],
-    },
+    buildBreadcrumbs(company, [{ name: "Guides", path: "/guides" }]),
   ];
 };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteContentProvider } from "@/components/providers/SiteContentProvider";
-import InternalLinkNavigationFix from "@/components/layout/InternalLinkNavigationFix";
+import Signals from "@/components/site/Signals";
 import WhatsAppWidget from "@/components/chatbot/WhatsAppWidget";
 import { getSiteContent } from "@/lib/siteContent";
 
@@ -12,14 +12,16 @@ import "@/public/icons/css/all.min.css";
 import "yet-another-react-lightbox/styles.css";
 // main styles
 import "@/public/scss/main.scss";
+import "./geogas.css";
+import "./everyday-heroes.css";
+import "./site-detail.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const siteUrl = content.global.siteUrl;
   const companyName = content.global.companyName;
   const title = `${companyName} | Gas, Boiler & Plumbing Experts`;
-  const description =
-    `${companyName} provides gas, boiler, plumbing, drainage, building works and carpentry support, landlord gas safety checks, and emergency response.`;
+  const description = `${companyName} provides gas, boiler, plumbing, drainage, building works and carpentry support, landlord gas safety checks, and emergency response.`;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -69,10 +71,10 @@ export default async function RootLayout({
   const content = await getSiteContent();
 
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body>
         <SiteContentProvider initialContent={content}>
-          <InternalLinkNavigationFix />
+          <Signals />
           {children}
           <WhatsAppWidget />
         </SiteContentProvider>

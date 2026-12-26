@@ -1,0 +1,223 @@
+.row {
+  background:
+    radial-gradient(#e9dcb9 1px, transparent 1.3px) 0 0/6px 6px,
+    #fff7df;
+  padding: clamp(32px, 4vw, 64px) 0;
+  border-block: 3px solid var(--ink);
+}
+.heading,
+.heading h2,
+.heading a,
+.card,
+.copy b,
+.links,
+.profile,
+.profile strong,
+.help div,
+.help a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.heading h2,
+.copy strong,
+.links strong {
+  font: 400 clamp(22px, 2.2vw, 34px)/1.16 var(--display);
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+.heading h2 svg {
+  color: var(--red);
+}
+.heading a,
+.help a,
+.copy b {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ae1421;
+}
+.heading a,
+.help a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.card,
+.links .profile,
+.help {
+  background: white;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px var(--ink);
+  overflow: hidden;
+  position: relative;
+}
+.grid .card {
+  gap: 0;
+  color: var(--ink);
+  align-items: stretch;
+}
+.art {
+  position: relative;
+  width: 41%;
+  flex: none;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  background: #ffcc24;
+}
+.art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.art img + img {
+  height: 89%;
+  bottom: 0;
+  left: -3%;
+  object-position: top center;
+  transition: transform 0.2s;
+}
+.card:hover .art img + img {
+  transform: scale(1.04);
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 21px 12px 20px 9px;
+}
+.copy strong,
+.links strong {
+  font-size: clamp(21px, 1.8vw, 28px);
+}
+.copy small,
+.links small {
+  font: 800 12px/1.5 var(--body-font);
+  color: #99202b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.copy b {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.grid .card:only-child {
+  grid-column: 1/-1;
+}
+.card:only-child .art {
+  width: min(35%, 340px);
+}
+.card:only-child .copy {
+  max-width: 580px;
+}
+.card:only-child img + img {
+  object-fit: contain;
+}
+.links {
+  margin: 28px 0 8px;
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.links .profile {
+  background: #ffda32;
+  padding-right: 22px;
+  gap: 14px;
+  flex: 1 1 265px;
+}
+.profile img {
+  width: 100px;
+  height: 110px;
+  object-fit: cover;
+  object-position: top center;
+  align-self: end;
+}
+.profile:hover strong,
+.card:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.links small {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 5px;
+}
+.help {
+  padding: 18px 24px;
+  flex: 2 1 390px;
+}
+.help div {
+  margin-top: 10px;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.help a:first-child {
+  background: var(--red);
+  color: white;
+  padding: 10px 14px;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .card .art {
+    width: 34%;
+    max-width: 260px;
+  }
+  .art img + img {
+    object-fit: contain;
+  }
+}
+@media (max-width: 520px) {
+  .heading h2 {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .heading h2 svg {
+    display: none;
+  }
+  .heading a {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .help {
+    padding: 16px;
+  }
+  .profile img {
+    width: 76px;
+    height: 94px;
+  }
+  .links .profile {
+    padding-right: 6px;
+    gap: 6px;
+  }
+  .card:only-child {
+    flex-direction: column;
+  }
+  .card:only-child .art {
+    width: 100%;
+    max-width: none;
+    height: 140px;
+    clip-path: none;
+  }
+  .card:only-child .copy {
+    padding: 16px;
+  }
+}
+@media print {
+  .row,
+  .links {
+    display: none;
+  }
+}

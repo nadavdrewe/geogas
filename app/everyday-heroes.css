@@ -1,0 +1,812 @@
+@font-face {
+  font-family: Anton;
+  src: url("/geo/anton.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Each position is a supplied portrait. Keep the face centred on --x.
+   Background, scale and spacing belong to the page, never to the drawing. */
+.gg-crew {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: min(55%, 935px);
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gg-crew img {
+  position: absolute;
+  max-width: none;
+  width: var(--size);
+  height: auto;
+  top: var(--top);
+  left: calc(var(--x) - var(--size) / 2);
+  z-index: var(--layer);
+}
+.gg-crew [data-pose="sophia_normal"] {
+  --x: 9.45%;
+  --size: 45.5%;
+  --top: 46.5%;
+  --layer: 3;
+}
+.gg-crew [data-pose="james_hero"] {
+  --x: 23.6%;
+  --size: 56%;
+  --top: 17.5%;
+  --layer: 2;
+}
+.gg-crew [data-pose="geo_normal"] {
+  --x: 40.75%;
+  --size: 60.5%;
+  --top: 11.5%;
+  --layer: 4;
+}
+.gg-crew [data-pose="aaron_hero"] {
+  --x: 56.95%;
+  --size: 65%;
+  --top: 7%;
+  --layer: 5;
+}
+.gg-crew [data-pose="matthew_normal"] {
+  --x: 77.55%;
+  --size: 58%;
+  --top: 15%;
+  --layer: 2;
+}
+.gg-crew [data-pose="mia_normal"] {
+  --x: 90.65%;
+  --size: 46.5%;
+  --top: 41%;
+  --layer: 3;
+}
+.gg-hero > .gg-wrap {
+  display: flex;
+  align-items: center;
+  min-height: min(39vw, 636px);
+}
+.gg-intro,
+.gg-london .gg-wrap {
+  padding-block: clamp(54px, 4.8vw, 88px);
+}
+.gg-intro {
+  width: 50%;
+}
+.gg-kicker {
+  color: white;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: clamp(12px, 1vw, 16px);
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 17px 8px 13px;
+  margin: 0 0 22px 4px;
+  background: var(--ink);
+  transform: skew(-7deg);
+  box-shadow: 3px 3px 0 var(--gold);
+}
+.gg-kicker svg {
+  color: var(--gold);
+}
+.gg-site .gg-burst h1 {
+  width: fit-content;
+  font: 400 clamp(52px, 5.29vw, 78px)/1.075 var(--display);
+  text-transform: uppercase;
+  text-wrap: nowrap;
+  letter-spacing: 0.005em;
+  color: #fff;
+  transform: skewX(-6deg);
+  margin-left: 0.08em;
+  text-shadow: 0.044em 0.054em 0 #310e19;
+}
+.gg-site .gg-burst h1 span {
+  display: block;
+  color: #ffda38;
+}
+.gg-site .gg-burst h1 + p {
+  max-width: min(34vw, 462px);
+  text-wrap: balance;
+  margin-top: 24px;
+  color: white;
+  font: 600 clamp(16px, 1.23vw, 19px)/1.56 var(--body-font);
+}
+.gg-site .gg-burst .gg-btn {
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.gg-site .gg-burst .gg-outline {
+  color: white;
+  background: var(--ink);
+  border-color: white;
+}
+.gg-site .gg-burst .gg-btn:hover {
+  color: var(--ink);
+  background: #fff;
+  transform: translateY(-2px);
+}
+.gg-site .gg-burst .gg-btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.gg-site .gg-london {
+  padding: 0;
+}
+.gg-london .gg-crew {
+  width: min(51%, 780px);
+  bottom: -10%;
+}
+.gg-site .gg-london h1 {
+  font-size: clamp(48px, 5vw, 72px);
+}
+.gg-site .gg-london h1 + p {
+  max-width: min(39vw, 545px);
+}
+.gg-london .gg-actions {
+  width: fit-content;
+  max-width: 48%;
+}
+.gg-bar .gg-gas-help {
+  color: #ffda53;
+}
+.gg-bar i {
+  background: var(--gold);
+}
+.gg-head .gg-call {
+  border-color: var(--red);
+  color: white;
+  background: var(--red);
+  border-radius: 6px;
+}
+.gg-head .gg-call svg {
+  color: inherit;
+}
+.gg-head .gg-call:hover {
+  background: #a40f20;
+}
+.gg-strip {
+  background: white;
+  box-shadow: 0 6px 18px #131e2b09;
+}
+.gg-strip .gg-wrap {
+  min-height: 82px;
+}
+.gg-section .gg-label::before,
+.gg-enquiry .gg-label::before {
+  transform: skew(-20deg);
+  height: 13px;
+  width: 6px;
+  margin: 0 18px 0 3px;
+  background: currentColor;
+  box-shadow:
+    9px 0 currentColor,
+    18px 0 var(--gold);
+}
+.gg-site .gg-heading h2 {
+  font: 400 clamp(32px, 3.25vw, 53px)/1.15 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+/* Service panels keep the work and the headline side by side. */
+.gg-jobs {
+  gap: 24px;
+}
+.gg-jobs .gg-job {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 3px 4px 0 var(--ink);
+  overflow: hidden;
+  background: white;
+}
+.gg-job-art {
+  position: relative;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.gg-portrait {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-conic-gradient(
+      from 5deg at 46% 48%,
+      #fff4 0 6deg,
+      transparent 6.5deg 17deg
+    ),
+    radial-gradient(ellipse at 46% 48%, #fffbc7, #ffd62e 56%, #ff9d1c);
+}
+.gg-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#9c350843 1px, transparent 1.3px) 0 0 / 5px 5px;
+  mask-image: linear-gradient(135deg, black, transparent 50%, black);
+}
+.gg-portrait img {
+  position: absolute;
+  top: 6%;
+  height: 178%;
+  width: auto;
+  max-width: none;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gg-portrait[data-pose="james_hero"] img,
+.gg-portrait[data-pose="matthew_hero"] img {
+  height: 155%;
+}
+.gg-job-art .gg-portrait {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, calc(100% - 2px) 0, calc(100% - 16px) 100%, 0 100%);
+}
+.gg-job-art .gg-portrait img {
+  left: 47%;
+}
+.gg-job-art
+  .gg-portrait:is([data-pose="james_hero"], [data-pose="matthew_hero"])
+  img {
+  left: 53%;
+}
+.gg-job-art svg {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  width: clamp(30px, 2.55vw, 39px);
+  height: auto;
+  padding: 6px;
+  border: 2px solid var(--ink);
+  box-shadow: 1px 2px var(--ink);
+  color: var(--ink);
+  background: white;
+  border-radius: 50%;
+}
+.gg-picker .gg-portrait svg {
+  display: none;
+}
+.gg-job-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 14px 18px 12px;
+  min-height: 165px;
+}
+.gg-job-copy h3 {
+  font: 400 clamp(21px, 1.8vw, 26px)/1.16 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.gg-job-copy p {
+  margin: 9px 0 14px;
+  font: 550 14px/1.46 var(--body-font);
+  text-wrap: pretty;
+}
+.gg-job-copy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #b01625;
+}
+.gg-jobs .gg-job:is(:hover, :focus-visible) {
+  background-color: #fff6d4;
+}
+.gg-job:is(:hover, :focus-visible) .gg-job-copy span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1199px) {
+  .gg-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .gg-job-copy h3 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 800px) {
+  .gg-jobs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .gg-jobs .gg-job {
+    grid-template-columns: min(39%, 167px) minmax(0, 1fr);
+  }
+  .gg-job-copy {
+    min-height: clamp(124px, 34vw, 150px);
+    padding: 13px 10px 13px 8px;
+  }
+  .gg-job-copy h3 {
+    font-size: clamp(20px, 5.9vw, 26px);
+  }
+  .gg-job-copy p {
+    margin: 6px 0 9px;
+  }
+}
+@media (max-width: 375px) {
+  .gg-job-copy p {
+    font-size: 13px;
+  }
+  .gg-job-copy span {
+    font-size: 13px;
+  }
+}
+.gg-vans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.gg-vans img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.gg-profile-picture {
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  box-shadow: 3px 3px var(--gold);
+  background: var(--gold);
+}
+.gg-profile-picture img[src^="/geo/crew/"] {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  height: 178%;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gg-profile-picture
+  img:is([src$="/james_hero.webp"], [src$="/matthew_hero.webp"]) {
+  height: 155%;
+  left: 54%;
+}
+.gg-profiles details[open] .gg-profile-picture {
+  box-shadow: 3px 3px var(--red);
+}
+.gg-title:not(.gg-burst),
+.gg-detail {
+  background:
+    linear-gradient(
+      107deg,
+      transparent 74%,
+      #ffffff75 74% 76%,
+      transparent 76% 78%,
+      #ffffffb0 78% 85%,
+      transparent 85%
+    ),
+    linear-gradient(100deg, #fcfaf4, #fff3c5);
+  border-block: 2px solid var(--ink);
+}
+.gg-title:not(.gg-burst) h1,
+.gg-content .gg-detail h1 {
+  font: 400 clamp(38px, 4.2vw, 64px)/1.12 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.gg-content .gg-facts {
+  box-shadow: 4px 4px 0 var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+}
+.gg-detail-photo {
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  border-radius: 7px;
+}
+@media (max-width: 1050px) {
+  .gg-intro,
+  .gg-london .gg-wrap {
+    padding-block: 44px;
+  }
+  .gg-site .gg-burst h1 {
+    font-size: 5.75vw;
+  }
+  .gg-burst .gg-actions {
+    gap: 12px;
+    margin-top: 23px;
+  }
+  .gg-site .gg-burst .gg-btn {
+    padding: 13px;
+    min-height: 49px;
+    font-size: 14px;
+  }
+  .gg-crew {
+    width: 54%;
+  }
+  .gg-london .gg-crew {
+    bottom: 0;
+    width: 55%;
+  }
+  .gg-london .gg-actions {
+    max-width: 50%;
+  }
+  .gg-london .gg-btn svg:last-child:not(:only-child) {
+    display: none;
+  }
+}
+@media (min-width: 801px) and (max-width: 920px) {
+  .gg-burst .gg-btn svg:last-child:not(:only-child) {
+    display: none;
+  }
+  .gg-site .gg-burst .gg-btn {
+    padding: 12px 10px;
+  }
+}
+@media (max-width: 800px) {
+  .gg-crew,
+  .gg-london .gg-crew {
+    width: 100%;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    mask-image: none;
+    margin-top: 4px;
+  }
+
+  .gg-intro,
+  .gg-london .gg-wrap {
+    width: 100%;
+    max-width: 100%;
+    padding: 34px 0 0;
+    text-align: center;
+  }
+  .gg-site .gg-london .gg-wrap {
+    width: 91%;
+  }
+  .gg-site .gg-burst h1 {
+    margin: auto;
+    font-size: min(11vw, 70px);
+  }
+  .gg-site .gg-burst h1 + p {
+    max-width: 460px;
+    margin: 17px auto 0;
+    font-size: 16px;
+  }
+  .gg-burst .gg-actions {
+    justify-content: center;
+    margin: 22px auto 0;
+    max-width: 100%;
+  }
+  .gg-kicker {
+    margin: 0 0 19px;
+    font-size: 11px;
+  }
+  .gg-bar .gg-wrap > a:first-child {
+    display: none;
+  }
+  .gg-london .gg-wrap nav {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .gg-kicker {
+    padding: 6px 12px;
+  }
+  .gg-kicker svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gg-site .gg-burst h1 {
+    font-size: 11.7vw;
+  }
+  .gg-site .gg-burst h1 + p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .gg-burst .gg-actions {
+    gap: 11px;
+  }
+  .gg-site .gg-burst .gg-btn {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .gg-site .gg-london .gg-btn {
+    padding: 12px 9px;
+    font-size: 13px;
+  }
+  .gg-head .gg-tools {
+    gap: 5px;
+  }
+  .gg-bar .gg-wrap {
+    width: calc(100% - 24px);
+  }
+  .gg-bar .gg-wrap a {
+    letter-spacing: -0.02em;
+    gap: 3px;
+  }
+}
+@media (max-width: 375px) {
+  .gg-bar .gg-wrap a {
+    flex-direction: column;
+    justify-content: center;
+    max-width: 48%;
+    row-gap: 0;
+    line-height: 1.3;
+    font-size: 11px;
+  }
+  .gg-bar .gg-wrap {
+    min-height: 44px;
+  }
+  .gg-site .gg-burst .gg-btn {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+  .gg-burst .gg-btn svg:last-child:not(:only-child) {
+    display: none;
+  }
+}
+
+/* Contact and embedded booking form */
+.gg-site .gg-enquiry {
+  background:
+    linear-gradient(
+      110deg,
+      transparent 73%,
+      #fff9 73% 76%,
+      transparent 76% 78%,
+      #fff9 78% 88%,
+      transparent 88%
+    ),
+    linear-gradient(115deg, #fffdf8 0%, #fff5cf 100%);
+  border-block: 2px solid var(--ink);
+  padding-block: clamp(32px, 4vw, 60px);
+}
+.gg-site .gg-enquiry :is(h1, h2) {
+  font: 400 clamp(36px, 3.55vw, 51px)/1.14 var(--display);
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.gg-enquiry-intro .gg-urgent {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.3vw, 22px);
+  margin-top: 26px;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(110deg, #a51a24, #c81425);
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  box-shadow: 3px 3px var(--ink);
+}
+.gg-urgent > .gg-portrait {
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  width: clamp(88px, 8vw, 116px);
+  height: auto;
+  align-self: stretch;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+.gg-urgent > span:last-child {
+  padding: 10px 8px 10px 0;
+}
+.gg-urgent span span {
+  color: #fff;
+  font: 750 15px/1.4 var(--body-font);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gg-urgent svg {
+  color: var(--gold);
+}
+.gg-urgent strong {
+  display: block;
+  color: #ffdc4a;
+  margin-top: 6px;
+  font: 400 clamp(25px, 2.3vw, 36px)/1.16 var(--display);
+  letter-spacing: 0.025em;
+}
+.gg-urgent:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gg-directory a {
+  border-color: #131e2b2b;
+}
+.gg-form {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 5px var(--ink);
+  border-radius: 10px;
+}
+.gg-form .contact__form-area-item {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.gg-form .contact__form :is(input, textarea, select) {
+  border-radius: 5px;
+}
+.gg-picker {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.gg-picker .gg-portrait,
+.gg-calendar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background-color: var(--gold);
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+}
+.gg-select {
+  position: relative;
+  display: grid;
+  align-items: center;
+  background: white;
+  min-height: 51px;
+  padding: 11px 38px 11px 14px;
+  font: 750 16px/1.4 var(--body-font);
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+}
+.gg-select:focus-within {
+  outline: 3px solid #0076ac;
+  outline-offset: 4px;
+}
+/* Native picker with a wrapping display label for smaller phone screens. */
+.gg-form .gg-select select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.gg-select svg {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 13px;
+}
+.gg-form .contact__form .contact__captcha {
+  display: grid;
+  grid-template-columns: 1fr minmax(110px, 35%);
+  align-items: center;
+  gap: 4px 14px;
+  padding: 8px 14px 14px;
+  border-radius: 5px;
+}
+.gg-form .contact__captcha-heading,
+.gg-form .contact__captcha .contact__captcha-error {
+  grid-column: 1 / -1;
+}
+.gg-form .contact__form .contact__captcha button {
+  padding: 4px 0;
+  min-height: 44px;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.gg-form .contact__captcha input {
+  max-width: none;
+  grid-column: 2;
+}
+.gg-site .gg-form .gg-btn {
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  border-radius: 6px;
+}
+.gg-site .gg-form .gg-btn:hover {
+  background: var(--ink);
+  color: white;
+}
+.gg-form .contact__form .contact__form-feedback {
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 16px;
+}
+.gg-form .contact__form .is-success {
+  color: #166534;
+}
+.gg-form .contact__form .is-error,
+.gg-form .contact__captcha .contact__captcha-error {
+  color: #ad1727;
+}
+@media (min-width: 801px) {
+  .gg-enquiry .gg-form {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+}
+@media (min-width: 576px) and (max-width: 800px) {
+  .gg-form .contact__form .col-md-6 {
+    width: 50%;
+  }
+}
+@media (max-width: 1040px) {
+  .gg-urgent span span {
+    font-size: 13px;
+  }
+  .gg-directory a {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .gg-enquiry-intro .gg-label {
+    margin-bottom: 10px;
+  }
+  .gg-site .gg-enquiry-intro p {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .gg-enquiry-intro .gg-urgent {
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .gg-urgent > .gg-portrait {
+    width: 78px;
+  }
+  .gg-urgent strong {
+    margin-top: 3px;
+    font-size: 24px;
+  }
+}
+@media (max-width: 550px) {
+  .gg-picker {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .gg-form .gg-select {
+    padding-inline: 10px 28px;
+  }
+  .gg-select svg {
+    right: 8px;
+  }
+  .gg-form .contact__form .contact__captcha {
+    padding-inline: 10px;
+    gap: 5px 10px;
+  }
+  .gg-form .contact__captcha-heading {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .gg-form .contact__form .contact__captcha > p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .gg-form .contact__captcha input {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 375px) {
+  .gg-site .gg-enquiry :is(h1, h2) {
+    font-size: 31px;
+  }
+  .gg-form {
+    padding: 14px;
+  }
+  .gg-urgent span span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1310px) {
+  body:has(.gg-header)
+    .whatsapp-widget[data-overlap]:not(.is-open):not(:focus-within) {
+    display: none;
+  }
+}

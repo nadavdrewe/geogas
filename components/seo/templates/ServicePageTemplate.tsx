@@ -33,7 +33,7 @@ const ServicePageTemplate = ({ company, page }: ServicePageTemplateProps) => {
       <SeoSectionList sections={page.sections.slice(0, 1)} />
       {featureImage ? <SeoVisualFeature image={featureImage} /> : null}
       <SeoSectionList sections={page.sections.slice(1)} />
-      <SeoBulletPanel items={page.trustSignals || []} title="Why customers book us" />
+      <SeoBulletPanel items={page.trustSignals || []} title="About our engineers" />
       <SeoReviewsBlock reviews={page.reviews || []} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />

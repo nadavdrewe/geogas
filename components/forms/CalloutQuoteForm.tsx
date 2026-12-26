@@ -1,6 +1,9 @@
 "use client";
 
 import { FormEvent, useId, useState } from "react";
+import { isJob, jobs } from "@/components/site/jobs";
+import JobPicker, { type ServiceChoice } from "./JobPicker";
+import { signal } from "@/components/site/Signals";
 import ContactCaptcha, { ContactCaptchaValue } from "./ContactCaptcha";
 
 type CalloutQuoteFormProps = {
@@ -14,6 +17,7 @@ type CalloutQuoteFormProps = {
   submitButtonClassName?: string;
   source?: string;
   showFieldLabels?: boolean;
+  servicePicker?: ServiceChoice;
 };
 
 type SubmitState = {
@@ -39,16 +43,23 @@ const CalloutQuoteForm = ({
   submitButtonClassName = "button-1",
   source = "website-contact-form",
   showFieldLabels = false,
+  servicePicker,
 }: CalloutQuoteFormProps) => {
   const fieldIdPrefix = useId().replace(/:/g, "");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [postcode, setPostcode] = useState("");
-  const [subject, setSubject] = useState("");
+  const [customSubject, setCustomSubject] = useState("");
+  const service = servicePicker?.value ?? "";
+  const job = isJob(service) ? jobs[service] : null;
+  const custom = !servicePicker || service === "other";
+  const subject = custom ? customSubject : (job?.label ?? "");
   const [message, setMessage] = useState("");
   const [captcha, setCaptcha] = useState<ContactCaptchaValue>(defaultCaptcha);
   const [submitState, setSubmitState] = useState<SubmitState>(defaultState);
+
+  const [captchaVersion, refreshCaptcha] = useState(0);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -58,7 +69,10 @@ const CalloutQuoteForm = ({
     }
 
     if (!captcha.token || !captcha.answer.trim()) {
-      setSubmitState({ status: "error", message: "Please complete the security check." });
+      setSubmitState({
+        status: "error",
+        message: "Please complete the security check.",
+      });
       return;
     }
 
@@ -90,9 +104,13 @@ const CalloutQuoteForm = ({
       };
 
       if (!response.ok || !payload.ok) {
+        if (response.status === 403) refreshCaptcha((v) => v + 1);
         setSubmitState({
           status: "error",
-          message: payload.error || "Unable to submit request right now.",
+          message:
+            response.status === 403
+              ? "Please answer the new security question and try again. Your details are still here."
+              : payload.error || "Unable to submit request right now.",
         });
         return;
       }
@@ -102,11 +120,14 @@ const CalloutQuoteForm = ({
         message:
           payload.message || "Thanks, your request has been sent successfully.",
       });
+      signal("enquiry_accepted");
+      refreshCaptcha((v) => v + 1);
       setName("");
       setPhone("");
       setEmail("");
       setPostcode("");
-      setSubject("");
+      setCustomSubject("");
+      servicePicker?.onChange("");
       setMessage("");
     } catch {
       setSubmitState({
@@ -126,20 +147,83 @@ const CalloutQuoteForm = ({
     optional?: boolean;
   }) =>
     showFieldLabels ? (
-      <label className="contact__form-label" htmlFor={`${fieldIdPrefix}-${field}`}>
+      <label
+        className="contact__form-label"
+        htmlFor={`${fieldIdPrefix}-${field}`}
+      >
         {children}
-        {optional ? <span>Optional</span> : <strong aria-hidden="true">Required</strong>}
+        {optional ? (
+          <span>Optional</span>
+        ) : (
+          <strong aria-hidden="true">Required</strong>
+        )}
       </label>
     ) : null;
 
   return (
     <form
-      className={showFieldLabels ? "contact__form contact__form--labelled" : "contact__form"}
+      className={
+        showFieldLabels
+          ? "contact__form contact__form--labelled"
+          : "contact__form"
+      }
       onSubmit={handleSubmit}
+      onChange={() => {
+        if (submitState.status === "success") setSubmitState(defaultState);
+      }}
       aria-busy={submitState.status === "sending"}
-      aria-label="Request a call-out or quote"
+      aria-label={servicePicker ? undefined : "Request a call-out or quote"}
+      aria-labelledby={servicePicker ? "gg-request-heading" : undefined}
     >
       <div className="row">
+        {servicePicker && (
+          <div className="col-md-12 mb-30">
+            <JobPicker id={`${fieldIdPrefix}-service`} {...servicePicker} />
+          </div>
+        )}
+        {custom && (
+          <div className="col-md-12 mb-30">
+            <div className="contact__form-area-item">
+              <FieldLabel field="subject" optional>
+                {servicePicker ? "Your enquiry" : "Service required"}
+              </FieldLabel>
+              <input
+                type="text"
+                id={`${fieldIdPrefix}-subject`}
+                name="subject"
+                maxLength={160}
+                value={customSubject}
+                onChange={(event) => setCustomSubject(event.target.value)}
+                placeholder={
+                  servicePicker
+                    ? "Describe the job in a few words"
+                    : subjectPlaceholder
+                }
+                aria-label={servicePicker ? "Your enquiry" : "Service required"}
+              />
+            </div>
+          </div>
+        )}
+        <div className="col-md-12 mb-30">
+          <div className="contact__form-area-item">
+            <FieldLabel field="message">What can we help with?</FieldLabel>
+            <textarea
+              id={`${fieldIdPrefix}-message`}
+              name="message"
+              rows={3}
+              maxLength={4000}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder={
+                service === "other"
+                  ? "How can our team help?"
+                  : (job?.prompt ?? messagePlaceholder)
+              }
+              aria-label="What can we help with?"
+              required
+            ></textarea>
+          </div>
+        </div>
         <div className="col-md-6 mb-30">
           <div className="contact__form-area-item">
             <FieldLabel field="name">Full name</FieldLabel>
@@ -147,10 +231,11 @@ const CalloutQuoteForm = ({
               type="text"
               id={`${fieldIdPrefix}-name`}
               name="name"
+              maxLength={120}
               autoComplete="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder={namePlaceholder}
+              placeholder={servicePicker ? undefined : namePlaceholder}
               aria-label="Full name"
               required
             />
@@ -163,10 +248,11 @@ const CalloutQuoteForm = ({
               type="tel"
               id={`${fieldIdPrefix}-phone`}
               name="phone"
+              maxLength={40}
               autoComplete="tel"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
-              placeholder={phonePlaceholder}
+              placeholder={servicePicker ? undefined : phonePlaceholder}
               aria-label="Phone number"
               required
             />
@@ -179,10 +265,11 @@ const CalloutQuoteForm = ({
               type="email"
               id={`${fieldIdPrefix}-email`}
               name="email"
+              maxLength={254}
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder={emailPlaceholder}
+              placeholder={servicePicker ? undefined : emailPlaceholder}
               aria-label="Email address"
               required
             />
@@ -197,47 +284,22 @@ const CalloutQuoteForm = ({
               type="text"
               id={`${fieldIdPrefix}-postcode`}
               name="postcode"
+              maxLength={24}
               autoComplete="postal-code"
               value={postcode}
               onChange={(event) => setPostcode(event.target.value)}
-              placeholder={postcodePlaceholder}
+              placeholder={servicePicker ? undefined : postcodePlaceholder}
               aria-label="Postcode"
             />
           </div>
         </div>
         <div className="col-md-12 mb-30">
           <div className="contact__form-area-item">
-            <FieldLabel field="subject" optional>
-              Service required
-            </FieldLabel>
-            <input
-              type="text"
-              id={`${fieldIdPrefix}-subject`}
-              name="subject"
-              value={subject}
-              onChange={(event) => setSubject(event.target.value)}
-              placeholder={subjectPlaceholder}
-              aria-label="Service required"
+            <ContactCaptcha
+              key={captchaVersion}
+              value={captcha}
+              onChange={setCaptcha}
             />
-          </div>
-        </div>
-        <div className="col-md-12 mb-30">
-          <div className="contact__form-area-item">
-            <FieldLabel field="message">What can we help with?</FieldLabel>
-            <textarea
-              id={`${fieldIdPrefix}-message`}
-              name="message"
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              placeholder={messagePlaceholder}
-              aria-label="Details of the issue"
-              required
-            ></textarea>
-          </div>
-        </div>
-        <div className="col-md-12 mb-30">
-          <div className="contact__form-area-item">
-            <ContactCaptcha value={captcha} onChange={setCaptcha} />
           </div>
         </div>
         <div className="col-md-12">

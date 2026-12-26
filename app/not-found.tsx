@@ -1,25 +1,22 @@
-import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import BreadCrumb from "@/components/layout/banner/BreadCrumb";
-import ErrorArea from "@/components/containers/ErrorArea";
-import SubscribeArea from "@/components/containers/home/SubscribeArea";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import CustomCursor from "@/components/layout/CustomCursor";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
+import Link from "next/link";
+import StandardPage from "@/components/site/StandardPage";
 
-const page = () => {
+export default function NotFound() {
   return (
-    <>
-      <HeaderTwo />
-      <BreadCrumb title="404 Error" />
-      <ErrorArea />
-      <SubscribeArea />
-      <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
-    </>
+    <StandardPage
+      pose="matthew_hero"
+      scene="search"
+      crumb="404"
+      title="Page"
+      accent="not found"
+      text="That link may be out of date. Try one of the links below or search for the service you need."
+    >
+      <div className="gg-section gg-wrap gg-area">
+        <Link href="/">Back to the homepage →</Link>
+        <Link href="/services">View all services →</Link>
+        <Link href="/pricing">Check prices →</Link>
+        <Link href="/search">Search Geo Gas →</Link>
+      </div>
+    </StandardPage>
   );
-};
-
-export default page;
+}

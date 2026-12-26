@@ -1,0 +1,1518 @@
+/* Artwork is painted underneath the six original transparent portraits. */
+.gg-site .gg-burst {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-block: 3px solid var(--ink);
+  background: #910918 url("/geo/london-sunrise.webp") center bottom / 100% 100%
+    no-repeat;
+}
+.gg-burst::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(90deg, #64041538, transparent 50%);
+}
+.gg-crew {
+  right: max(1.4%, calc(50% - 918px));
+  filter: drop-shadow(0 -2px 0 #ffefab) drop-shadow(-5px 3px 0 #54131980);
+}
+.gg-site .gg-burst h1 {
+  letter-spacing: 0.004em;
+  transform: skewX(-7deg) rotate(-2deg);
+  transform-origin: 0 100%;
+  line-height: 1.07;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.058em #210f17;
+  text-shadow:
+    0 0.04em #210f17,
+    0.014em 0.075em #210f17,
+    0.052em 0.088em #210f17,
+    0.08em 0.105em 0 #801022;
+}
+.gg-site .gg-burst h1 span {
+  color: #ffdb36;
+  font-size: 1.02em;
+}
+.gg-kicker {
+  background: var(--ink);
+  margin-bottom: 2em;
+}
+.gg-site .gg-burst h1 + p {
+  text-wrap: pretty;
+  max-width: min(34vw, 460px);
+  text-shadow: 0 1px 3px #580313;
+}
+.gg-site .gg-burst .gg-btn {
+  box-shadow: 3px 4px 0 #1a1015;
+  border-radius: 5px;
+}
+.gg-site .gg-burst .gg-outline {
+  background: var(--ink);
+}
+.gg-london .gg-crew {
+  bottom: -4%;
+  aspect-ratio: 1.4;
+}
+.gg-london [data-pose="james_hero"] {
+  --x: 20%;
+  --size: 65%;
+  --top: 14%;
+}
+.gg-london [data-pose="geo_normal"] {
+  --x: 40%;
+  --size: 68%;
+  --top: 9%;
+}
+.gg-london [data-pose="aaron_hero"] {
+  --x: 60%;
+  --size: 71%;
+  --top: 4%;
+}
+.gg-london [data-pose="matthew_normal"] {
+  --x: 82%;
+  --size: 65%;
+  --top: 14%;
+}
+.gg-site .gg-london {
+  min-height: min(40vw, 628px);
+  display: grid;
+  align-items: center;
+}
+.gg-london .gg-wrap {
+  padding-block: 48px 96px;
+}
+.gg-site .gg-london h1 + p {
+  max-width: min(39vw, 504px);
+}
+@media (min-width: 921px) and (max-width: 1299px) {
+  .gg-site .gg-burst .gg-btn {
+    font-size: 15px;
+    padding-inline: 14px;
+    min-height: 50px;
+  }
+  .gg-site .gg-london .gg-btn {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 1800px) {
+  .gg-site .gg-london .gg-wrap {
+    padding-bottom: 144px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  .gg-crew {
+    right: 0.2%;
+  }
+  .gg-london .gg-crew {
+    width: 52%;
+    bottom: 0;
+  }
+  .gg-site .gg-burst h1 + p {
+    font-size: 15px;
+  }
+  .gg-london .gg-wrap {
+    padding-block: 40px 82px;
+  }
+  .gg-site .gg-burst {
+    background-size: 108% 100%;
+    background-position: 28% 100%;
+  }
+}
+@media (max-width: 800px) {
+  .gg-site .gg-burst {
+    background:
+      linear-gradient(
+        180deg,
+        #8e0114 0%,
+        #b20718 calc(100% - 65vw),
+        transparent calc(100% - 41vw)
+      ),
+      url("/geo/london-sunrise.webp") 94% bottom / 186% 69vw no-repeat,
+      #990714;
+  }
+  .gg-site .gg-burst::before {
+    background: radial-gradient(#34001099 1.1px, transparent 1.3px) top left/5px
+      5px;
+    mask-image: linear-gradient(145deg, #000a, transparent 23%);
+  }
+  .gg-hero .gg-intro,
+  .gg-london .gg-wrap {
+    padding: 34px 0 0;
+  }
+  .gg-crew,
+  .gg-london .gg-crew {
+    right: auto;
+    bottom: auto;
+    margin-top: 3vw;
+    filter: drop-shadow(0 -1.2px #ffe7a1) drop-shadow(-2px 1px #64112060);
+  }
+  .gg-site .gg-burst h1 {
+    transform-origin: center;
+  }
+  .gg-site .gg-burst h1 + p {
+    max-width: min(90vw, 460px);
+    text-wrap: balance;
+  }
+  .gg-kicker {
+    margin-bottom: 22px;
+  }
+  .gg-site .gg-burst .gg-btn {
+    box-shadow: 2px 3px #210f17;
+  }
+}
+
+/* Section covers use the supplied portraits at a constant aspect ratio. */
+.gg-title.gg-mast,
+.gg-content .gg-detail {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 20% 55%, #b70819 5%, transparent 68%),
+    radial-gradient(circle, #45031777 1.3px, transparent 1.6px) 0 0/6px 6px,
+    linear-gradient(110deg, #75051d, #d10d19 70%);
+  overflow: hidden;
+}
+[data-scene="workshop"] {
+  --scene: url("/geo/scenes/workshop.webp");
+}
+[data-scene="home"] {
+  --scene: url("/geo/scenes/home.webp");
+}
+[data-scene="rooftops"] {
+  --scene: url("/geo/scenes/rooftops.webp");
+}
+[data-scene="search"] {
+  --scene: url("/geo/scenes/search.webp");
+}
+[data-scene="boiler"] {
+  --scene: url("/geo/scenes/boiler.webp");
+}
+[data-scene="office"] {
+  --scene: url("/geo/scenes/office.webp");
+}
+[data-scene="guides"] {
+  --scene: url("/geo/scenes/guides.webp");
+}
+[data-scene="prices"] {
+  --scene: url("/geo/scenes/prices.webp");
+}
+.gg-title.gg-mast::before,
+.gg-content .gg-detail::before,
+.gg-title.gg-mast::after,
+.gg-content .gg-detail::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 57%;
+  z-index: -1;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--ink);
+}
+.gg-title.gg-mast::after,
+.gg-content .gg-detail::after {
+  background: #ffbf18 var(--scene) center / cover;
+  transform: translateX(5px);
+}
+.gg-mast.gg-title nav,
+.gg-content .gg-detail nav,
+.gg-title.gg-mast h1,
+.gg-content .gg-detail h1,
+.gg-title.gg-mast h1 + p,
+.gg-content .gg-detail h1 + p,
+.gg-content .gg-detail .gg-actions .gg-text {
+  color: white;
+}
+.gg-title.gg-mast h1 span,
+.gg-content .gg-detail .gg-actions .gg-text:hover,
+:is(.gg-mast.gg-title, .gg-content .gg-detail) nav a:hover {
+  color: #ffda38;
+}
+.gg-content .gg-detail .gg-actions .gg-text:hover {
+  text-decoration: underline;
+}
+.gg-title.gg-mast h1,
+.gg-content .gg-detail h1 {
+  transform: skewX(-5deg);
+  transform-origin: bottom left;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.05em #2b0a17;
+  text-shadow: 0.035em 0.075em #2b0a17;
+}
+@media (max-width: 800px) {
+  .gg-content .gg-detail::before,
+  .gg-content .gg-detail::after {
+    inset: auto 0 0;
+    height: 32%;
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+  }
+  .gg-content .gg-detail::after {
+    transform: translateY(4px);
+  }
+}
+.gg-mast .gg-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: stretch;
+}
+.gg-mast .gg-wrap > div:first-child {
+  padding: clamp(36px, 4vw, 64px) 7% clamp(38px, 4vw, 64px) 0;
+}
+.gg-mast.gg-title nav,
+.gg-detail nav {
+  word-spacing: normal;
+  margin-bottom: 19px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gg-title.gg-mast h1,
+.gg-content .gg-detail h1 {
+  font: 400 clamp(40px, 4vw, 64px)/1.12 var(--display);
+  letter-spacing: 0.003em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.gg-title.gg-mast h1 + p,
+.gg-content .gg-detail h1 + p {
+  font: 550 17px/1.6 var(--body-font);
+  margin-top: 15px;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.gg-mast-art {
+  position: relative;
+}
+.gg-mast-art img {
+  position: absolute;
+  width: auto;
+  height: min(166%, 43vw);
+  max-width: none;
+  left: 64%;
+  top: 5%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 -2px #ffefa1) drop-shadow(-5px 3px #55121288);
+}
+.gg-mast-art[data-pose="james_hero"] img {
+  height: min(142%, 39vw);
+  top: 6%;
+  left: 68%;
+}
+@media (min-width: 1900px) {
+  .gg-mast-art img {
+    left: 80%;
+  }
+}
+@media (max-width: 1000px) {
+  .gg-mast-art img {
+    height: min(165%, 54vw);
+  }
+  .gg-mast-art[data-pose="james_hero"] img {
+    height: min(144%, 45vw);
+    left: 73%;
+  }
+  .gg-title.gg-mast h1 + p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .gg-mast .gg-wrap {
+    grid-template-columns: minmax(0, 68%) 32%;
+  }
+  .gg-title.gg-mast h1 {
+    font-size: clamp(27px, 6.8vw, 40px);
+    text-wrap: balance;
+  }
+  .gg-title.gg-mast h1 span {
+    display: inline-block;
+  }
+  .gg-title.gg-mast h1 + p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  .gg-mast .gg-wrap > div:first-child {
+    padding: 23px 5% 26px 0;
+  }
+  .gg-title.gg-mast::before,
+  .gg-title.gg-mast::after {
+    left: 64%;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .gg-title.gg-mast::after {
+    transform: translateX(3px);
+  }
+  .gg-mast-art {
+    clip-path: polygon(-2% 0, 124% 0, 124% 100%, -2% 100%);
+  }
+  .gg-mast-art img,
+  .gg-mast-art[data-pose="james_hero"] img {
+    left: 62%;
+    height: min(86vw, 165%);
+    top: max(8%, calc(100% - 82vw));
+    width: auto;
+  }
+  .gg-mast-art[data-pose="james_hero"] img {
+    left: 72%;
+    height: min(70vw, 145%);
+    top: max(7%, calc(100% - 67vw));
+  }
+  .gg-title.gg-mast nav {
+    font-size: 12px;
+    margin-bottom: 13px;
+    line-height: 1.45;
+    display: block;
+    word-spacing: normal;
+  }
+}
+@media (max-width: 520px) {
+  .gg-title.gg-mast:has([data-pose="james_hero"]) h1 {
+    font-size: clamp(25px, 6.6vw, 34px);
+  }
+  .gg-mast .gg-wrap > div:first-child {
+    padding-right: 10%;
+  }
+}
+
+/* Tiny ink details repeat from the service panels, keeping long copy easy to read. */
+.gg-site :is(.gg-section, .gg-end) h2:not(.gg-heading h2),
+.gg-site .contracts__page-plans-heading h2,
+.gg-site #callout-rates h2,
+.gg-site .gg-price-list h2,
+.gg-foot h2,
+.gg-content .gg-facts h2,
+.gg-content .seo-page__sidebar-card h2,
+.gg-site .contracts__page-package h3 {
+  font: 400 clamp(31px, 3vw, 46px)/1.15 var(--display);
+  letter-spacing: 0.007em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.gg-site .gg-price-list h2,
+.gg-content .seo-page__sidebar-card h2,
+.gg-content .gg-facts h2,
+.gg-site .contracts__page-package h3 {
+  font-size: clamp(24px, 2vw, 32px);
+}
+.gg-foot h2 {
+  font-size: 21px;
+  letter-spacing: 0.025em;
+  color: #ffda55;
+}
+.gg-site .gg-section,
+.gg-site #service-options {
+  padding-block: clamp(46px, 4.45vw, 70px);
+}
+.gg-strip svg {
+  stroke-width: 2.1;
+}
+.gg-head .gg-call,
+.gg-detail .gg-btn,
+.gg-site .gg-local .gg-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 3px var(--ink);
+  border-radius: 6px;
+}
+.gg-head nav > a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+  padding-block: 5px;
+}
+.gg-head summary {
+  min-height: 44px;
+}
+.gg-head details > div,
+.gg-search {
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px var(--ink);
+  border-radius: 7px;
+}
+.gg-head details > div {
+  top: calc(100% + 10px);
+  padding: 12px;
+  min-width: 282px;
+  max-height: calc(100dvh - 140px);
+  overflow: auto;
+}
+.gg-head details[open] svg,
+.gg-drawer details[open] summary svg {
+  transform: rotate(180deg);
+}
+.gg-head details a:hover,
+.gg-drawer nav a:hover,
+.gg-search-shortcuts a:hover {
+  background: #fff4c5;
+  color: var(--ink);
+}
+.gg-head details a,
+.gg-search-shortcuts a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.gg-search-shortcuts {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gg-search-shortcuts a {
+  font-size: 14px;
+  font-weight: 750;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #c9cfd5;
+}
+.gg-drawer {
+  border-left: 3px solid var(--ink);
+  padding: 18px 24px 40px;
+  gap: 16px;
+}
+.gg-drawer .gg-mobile-visit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  left: 24px;
+  top: 18px;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--gold);
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: 5px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px var(--ink);
+}
+.gg-drawer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 18px;
+  font-weight: 750;
+}
+.gg-drawer nav details a {
+  font-size: 15px;
+  padding: 11px 0 11px 12px;
+  background: #fff9e8;
+}
+.gg-drawer nav a[aria-current="page"] {
+  color: #ae1021;
+}
+.gg-drawer > a:not(.gg-mobile-visit) {
+  font-size: 15px;
+  font-weight: 750;
+}
+.gg-bar a:hover {
+  color: #ffde6c;
+}
+.gg-header .gg-overlay {
+  z-index: 1;
+}
+.gg-search form {
+  grid-template-columns: minmax(0, 1fr) 50px;
+}
+.gg-search label {
+  padding-right: 28px;
+}
+.gg-search form button:hover {
+  background: var(--red);
+}
+.gg-local,
+.gg-foot,
+.gg-content .seo-page__sidebar-card {
+  background:
+    radial-gradient(#ffffff12 1px, transparent 1.1px) 0 0/7px 7px,
+    linear-gradient(113deg, #101b2a 55%, #20344c);
+}
+.gg-site .gg-local .gg-btn {
+  color: var(--ink);
+  background: var(--gold);
+  box-shadow: 3px 3px #eb8f28;
+}
+.gg-local .gg-label,
+.gg-local .gg-text,
+.gg-local .gg-area svg {
+  color: #ffda56;
+}
+.gg-local .gg-area a:hover,
+.gg-local .gg-text:hover {
+  color: #ffe58b;
+}
+.gg-local .gg-end div > a {
+  color: white;
+}
+.gg-foot {
+  border-top: 5px solid var(--red);
+}
+.gg-site .gg-cover img {
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px var(--gold);
+  border-radius: 8px;
+}
+.gg-site .gg-job:hover {
+  box-shadow: 4px 5px var(--ink);
+}
+.gg-site .gg-london-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+}
+.gg-london-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  color: #ae1021;
+  font-weight: 800;
+}
+.gg-london-links a:hover {
+  text-decoration: underline;
+}
+.gg-boroughs .gg-service,
+.gg-price-page .gg-rates,
+.gg-site .contracts__page-package {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 4px var(--ink);
+  border-radius: 8px;
+}
+.gg-boroughs .gg-service h3,
+.gg-price-page .gg-rates h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 16px;
+  padding-bottom: 15px;
+}
+.gg-site .gg-boroughs .gg-service .gg-text {
+  margin: 0;
+  min-height: 46px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gg-site .gg-boroughs .gg-service p {
+  margin: 0 0 12px;
+  min-height: 3.45em;
+}
+.gg-site .gg-boroughs .gg-service a:last-child {
+  border-bottom: 0;
+}
+.gg-boroughs h3 svg {
+  color: var(--red);
+}
+.gg-price-page .gg-rates h3 {
+  background: var(--ink);
+  color: white;
+  font: 400 24px/1.25 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 16px 22px;
+  border-radius: 4px 4px 0 0;
+}
+.gg-price-page .gg-rates h3 svg {
+  color: var(--gold);
+  flex: none;
+}
+.gg-price-page .gg-rates .gg-text {
+  margin: auto 20px 0;
+  padding-top: 18px;
+  min-height: 48px;
+  align-self: flex-start;
+}
+.gg-price-page .gg-rates {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 20px;
+}
+.gg-price-page .gg-rates :is(dl, p) {
+  padding-inline: 20px;
+}
+.gg-price-page .gg-grid + p {
+  margin-top: 30px;
+}
+.gg-price-page .gg-price-list {
+  border-color: #a6afba;
+}
+#home-pricing {
+  background: #f8f5ed;
+  border-block: 1px solid var(--rule);
+}
+.gg-rate-finder {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 4px 4px var(--ink);
+  background: var(--ink);
+}
+.gg-trades {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px;
+  flex-wrap: wrap;
+}
+.gg-trades button {
+  flex: 1 0 auto;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: white;
+  font-weight: 750;
+  font-size: 15px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.gg-trades button:hover {
+  background: #314357;
+}
+.gg-trades button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+body:has(.gg-header) .gg-trades button:focus-visible {
+  outline: 3px solid #009cd6;
+  outline-offset: -3px;
+}
+.gg-rate-finder .gg-rates {
+  border: 0;
+  padding: 22px 28px;
+  border-radius: 0;
+}
+.gg-rate-key {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft);
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.gg-rate-key span {
+  margin-left: auto;
+}
+.gg-rate-finder .gg-rates dd {
+  max-width: 58%;
+  font-variant-numeric: tabular-nums;
+}
+.gg-rate-finder .gg-rates dd a {
+  color: #ab1021;
+  text-decoration: underline;
+}
+.gg-rate-finder .gg-rates .gg-text {
+  margin-top: 17px;
+  min-height: 38px;
+}
+@media (max-width: 1000px) {
+  .gg-trades button {
+    font-size: 14px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 5px;
+  }
+  .gg-rate-finder .gg-rates {
+    padding: 18px 16px;
+  }
+  .gg-price-page .gg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .gg-site .gg-section,
+  .gg-site #service-options {
+    padding-block: 38px;
+  }
+  .gg-site .gg-london-links {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .gg-london-links a {
+    justify-content: space-between;
+  }
+  .gg-hero .gg-intro,
+  .gg-london .gg-wrap {
+    padding-top: 29px;
+  }
+}
+@media (max-width: 375px) {
+  .gg-trades button {
+    font-size: 12px;
+  }
+  .gg-search {
+    padding: 20px;
+  }
+  .gg-search > button {
+    right: 12px;
+    top: 12px;
+  }
+}
+
+/* Readable service guides, rate tables and booking pages. */
+.gg-content .gg-detail {
+  padding-block: clamp(32px, 4vw, 64px);
+}
+.gg-detail .gg-facts {
+  position: relative;
+  overflow: hidden;
+}
+.gg-content .gg-facts h2 {
+  border-bottom: 2px solid var(--ink);
+  background: var(--gold);
+  padding: 18px 26px;
+  margin: -26px -26px 8px;
+}
+.gg-content .gg-facts dl {
+  margin-top: 0;
+}
+.gg-facts dl div:first-child {
+  border-top: 0;
+}
+.gg-facts dt {
+  font-size: 15px;
+}
+.gg-facts dd {
+  font-size: 15px;
+}
+.gg-content .gg-facts .gg-text {
+  min-height: 38px;
+}
+.gg-content .gg-detail .gg-actions .gg-btn {
+  background: var(--gold);
+  color: var(--ink);
+}
+.gg-content .gg-detail .gg-actions .gg-btn:hover {
+  background: white;
+}
+.gg-content .container,
+.gg-site .contracts__page > .container {
+  width: min(1200px, 89%);
+  max-width: none;
+  padding-inline: 0;
+}
+.gg-content .gg-reading > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.gg-content .gg-reading > div:first-child > * {
+  margin-block: 0;
+}
+.gg-content .seo-page__card,
+.gg-site .help-advice__card,
+.gg-site .contracts__page-block {
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 6px;
+  border-color: #d1d7da;
+  background: white;
+}
+.gg-content .seo-page__card h2 {
+  margin-bottom: 14px;
+  text-wrap: pretty;
+  font-size: clamp(22px, 2vw, 31px);
+}
+.gg-content .seo-page__card p,
+.gg-content .seo-page__card li {
+  color: #344256;
+}
+.gg-content .seo-page__card ul {
+  margin-top: 18px;
+}
+.gg-content .seo-page__visual-feature-copy h2 {
+  text-transform: none;
+}
+
+.gg-engineer-panel {
+  background: #ffd347 url("/geo/scenes/workshop.webp") center / cover;
+  border-radius: 5px;
+  overflow: hidden;
+  height: clamp(135px, 13vw, 200px);
+  margin-bottom: 20px;
+}
+.gg-engineer-panel img {
+  display: block;
+  height: 156%;
+  width: auto;
+  max-width: none;
+  position: relative;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(-3px 2px #35081488);
+}
+.gg-content .seo-page__sidebar-card {
+  border: 0;
+  border-radius: 7px;
+}
+.gg-content .seo-page__sidebar-card h2 {
+  color: white;
+  margin-block: 15px 12px;
+}
+.gg-content .seo-page__sidebar-card p {
+  color: white;
+}
+.gg-content .seo-page__sidebar-actions a {
+  min-height: 47px;
+  padding: 11px 14px;
+}
+.gg-content .seo-page__sidebar-actions a:first-child {
+  background: var(--gold);
+  color: var(--ink);
+}
+.gg-content .seo-page__sidebar-actions a:hover {
+  color: white;
+  background: #aa1021;
+}
+.gg-content .seo-page__links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.gg-content .seo-page__link {
+  background: #fff8e8;
+  border: 1px solid #e5dac2;
+  border-radius: 5px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  min-height: 48px;
+  font-size: 15px;
+}
+.gg-content .seo-page__link:hover {
+  background: #ffefaf;
+  color: var(--ink);
+}
+.gg-content .seo-page__link i {
+  margin-left: auto;
+}
+
+.seo-page.gg-content .container.gg-guide-index {
+  padding-inline: 0;
+  width: min(1200px, 89%);
+}
+@media (max-width: 720px) {
+  .gg-content .gg-guide-index .section-links {
+    padding: 12px;
+    margin: 12px 0 22px;
+  }
+  .gg-content .gg-guide-index .section-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gg-content .gg-guide-index .section-links a {
+    width: 100%;
+    height: 100%;
+    padding: 8px 9px;
+    gap: 4px;
+    justify-content: space-between;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .gg-site .gg-price-page .gg-jump {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .gg-site .gg-price-page .gg-jump a {
+    justify-content: space-between;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .gg-site .gg-price-page .gg-jump a:first-child {
+    grid-column: 1/-1;
+    background: #fff4c7;
+  }
+}
+.gg-guide-tools {
+  margin-block: clamp(24px, 3vw, 42px) 18px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+.gg-guide-tools [role="search"] {
+  flex: 1 1 430px;
+  max-width: 650px;
+  min-width: 0;
+}
+.gg-guide-tools label {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.gg-guide-tools .gg-text {
+  min-height: 50px;
+  white-space: normal;
+}
+.gg-guide-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 5px;
+  padding-left: 14px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--gold);
+}
+.gg-guide-field input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+  padding: 12px 2px;
+}
+.gg-guide-field button {
+  border: none;
+  background: none;
+  color: var(--ink);
+  width: 48px;
+  height: 48px;
+}
+.gg-guide-index p[role="status"]:not(:empty) {
+  margin-block: 20px;
+}
+.gg-guide-index .seo-page__link svg,
+.gg-guide-field svg,
+.section-links svg,
+.gg-jump svg {
+  color: #b60e20;
+  flex: none;
+}
+.gg-guide-index h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 0.86em;
+  margin: 0 22px 0 5px;
+  transform: skew(-14deg);
+  background: var(--red);
+  box-shadow: 10px 0 var(--gold);
+}
+.gg-content .gg-guide-index h2 {
+  font: 400 31px/1.18 var(--display);
+  letter-spacing: 0.006em;
+  text-transform: uppercase;
+}
+.gg-content .gg-guide-index .seo-page__card {
+  border: 0;
+  border-top: 2px solid var(--ink);
+  padding: 24px 0 10px;
+  border-radius: 0;
+}
+:is(.gg-site, .gg-content) .section-links,
+.gg-site .contracts__page-jump {
+  background: linear-gradient(105deg, #ffefb7, #fff9e8 64%);
+  border: 1px solid #e8d7a2;
+  border-radius: 6px;
+  box-shadow: none;
+  padding: 18px;
+}
+:is(.gg-site, .gg-content) .section-links a,
+.gg-site .contracts__page-jump a,
+.gg-site .gg-jump a {
+  border: 1px solid #c3b994;
+  gap: 8px;
+  font-weight: 700;
+  align-items: center;
+  display: inline-flex;
+  min-height: 44px;
+  border-radius: 5px;
+  font-size: 14px;
+  color: var(--ink);
+  background: white;
+  line-height: 1.4;
+}
+:is(.gg-site, .gg-content) .section-links a:hover,
+.gg-site .contracts__page-jump a:hover,
+.gg-site .gg-jump a:hover {
+  color: var(--ink);
+  background: #fff1b4;
+}
+.gg-site :is(.contracts__page, .site-search, .help-advice) {
+  background: #fff;
+  padding-block: clamp(34px, 4vw, 64px);
+}
+.gg-site .contracts__page-plans-heading {
+  text-align: left;
+}
+
+.gg-site .contracts__page-package {
+  --gutter: clamp(18px, 2vw, 26px);
+  padding: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gg-site .contracts__page-package-head {
+  margin: calc(-1 * var(--gutter)) calc(-1 * var(--gutter)) var(--gutter);
+  padding: var(--gutter);
+  background:
+    radial-gradient(circle, #0002 1.2px, transparent 1.5px) 0 0 /6px 6px,
+    var(--band, var(--ink));
+  border-bottom: 2px solid var(--ink);
+  gap: 14px;
+  flex-wrap: wrap;
+}
+@media (min-width: 1200px) {
+  .gg-site .contracts__page-package-head {
+    min-height: calc(2 * var(--gutter) + 126px);
+  }
+}
+.gg-site .contracts__page-package-head > div {
+  flex: 1 1 220px;
+}
+.gg-site .contracts__page-package-head :is(h3, p) {
+  color: white;
+}
+.gg-site .contracts__page-package-head p {
+  margin-top: 8px;
+}
+.gg-site .contracts__page-plans-row > div:nth-child(2) {
+  --band: #a1091f;
+}
+.gg-site .contracts__page-package-head span {
+  background: var(--gold);
+  color: var(--ink);
+  border: 0;
+  border-radius: 4px;
+}
+.gg-site .contracts__page-package h4 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.gg-site .contracts__page-package ul {
+  margin-bottom: 22px;
+}
+.gg-site .contracts__page-package .contracts__page-package-action {
+  margin-top: auto;
+}
+@media (max-width: 520px) {
+  .gg-site .contracts__page-package-head > div {
+    flex-basis: 100%;
+  }
+}
+.gg-site .help-advice__card-head > span,
+.gg-site .contracts__page-package-action {
+  background: var(--ink);
+  color: #ffda56;
+}
+.gg-filter {
+  margin: 14px 0 20px;
+  display: grid;
+  gap: 9px;
+}
+.gg-filter label {
+  font-weight: 800;
+}
+.gg-filter input {
+  font-size: 16px;
+  line-height: 1.5;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--gold);
+  border-radius: 5px;
+  padding: 14px 16px;
+  min-width: 0;
+  width: 100%;
+}
+.gg-filter span {
+  color: #445061;
+  font-size: 14px;
+}
+.gg-filter span:empty {
+  display: none;
+}
+.gg-site .site-search__item,
+.gg-site .site-search__results,
+.gg-site .site-search__panel {
+  border-radius: 8px;
+  box-shadow: none;
+}
+.gg-site .site-search__panel {
+  background: #fff5cf;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 4px var(--ink);
+  padding: clamp(16px, 2.2vw, 32px);
+}
+.gg-site .site-search__panel label {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 17px;
+}
+.gg-site .site-search__panel form {
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.gg-site .site-search__form input {
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  min-width: 0;
+}
+.gg-site .site-search__form .gg-btn {
+  background: #b50820;
+  color: white;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+}
+.gg-site .site-search__form .gg-btn:hover {
+  background: var(--ink);
+}
+.gg-site .site-search__chips a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  background: white;
+  border: 1px solid #c3b994;
+  border-radius: 5px;
+}
+.gg-site .site-search__chips a:hover {
+  background: #fff4c7;
+  color: var(--ink);
+}
+.gg-site .site-search__empty {
+  padding-inline: 0;
+  box-shadow: none;
+  border: 0;
+}
+@media (max-width: 520px) {
+  .gg-site .site-search__panel form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gg-site .site-search__form input {
+    padding-inline: 10px;
+  }
+  .gg-site .site-search__results {
+    padding: 16px 0;
+    border: none;
+  }
+}
+.gg-site .site-search__empty h2 {
+  font: 800 22px/1.3 var(--body-font);
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+.gg-site .site-search__results-head h2 {
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+  font-size: 21px;
+}
+.gg-site .site-search__results-head h2 span {
+  color: #b61221;
+}
+.gg-site .site-search__item h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 800;
+  margin-block: 6px 12px;
+}
+.gg-site .site-search__item h3 span {
+  color: #b61221;
+}
+.gg-site .site-search__item mark {
+  background: #ffed9d;
+  color: var(--ink);
+}
+.gg-site .site-search__item:hover {
+  border-color: var(--ink);
+}
+.gg-site .gg-directory .gg-price-help {
+  color: #ad1423;
+}
+.gg-price-help small {
+  margin-left: auto;
+  font-size: 12px;
+  color: #4f5662;
+}
+.gg-site .gg-enquiry-intro .gg-urgent {
+  background:
+    linear-gradient(105deg, #870218db, #ae0011da),
+    url("/geo/london-sunrise.webp") center/cover;
+}
+.gg-form .contact__form-feedback.is-success,
+.gg-form .contact__form-feedback.is-error {
+  font-weight: 700;
+  padding: 14px 18px;
+  margin-top: 18px;
+  border-left: 4px solid currentColor;
+  background: #fff8dc;
+  color: #90192a;
+}
+.gg-form .contact__form-feedback.is-success {
+  color: #155434;
+  background: #e8fae9;
+}
+body:has(.gg-header) .competition-page__hero {
+  background: #fff7da;
+  padding-block: clamp(32px, 4vw, 68px);
+}
+.competition-page .competition-page__grid {
+  box-shadow: 5px 5px #131e2b;
+  border: 2px solid #131e2b;
+  border-radius: 8px;
+}
+.competition-page .competition-page__entry h1 {
+  font: 400 clamp(36px, 3.6vw, 54px)/1.1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.007em;
+}
+@media (max-width: 1199px) {
+  .gg-content .container,
+  .gg-site .contracts__page > .container {
+    width: 91%;
+  }
+}
+@media (max-width: 800px) {
+  .gg-content .gg-detail h1 {
+    font-size: clamp(32px, 7.8vw, 43px);
+  }
+  .gg-content .gg-detail h1 + p {
+    font-size: 16px;
+  }
+  .gg-content .gg-detail .gg-facts {
+    padding: 20px;
+  }
+  .gg-content .gg-facts h2 {
+    margin: -20px -20px 4px;
+    padding: 16px 20px;
+  }
+  .gg-content .gg-detail .gg-actions {
+    margin-block: 20px 10px;
+  }
+  .gg-content .seo-page__sidebar-actions a {
+    padding-inline: 16px;
+  }
+  .gg-site .gg-question-layout .gg-faq {
+    min-width: 0;
+  }
+  .gg-filter input {
+    padding: 12px 10px;
+  }
+}
+
+.gg-site .help-advice__intro {
+  background: white;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+}
+.gg-site .help-advice__intro h2 {
+  font: 400 clamp(32px, 3vw, 46px)/1.15 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+}
+.gg-site .help-advice__eyebrow {
+  display: none;
+}
+.gg-site .help-advice__card h3 {
+  font-size: 22px;
+}
+.gg-site .help-advice .section-links {
+  margin-block: 24px;
+}
+.gg-site .contracts__page.section-padding,
+.gg-site .site-search.section-padding,
+.gg-site .help-advice.section-padding {
+  background: #fff;
+  padding-block: clamp(32px, 3.4vw, 52px);
+}
+body:has(.gg-header) .seo-page.gg-content {
+  background: #fff;
+}
+@media (min-width: 1051px) and (max-width: 1179px) {
+  .gg-site .gg-burst {
+    background-size: 112% 100%;
+    background-position: 20% bottom;
+  }
+}
+
+/* London and the homepage share the Westminster skyline. */
+.gg-site :is(.gg-hero, .gg-london) {
+  background: #9a0010 url("/geo/hero-westminster.webp") left bottom / 104% 100%
+    no-repeat;
+}
+.gg-hero::before {
+  background: linear-gradient(100deg, #42001736, transparent 48%);
+}
+.gg-hero .gg-crew {
+  aspect-ratio: 1.65;
+  filter: drop-shadow(0 -1.5px #ffeebe) drop-shadow(-1px 0 #ffeebe)
+    drop-shadow(1px 0 #ffeebe) drop-shadow(-5px 4px #40061791);
+}
+.gg-hero [data-pose="sophia_normal"] {
+  --x: 10.3%;
+  --top: 37%;
+  --size: 50%;
+}
+.gg-hero [data-pose="mia_normal"] {
+  --x: 89.7%;
+  --top: 35.5%;
+  --size: 50%;
+}
+.gg-hero [data-pose="james_hero"] {
+  --x: 23.7%;
+  --top: 13%;
+  --size: 57%;
+}
+.gg-hero [data-pose="geo_normal"] {
+  --x: 41%;
+  --top: 3.5%;
+  --size: 61%;
+}
+.gg-hero [data-pose="aaron_hero"] {
+  --x: 57.7%;
+  --top: 7.5%;
+  --size: 64%;
+}
+.gg-hero [data-pose="matthew_normal"] {
+  --x: 76.5%;
+  --top: 6.5%;
+  --size: 59%;
+}
+@media (min-width: 801px) {
+  .gg-hero .gg-wrap {
+    width: min(89%, 1420px);
+    min-height: min(40.5vw, 680px);
+  }
+  .gg-hero .gg-crew {
+    right: max(1%, calc(50% - 905px));
+    width: min(55.5%, 935px);
+  }
+  .gg-site .gg-hero h1 {
+    font-size: min(5.36vw, 82px);
+    transform: skew(-7deg) rotate(-3deg);
+  }
+  .gg-hero .gg-kicker {
+    margin-bottom: 2.3em;
+  }
+  .gg-site .gg-hero h1 + p {
+    text-wrap: balance;
+    max-width: min(32vw, 435px);
+    margin-top: 18px;
+  }
+  .gg-hero .gg-intro {
+    padding-block: clamp(35px, 3vw, 56px) clamp(100px, 9vw, 174px);
+  }
+  .gg-hero .gg-actions {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1160px) {
+  .gg-site .gg-hero {
+    background-size: 109% 100%;
+  }
+  .gg-hero .gg-crew {
+    width: 55%;
+    right: 0;
+  }
+  .gg-hero .gg-intro {
+    padding-block: 34px 92px;
+  }
+  .gg-site .gg-hero h1 + p {
+    max-width: 35vw;
+  }
+  .gg-hero .gg-wrap {
+    width: 91%;
+  }
+}
+@media (max-width: 800px) {
+  .gg-site :is(.gg-hero, .gg-london) {
+    background: #960517 url("/geo/hero-westminster-mobile.webp") center bottom /
+      100% 100% no-repeat;
+  }
+  .gg-site :is(.gg-hero, .gg-london)::before {
+    background: none;
+  }
+  .gg-hero .gg-crew {
+    width: 94%;
+    margin: 6vw 1% 0 5%;
+    filter: drop-shadow(0 -1px #fff4bf) drop-shadow(-1px 0 #ffefac)
+      drop-shadow(1px 0 #ffefac) drop-shadow(-2px 2px #44071a99);
+  }
+}
+/* Keep the skyline aligned with the fixed-width crew on ultrawide screens. */
+@media (min-width: 2000px) {
+  .gg-site :is(.gg-hero, .gg-london) {
+    background:
+      radial-gradient(#38001166 1.5px, transparent 2px) 0 0 / 7px 7px,
+      linear-gradient(#720011, #bc081b 70%, #59011b);
+  }
+  :is(.gg-hero, .gg-london)::before {
+    background:
+      linear-gradient(100deg, #42001736, transparent 48%),
+      url("/geo/hero-westminster.webp") left bottom / 104% 100% no-repeat;
+    width: 2000px;
+    margin: auto;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 9%,
+      #000 91%,
+      transparent
+    );
+  }
+}
+
+/* Keep the angled background clear of the contact numbers. */
+.gg-site #request {
+  background: #fff8e3;
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 801px) {
+  .gg-site #request::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: polygon(
+      51% 0,
+      100% 0,
+      100% 100%,
+      max(42%, calc(50% - 130px)) 100%
+    );
+    background:
+      radial-gradient(#ffffff18 1.3px, transparent 1.5px) 0 0/7px 7px,
+      var(--ink);
+  }
+}
+#request .gg-form {
+  box-shadow: 5px 6px var(--gold);
+}
+#request .gg-directory a {
+  border-color: #d5c9a9;
+}
+#request .gg-directory a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gg-site #request .gg-urgent {
+  background:
+    linear-gradient(95deg, #800016fa 45%, #820219bf),
+    url("/geo/scenes/office.webp") right 55% / cover;
+}

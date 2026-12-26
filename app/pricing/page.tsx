@@ -1,62 +1,36 @@
+import { sectionMetadata } from "@/lib/seo/sectionMetadata";
+import StandardPage from "@/components/site/StandardPage";
 import type { Metadata } from "next";
-import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import BreadCrumb from "@/components/layout/banner/BreadCrumb";
 import PricingListing from "@/components/containers/pricing/PricingListing";
-import InnerPageEngineerSpot from "@/components/containers/InnerPageEngineerSpot";
-import Contact from "@/components/containers/home/Contact";
-import SubscribeArea from "@/components/containers/home/SubscribeArea";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import CustomCursor from "@/components/layout/CustomCursor";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
 import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+
+const path = "/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const pageContent = content.pages.pricing;
 
   return buildPageMetadata({
-    title: pageContent.metaTitle,
-    description: pageContent.metaDescription,
-    path: "/pricing",
+    ...sectionMetadata("pricing", pageContent),
+    path,
     siteUrl: content.global.siteUrl,
     siteName: content.global.companyName,
   });
 }
 
-const page = async () => {
-  const content = await getSiteContent();
-  const pageContent = content.pages.pricing;
-  const heroSpot = pageContent.heroSpot;
-
+export default function Page() {
   return (
-    <>
-      <HeaderTwo />
-      <BreadCrumb title={pageContent.breadcrumbTitle} />
-      <InnerPageEngineerSpot
-        eyebrow={heroSpot.eyebrow}
-        name={heroSpot.name}
-        role={heroSpot.role}
-        imageSrc={heroSpot.imageSrc}
-        imageAlt={heroSpot.imageAlt}
-        heading={heroSpot.heading}
-        description={heroSpot.description}
-        ctaHref={heroSpot.ctaHref}
-        ctaLabel={heroSpot.ctaLabel}
-        secondaryCtaHref={heroSpot.secondaryCtaHref}
-        secondaryCtaLabel={heroSpot.secondaryCtaLabel}
-        accent={heroSpot.accent}
-      />
+    <StandardPage
+      path={path}
+      pose="geo_normal"
+      scene="prices"
+      crumb="Pricing"
+      title="Prices &"
+      accent="call-out rates"
+      text="Look up the hourly rate for your visit or find a price for servicing, inspections and installations."
+    >
       <PricingListing />
-      <Contact addClass={true} />
-      <SubscribeArea />
-      <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
-    </>
+    </StandardPage>
   );
-};
-
-export default page;
+}

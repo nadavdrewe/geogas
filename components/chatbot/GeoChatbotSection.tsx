@@ -1,4 +1,5 @@
 "use client";
+import { signal } from "@/components/site/Signals";
 
 import Link from "next/link";
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -508,6 +509,7 @@ const GeoChatbotSection = () => {
         throw new Error(payload.error || "Unable to submit lead right now.");
       }
 
+      signal("assistant_accepted");
       setLeadStatus("success");
       setLeadForm(defaultLeadForm);
     } catch (submitError) {

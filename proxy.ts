@@ -6,7 +6,7 @@ const suspiciousPathPattern =
 const suspiciousExtensionPattern =
   /\.(php|asp|aspx|jsp|cgi|pl|py|sh|bak|backup|old|orig|save|swp|sql|sqlite|db|env|ini|conf|config|yml|yaml|toml|log|pem|key)$/i;
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (

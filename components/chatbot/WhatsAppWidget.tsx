@@ -1,5 +1,7 @@
 "use client";
+import { signal } from "@/components/site/Signals";
 
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import WhatsAppIcon from "@/components/common/WhatsAppIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -7,6 +9,8 @@ import { useSiteContent } from "@/components/providers/SiteContentProvider";
 
 const WhatsAppWidget = () => {
   const { content } = useSiteContent();
+  const pathname = usePathname();
+  const [overlaps, setOverlaps] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [showTrigger, setShowTrigger] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -15,6 +19,25 @@ const WhatsAppWidget = () => {
   useEffect(() => {
     if (isOpen) closeRef.current?.focus();
   }, [isOpen]);
+
+  // Leave the service links and contact controls clear on narrow screens.
+  useEffect(() => {
+    const sections = document.querySelectorAll("#service-options, .gg-enquiry, [data-comic]");
+    if (!sections.length) {
+      setOverlaps(false);
+      return;
+    }
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setOverlaps(visible.size > 0);
+    });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   const closePanel = () => {
     setIsOpen(false);
@@ -47,6 +70,7 @@ const WhatsAppWidget = () => {
   }, [isOpen]);
 
   const openWhatsApp = () => {
+    signal("whatsapp_start");
     window.open(
       whatsappUrl,
       "geogas-whatsapp-chat",
@@ -55,7 +79,7 @@ const WhatsAppWidget = () => {
   };
 
   return (
-    <div className={`whatsapp-widget${isOpen ? " is-open" : ""}`} onKeyDown={(event) => {
+    <div data-overlap={overlaps || undefined} className={`whatsapp-widget${isOpen ? " is-open" : ""}`} onKeyDown={(event) => {
       if (event.key === "Escape" && isOpen) { event.stopPropagation(); closePanel(); }
     }}>
       {!showTrigger && !isOpen ? null : (

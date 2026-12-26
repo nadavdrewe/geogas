@@ -1,0 +1,53 @@
+.lookup {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+}
+.lookup p,
+.options p {
+  margin-top: 14px;
+}
+.lookup a[class] {
+  margin-top: 22px;
+}
+.lookup p.note {
+  font-size: 14px;
+}
+.flat {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px var(--ink);
+  padding: clamp(20px, 2vw, 32px);
+  border-radius: 7px;
+  background: linear-gradient(120deg, #fff3c6, #fffbef);
+}
+.flat h3,
+.options h3 {
+  font: 400 26px/1.17 var(--display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flat svg,
+.options svg {
+  color: var(--red);
+  flex: none;
+}
+.options > div {
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--gold);
+}
+.options > div > a[class] {
+  margin-top: auto;
+  padding-top: 20px;
+}
+@media (max-width: 850px) {
+  .lookup {
+    grid-template-columns: 1fr;
+  }
+}

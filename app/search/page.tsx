@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import BreadCrumb from "@/components/layout/banner/BreadCrumb";
-import Contact from "@/components/containers/home/Contact";
-import SubscribeArea from "@/components/containers/home/SubscribeArea";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import CustomCursor from "@/components/layout/CustomCursor";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
+import StandardPage from "@/components/site/StandardPage";
 import { getSiteContent } from "@/lib/siteContent";
 import { searchSiteContent } from "@/lib/siteSearch";
 import type { SearchResult } from "@/lib/siteSearch";
@@ -27,13 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-type SearchParams = Promise<{
-  q?: string | string[];
-  category?: string | string[];
-}> | undefined;
+type SearchParams =
+  | Promise<{
+      q?: string | string[];
+      category?: string | string[];
+    }>
+  | undefined;
 
 const readSearchInputs = async (
-  searchParams: SearchParams
+  searchParams: SearchParams,
 ): Promise<{ query: string; category: string }> => {
   const resolved = searchParams ? await searchParams : undefined;
 
@@ -57,8 +52,8 @@ const highlightText = (text: string, query: string) => {
         .trim()
         .toLowerCase()
         .split(/\s+/)
-        .filter((term) => term.length > 1)
-    )
+        .filter((term) => term.length > 1),
+    ),
   );
 
   if (!terms.length) return text;
@@ -72,6 +67,20 @@ const highlightText = (text: string, query: string) => {
   });
 };
 
+// Preserve the existing filter URLs while combining equivalent result types.
+const categoryNames: Record<string, string> = {
+  "Service Page": "Services",
+  Service: "Services",
+  "Location Page": "Areas",
+  "Brand Page": "Boiler brands",
+  "Part Guide": "Parts",
+  "Problem Guide": "Faults",
+  "Contracts FAQ": "Home cover",
+  Contracts: "Home cover",
+};
+const categoryName = (value: string) =>
+  Object.hasOwn(categoryNames, value) ? categoryNames[value] : value;
+
 const buildCategoryCounts = (results: SearchResult[]) => {
   const counts = new Map<string, number>();
   for (const result of results) {
@@ -81,52 +90,73 @@ const buildCategoryCounts = (results: SearchResult[]) => {
 };
 
 const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
-  const { query: rawQuery, category: rawCategory } = await readSearchInputs(searchParams);
-  const query = rawQuery.trim();
+  const { query: rawQuery, category: rawCategory } =
+    await readSearchInputs(searchParams);
+  const query = rawQuery.trim().slice(0, 100);
   const siteContent = await getSiteContent();
   const searchContent = siteContent.searchPage;
-  const allResults = query ? await searchSiteContent(query, siteContent) : [];
+  const allResults = query
+    ? (await searchSiteContent(query, siteContent)).map((result) => ({
+        ...result,
+        category: categoryName(result.category),
+      }))
+    : [];
   const categoryCounts = buildCategoryCounts(allResults);
-  const selectedCategory = rawCategory.trim();
+  const selectedCategory = categoryName(rawCategory.trim());
   const results =
     query && selectedCategory
       ? allResults.filter((result) => result.category === selectedCategory)
       : allResults;
 
   return (
-    <>
-      <HeaderTwo />
-      <BreadCrumb title={searchContent.breadcrumbTitle} />
+    <StandardPage
+      pose="james_normal"
+      scene="search"
+      crumb="Search"
+      title="Search"
+      accent="Geo Gas"
+      text="Find a service, check a price or get help with a boiler fault."
+    >
       <section className="site-search section-padding">
         <div className="container">
           <div className="row jc-center">
             <div className="col-xl-10">
               <div className="site-search__panel">
-                <h2>{searchContent.title}</h2>
-                <p>{searchContent.description}</p>
-                <label className="site-search__label" htmlFor="site-search-query">What can we help you find?</label>
-                <form className="site-search__form" action="/search" method="get" role="search">
+                <label
+                  className="site-search__label"
+                  htmlFor="site-search-query"
+                >
+                  What can we help you find?
+                </label>
+                <form
+                  className="site-search__form"
+                  action="/search"
+                  method="get"
+                  role="search"
+                >
                   <input
                     id="site-search-query"
                     type="search"
                     name="q"
+                    maxLength={100}
                     defaultValue={query}
                     placeholder={searchContent.inputPlaceholder}
-                    aria-label="Search the Geo Gas site"
                   />
-                  <button className="button-1" type="submit">
+                  <button className="gg-btn" type="submit">
                     Search
-                    <i className="fa-regular fa-angle-right"></i>
                   </button>
                 </form>
               </div>
 
               {!query ? (
                 <div className="site-search__empty">
-                  <h3>{searchContent.emptyStateTitle}</h3>
+                  <h2>{searchContent.emptyStateTitle}</h2>
                   <div className="site-search__chips">
                     {searchContent.emptySuggestions.map((term) => (
-                      <Link key={term} href={`/search?q=${encodeURIComponent(term)}`}>
+                      <Link
+                        key={term}
+                        href={`/search?q=${encodeURIComponent(term)}`}
+                      >
                         {term}
                       </Link>
                     ))}
@@ -135,16 +165,17 @@ const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
               ) : (
                 <div className="site-search__results">
                   <div className="site-search__results-head">
-                    <h3>
-                      {results.length} result{results.length === 1 ? "" : "s"} for
-                      {" "}
-                      <span>{query}</span>
-                    </h3>
-                    <p>{searchContent.resultsDescription}</p>
+                    <h2>
+                      {results.length} result{results.length === 1 ? "" : "s"}{" "}
+                      for <span>{query}</span>
+                    </h2>
                   </div>
 
                   {allResults.length ? (
-                    <nav className="site-search__filters" aria-label="Filter results">
+                    <nav
+                      className="site-search__filters"
+                      aria-label="Filter results"
+                    >
                       <Link
                         href={`/search?q=${encodeURIComponent(query)}`}
                         className={!selectedCategory ? "is-active" : ""}
@@ -156,8 +187,12 @@ const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
                         <Link
                           key={category}
                           href={`/search?q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}`}
-                          className={selectedCategory === category ? "is-active" : ""}
-                          aria-current={selectedCategory === category ? "true" : undefined}
+                          className={
+                            selectedCategory === category ? "is-active" : ""
+                          }
+                          aria-current={
+                            selectedCategory === category ? "true" : undefined
+                          }
                         >
                           {category} <span>{count}</span>
                         </Link>
@@ -172,28 +207,26 @@ const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
                           <div className="site-search__item-meta">
                             <span>{result.category}</span>
                           </div>
-                          <h4>
-                            <Link href={result.href}>{highlightText(result.title, query)}</Link>
-                          </h4>
+                          <h3>
+                            <Link href={result.href}>
+                              {highlightText(result.title, query)}
+                              <span aria-hidden="true"> →</span>
+                            </Link>
+                          </h3>
                           <p>{highlightText(result.snippet, query)}</p>
-                          <div className="site-search__item-path">
-                            <span>Page:</span>
-                            <code>{result.href}</code>
-                          </div>
-                          <Link className="site-search__item-link" href={result.href} aria-label={`Open ${result.title}`}>
-                            Open {result.category}
-                            <i className="fa-regular fa-angle-right"></i>
-                          </Link>
                         </article>
                       ))}
                     </div>
                   ) : (
                     <div className="site-search__no-results">
-                      <h4>{searchContent.noResultsTitle}</h4>
+                      <h3>{searchContent.noResultsTitle}</h3>
                       <p>{searchContent.noResultsDescription}</p>
                       <div className="site-search__chips">
                         {searchContent.noResultsSuggestions.map((term) => (
-                          <Link key={term} href={`/search?q=${encodeURIComponent(term)}`}>
+                          <Link
+                            key={term}
+                            href={`/search?q=${encodeURIComponent(term)}`}
+                          >
                             {term}
                           </Link>
                         ))}
@@ -206,13 +239,7 @@ const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
           </div>
         </div>
       </section>
-      <Contact addClass={true} />
-      <SubscribeArea />
-      <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
-    </>
+    </StandardPage>
   );
 };
 

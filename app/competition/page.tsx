@@ -1,21 +1,22 @@
+import { competitionCampaigns } from "@/components/competition/campaigns";
+import { getActiveCompetitionPhase } from "@/lib/competitionCampaign";
+import Image from "next/image";
 import type { Metadata } from "next";
 import CompetitionEntryForm from "@/components/competition/CompetitionEntryForm";
-import CompetitionGallery from "@/components/competition/CompetitionGallery";
 import FooterTwo from "@/components/layout/footer/FooterTwo";
 import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
-import CustomCursor from "@/components/layout/CustomCursor";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getSiteContent } from "@/lib/siteContent";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
+  const campaign = competitionCampaigns[getActiveCompetitionPhase()];
 
   return buildPageMetadata({
-    title: "Win a Boiler Safety Check | Everyday Heroes Phase 1",
-    description:
-      "Enter the Geo Gas Services Everyday Heroes Phase 1 competition to win a free boiler service, gas inspection and a carbon monoxide detector with a 10-year warranty, worth 200 pounds.",
+    title: campaign.title + " | Geo Gas Services",
+    description: campaign.intro,
     path: "/competition",
     siteUrl: content.global.siteUrl,
     siteName: content.global.companyName,
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CompetitionPage = () => {
+  const campaign = competitionCampaigns[getActiveCompetitionPhase()];
   return (
     <>
       <HeaderTwo />
@@ -30,23 +32,30 @@ const CompetitionPage = () => {
         <section className="competition-page__hero section-padding-three">
           <div className="container">
             <div className="competition-page__grid">
-              <CompetitionGallery />
+              <Image
+                src={campaign.image}
+                width={1254}
+                height={1254}
+                alt={campaign.alt}
+                preload
+                className="competition-gallery__image"
+              />
               <div className="competition-page__entry">
-                <p className="competition-page__eyebrow">Geo Gas Services competition · Phase 1</p>
-                <h1>Win a Boiler Safety Check</h1>
-                <p className="competition-page__intro">
-                  Enter for a free boiler service and gas inspection, plus a new
-                  carbon monoxide detector with a 10-year warranty. Worth £200.
+                <p className="competition-page__eyebrow">
+                  Geo Gas Services competition · {campaign.label}
                 </p>
+                <h1>{campaign.title}</h1>
+                <p className="competition-page__intro">{campaign.intro}</p>
                 <ul className="competition-page__steps">
                   <li>Complete the short entry form below.</li>
-                  <li>Follow, like and comment <strong>HERO</strong> on the competition post.</li>
+                  <li>
+                    Follow, like and comment <strong>HERO</strong> on the
+                    competition post.
+                  </li>
                   <li>We’ll contact the winner using the details supplied.</li>
                 </ul>
                 <CompetitionEntryForm source="competition-page" />
                 <p className="competition-page__terms">
-                  Phase 1 prize: a free boiler service and gas inspection, plus a
-                  new carbon monoxide detector with a 10-year warranty, worth £200.
                   Terms and eligibility apply.
                 </p>
               </div>
@@ -55,9 +64,6 @@ const CompetitionPage = () => {
         </section>
       </main>
       <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
     </>
   );
 };

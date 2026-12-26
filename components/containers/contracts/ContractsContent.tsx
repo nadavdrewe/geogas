@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { coverRequestPath } from "@/components/site/jobs";
 import DisclosureList from "@/components/common/DisclosureList";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 
@@ -9,33 +10,11 @@ const ContractsContent = () => {
   const { content } = useSiteContent();
   const contractsContent = content.contractsPage;
   const globalContent = content.global;
-  const headerContact = content.header.contactItems;
+
 
   return (
     <section className="contracts__page section-padding">
       <div className="container">
-        <div className="row">
-          <div className="col-xl-12">
-            <div className="contracts__page-title">
-              <h2>{contractsContent.introHeading}</h2>
-              <p>{contractsContent.introSubheading}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="row mt-30">
-          <div className="col-xl-12">
-            <div className="contracts__page-reference">
-              <i className="fa-solid fa-circle-info"></i>
-              <p>{contractsContent.currentPricingNotice}</p>
-              <div className="contracts__page-reference-links">
-                <Link href="/pricing">View Current Pricing</Link>
-                <a href="#contract-plans">Compare Cover Plans</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <nav className="contracts__page-jump" aria-label="On this page">
           <span>Explore contract cover</span>
           <div>
@@ -48,40 +27,50 @@ const ContractsContent = () => {
           </div>
         </nav>
 
-        <div className="row mt-40">
-          <div className="col-xl-7 lg-mb-30">
-            <div className="contracts__page-intro-card">
-              <h3>Peace Of Mind Home Contracts</h3>
-              <p>{contractsContent.founderNote}</p>
-              <span>{contractsContent.founderName}</span>
+        <div className="contracts__page-plans-heading" id="contract-plans">
+          <h2>Compare plans</h2>
+          <p>Compare benefits alongside the <a href="#contract-exclusions">limits and exclusions</a> before requesting cover.</p>
+        </div>
+        <div className="row contracts__page-plans-row">
+          {contractsContent.packages.map((pkg) => (
+            <div className="col-xl-6 mt-30" key={pkg.name}>
+              <article className="contracts__page-package">
+                <div className="contracts__page-package-head">
+                  <div>
+                    <h3>{pkg.name}</h3>
+                    <p>{pkg.subtitle}</p>
+                  </div>
+                  <span>{pkg.monthlyFrom}</span>
+                </div>
+                <h4>What’s covered</h4>
+                <ul>
+                  {pkg.includes.map((item) => (
+                    <li key={item}>
+                      <i className="fa-solid fa-check"></i>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                {pkg.extraCover ? (
+                  <>
+                    <h4>Extra cover</h4>
+                    <ul>
+                      {pkg.extraCover.map((item) => (
+                        <li key={item}>
+                          <i className="fa-solid fa-plus"></i>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
+                <Link className="contracts__page-package-action" href={coverRequestPath(pkg.name)}>
+                  Ask about {pkg.name}
+                  <i className="fa-regular fa-angle-right" aria-hidden="true"></i>
+                </Link>
+              </article>
             </div>
-          </div>
-          <div className="col-xl-5">
-            <div className="contracts__page-contact-card">
-              <h3>{contractsContent.contactCardTitle}</h3>
-              <ul>
-                {headerContact.map((item) => (
-                  <li key={`${item.label}-${item.href}`}>
-                    <i className={item.icon || "fa-solid fa-circle-info"}></i>
-                    <a
-                      href={item.href}
-                      target={item.href.startsWith("http") ? "_blank" : undefined}
-                      rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                    >
-                      {item.value}
-                      {item.label === "Email" || item.label === "Website"
-                        ? ""
-                        : ` (${item.label})`}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="contracts__page-price-tag">
-                <span>{contractsContent.priceTagLabel}</span>
-                <h4>{contractsContent.priceTagValue}</h4>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
         <div className="row mt-60" id="contract-benefits">
@@ -98,52 +87,6 @@ const ContractsContent = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="contracts__page-plans-heading" id="contract-plans">
-          <h3>Compare Home Cover Plans</h3>
-          <p>See what each plan includes, then ask the team which cover fits your home.</p>
-        </div>
-        <div className="row contracts__page-plans-row">
-          {contractsContent.packages.map((pkg) => (
-            <div className="col-xl-6 mt-30" key={pkg.name}>
-              <article className="contracts__page-package">
-                <div className="contracts__page-package-head">
-                  <div>
-                    <h3>{pkg.name}</h3>
-                    <p>{pkg.subtitle}</p>
-                  </div>
-                  <span>{pkg.monthlyFrom}</span>
-                </div>
-                <h5>What&apos;s Covered</h5>
-                <ul>
-                  {pkg.includes.map((item) => (
-                    <li key={item}>
-                      <i className="fa-solid fa-check"></i>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                {pkg.extraCover ? (
-                  <>
-                    <h5>Extra Cover In This Package</h5>
-                    <ul>
-                      {pkg.extraCover.map((item) => (
-                        <li key={item}>
-                          <i className="fa-solid fa-plus"></i>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-                <Link className="contracts__page-package-action" href="/contact">
-                  Ask about {pkg.name}
-                  <i className="fa-regular fa-angle-right" aria-hidden="true"></i>
-                </Link>
-              </article>
-            </div>
-          ))}
         </div>
 
         <div className="row mt-60">

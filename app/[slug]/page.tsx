@@ -1,9 +1,11 @@
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SeoPageRenderer from "@/components/seo/SeoPageRenderer";
 import SeoSiteShell from "@/components/seo/SeoSiteShell";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import { getAllSeoPages, getSeoPageBySlug } from "@/lib/seo/content";
+import { requestPath } from "@/components/site/jobs";
 import { getSiteContent } from "@/lib/siteContent";
 
 type SeoPageRouteProps = {
@@ -31,46 +33,42 @@ export async function generateMetadata({
 
   const content = await getSiteContent();
   const company = buildSeoCompanyInfo(content);
-  const canonical = `${company.siteUrl}/${page.slug}`;
-
-  return {
+  return buildPageMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
-    alternates: {
-      canonical,
-    },
-    robots: page.noindex ? { index: false, follow: false } : { index: true, follow: true },
-    openGraph: {
-      title: page.metaTitle,
-      description: page.metaDescription,
-      url: canonical,
-      type: "website",
-      siteName: company.name,
-    },
-    twitter: {
-      card: "summary",
-      title: page.metaTitle,
-      description: page.metaDescription,
-    },
-  };
+    path: "/" + page.slug,
+    siteUrl: company.siteUrl,
+    siteName: company.name,
+    noindex: page.noindex,
+  });
 }
 
 const SeoPageRoute = async ({ params }: SeoPageRouteProps) => {
   const { slug } = await params;
-  const [page, content] = await Promise.all([getSeoPageBySlug(slug), getSiteContent()]);
+  const [page, content] = await Promise.all([
+    getSeoPageBySlug(slug),
+    getSiteContent(),
+  ]);
 
   if (!page) {
     notFound();
   }
 
   const company = buildSeoCompanyInfo(content);
+  const job =
+    page.type === "service" || page.type === "location_service"
+      ? page.serviceKey
+      : page.parentServiceSlug;
+  const linkedPage =
+    page.cta.primaryHref === "/contact"
+      ? { ...page, cta: { ...page.cta, primaryHref: requestPath(job ?? "") } }
+      : page;
 
   return (
     <SeoSiteShell>
-      <SeoPageRenderer company={company} page={page} />
+      <SeoPageRenderer company={company} page={linkedPage} />
     </SeoSiteShell>
   );
 };
 
 export default SeoPageRoute;
-

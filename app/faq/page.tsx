@@ -1,62 +1,51 @@
+import { sectionMetadata } from "@/lib/seo/sectionMetadata";
+import StandardPage from "@/components/site/StandardPage";
 import type { Metadata } from "next";
-import HeaderTwo from "@/components/layout/header/HeaderTwo";
-import BreadCrumb from "@/components/layout/banner/BreadCrumb";
-import Faq from "@/components/containers/home/Faq";
-import InnerPageEngineerSpot from "@/components/containers/InnerPageEngineerSpot";
-import Contact from "@/components/containers/home/Contact";
-import SubscribeArea from "@/components/containers/home/SubscribeArea";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
-import InitAnimations from "@/components/layout/InitAnimations";
-import CustomCursor from "@/components/layout/CustomCursor";
-import ScrollProgressButton from "@/components/layout/ScrollProgressButton";
+import Questions from "@/components/site/Questions";
+import Link from "next/link";
 import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+
+const path = "/faq";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const pageContent = content.pages.faq;
 
   return buildPageMetadata({
-    title: pageContent.metaTitle,
-    description: pageContent.metaDescription,
-    path: "/faq",
+    ...sectionMetadata("faq", pageContent),
+    path,
     siteUrl: content.global.siteUrl,
     siteName: content.global.companyName,
   });
 }
 
-const page = async () => {
-  const content = await getSiteContent();
-  const pageContent = content.pages.faq;
-  const heroSpot = pageContent.heroSpot;
-
+export default function Page() {
   return (
-    <>
-      <HeaderTwo />
-      <BreadCrumb title={pageContent.breadcrumbTitle} />
-      <InnerPageEngineerSpot
-        eyebrow={heroSpot.eyebrow}
-        name={heroSpot.name}
-        role={heroSpot.role}
-        imageSrc={heroSpot.imageSrc}
-        imageAlt={heroSpot.imageAlt}
-        heading={heroSpot.heading}
-        description={heroSpot.description}
-        ctaHref={heroSpot.ctaHref}
-        ctaLabel={heroSpot.ctaLabel}
-        secondaryCtaHref={heroSpot.secondaryCtaHref}
-        secondaryCtaLabel={heroSpot.secondaryCtaLabel}
-        accent={heroSpot.accent}
-      />
-      <Faq fullPage={true} />
-      <Contact addClass={true} />
-      <SubscribeArea />
-      <FooterTwo />
-      <InitAnimations />
-      <CustomCursor />
-      <ScrollProgressButton />
-    </>
+    <StandardPage
+      path={path}
+      pose="mia_normal"
+      scene="office"
+      crumb="FAQs"
+      title="Frequently asked"
+      accent="questions"
+      text="Check what happens during a visit, what your plan covers and when to contact the team."
+    >
+      <section className="gg-wrap gg-section gg-pair gg-question-layout">
+        <div>
+          <h2>Planning a visit?</h2>
+          <div className="gg-area">
+            <Link href="/gas-supplier-london">
+              Who supplies my gas in London? →
+            </Link>
+            <Link href="/pricing">Check call-out rates →</Link>
+            <Link href="/boiler-service">Book a boiler service →</Link>
+            <Link href="/contracts#contract-plans">Compare home cover →</Link>
+            <Link href="/contracts#contract-terms">Read the terms →</Link>
+          </div>
+        </div>
+        <Questions />
+      </section>
+    </StandardPage>
   );
-};
-
-export default page;
+}

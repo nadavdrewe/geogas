@@ -1,3 +1,6 @@
+import { issues, issuePath } from "@/lib/comics";
+import { priceSections } from "@/lib/priceSections";
+import { customerQuestions } from "@/lib/customerQuestions";
 import type { SiteContent } from "@/data/siteContent";
 import { getAllSeoPages } from "@/lib/seo/content";
 import type { SeoPage } from "@/lib/seo/types";
@@ -25,14 +28,18 @@ const seoCategoryLabel: Record<SeoPage["type"], string> = {
 };
 
 const normalize = (value: string): string =>
-  value.toLowerCase().replace(/[^\w\s£/&-]/g, " ").replace(/\s+/g, " ").trim();
+  value
+    .toLowerCase()
+    .replace(/[^\w\s£/&-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 const tokenize = (value: string): string[] =>
   Array.from(
     new Set(
       normalize(value)
-    .split(" ")
-    .map((token) => token.trim())
+        .split(" ")
+        .map((token) => token.trim())
         .filter((token) => token.length > 1)
         .flatMap((token) => {
           const variants = [token];
@@ -49,8 +56,8 @@ const tokenize = (value: string): string[] =>
             variants.push(token.slice(0, -3));
           }
           return variants;
-        })
-    )
+        }),
+    ),
   );
 
 const truncate = (value: string, length = 180): string => {
@@ -59,7 +66,11 @@ const truncate = (value: string, length = 180): string => {
 };
 
 const toAnchorSlug = (value: string): string =>
-  value.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
+  value
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
 
 const buildSeoEntries = (pages: SeoPage[]): SearchEntry[] => {
   return pages
@@ -100,7 +111,10 @@ const buildSeoEntries = (pages: SeoPage[]): SearchEntry[] => {
         ...areaKeywords,
         ...page.sections.slice(0, 3).map((section) => section.heading),
         ...page.faq.slice(0, 3).map((item) => item.question),
-      ].filter((value): value is string => typeof value === "string" && value.trim().length > 0);
+      ].filter(
+        (value): value is string =>
+          typeof value === "string" && value.trim().length > 0,
+      );
 
       return {
         id: `seo-${page.slug}`,
@@ -116,6 +130,39 @@ const buildSeoEntries = (pages: SeoPage[]): SearchEntry[] => {
 const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
   const entries: SearchEntry[] = [
     {
+      id: "supplier-guide",
+      title: "Who is my gas supplier in London?",
+      href: "/gas-supplier-london",
+      category: "Guide",
+      snippet:
+        "Find the energy company that bills your flat or house. Check an address, identify your gas supply point and get help with a move.",
+      keywords: [
+        "who supplies my gas",
+        "find my supplier",
+        "energy bills",
+        "MPRN",
+        "gas supplier London",
+        "meter number",
+        "tariffs",
+      ],
+    },
+    {
+      id: "page-london",
+      title: "Gas engineers in London",
+      href: "/gas-engineer-london",
+      category: "Location Page",
+      snippet:
+        "London call-out prices, boiler repairs, servicing and landlord checks in Camden, Hackney and Islington.",
+      keywords: [
+        "London",
+        "Camden",
+        "Islington",
+        "Hackney",
+        "Gas Safe",
+        "gas engineer London",
+      ],
+    },
+    {
       id: "page-home",
       title: "Home",
       href: "/",
@@ -124,6 +171,22 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
         "Geo Gas homepage with services, pricing overview, contracts, FAQs, contact form and chatbot.",
       keywords: ["homepage", "main page", "chatbot", "contact"],
     },
+    {
+      id: "page-comics",
+      title: "Everyday Heroes comics",
+      href: "/comics",
+      category: "Page",
+      snippet: "Choose a Geo Gas adventure, read one panel at a time or print a comic strip.",
+      keywords: ["cartoons", "superheroes", "stories", "comic book", "comic strips"],
+    },
+    ...issues.map(issue => ({
+      id: "comic-" + issue.slug,
+      title: issue.title,
+      href: issuePath(issue),
+      category: "Comic",
+      snippet: issue.blurb,
+      keywords: ["comic", "issue " + issue.number],
+    })),
     {
       id: "page-about",
       title: "About Geo Gas Services",
@@ -193,7 +256,12 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
       href: "/contact",
       category: "Contact Info",
       snippet: `${content.home.contact.contactHours.regularDays} ${content.home.contact.contactHours.regularHours}. ${content.home.contact.contactHours.emergency}.`,
-      keywords: ["opening hours", "business hours", "opening times", "emergency"],
+      keywords: [
+        "opening hours",
+        "business hours",
+        "opening times",
+        "emergency",
+      ],
     },
     {
       id: "contact-locations",
@@ -201,7 +269,7 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
       href: "/contact",
       category: "Contact Info",
       snippet: `Geo Gas operates in ${content.home.contact.operatingLocations}.`,
-      keywords: ["areas", "coverage", "service area", "london", "surrey"],
+      keywords: ["areas", "coverage", "service area", "london", "sussex"],
     },
     {
       id: "contracts-pricing-notice",
@@ -217,14 +285,14 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
     entries.push({
       id: `service-card-${index}`,
       title: card.title,
-      href: "/services",
+      href: /^\/[a-z0-9-]+$/.test(card.linkHref) ? card.linkHref : "/services",
       category: "Service",
       snippet: `${card.kicker}. ${card.description}`,
       keywords: [card.title, card.kicker],
     });
   });
 
-  content.home.faq.items.forEach((item, index) => {
+  customerQuestions(content).forEach((item, index) => {
     entries.push({
       id: `faq-item-${index}`,
       title: item.question,
@@ -246,16 +314,18 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
     });
   });
 
-  content.contractsPage.annualServiceChecks.slice(0, 10).forEach((item, index) => {
-    entries.push({
-      id: `service-check-${index}`,
-      title: `Annual Service Check: ${item}`,
-      href: "/services",
-      category: "Service",
-      snippet: `Included in annual boiler service checks: ${item}.`,
-      keywords: ["annual service", "boiler service", "check"],
+  content.contractsPage.annualServiceChecks
+    .slice(0, 10)
+    .forEach((item, index) => {
+      entries.push({
+        id: `service-check-${index}`,
+        title: `Annual Service Check: ${item}`,
+        href: "/contracts#contract-exclusions",
+        category: "Service",
+        snippet: `Included in annual boiler service checks: ${item}.`,
+        keywords: ["annual service", "boiler service", "check"],
+      });
     });
-  });
 
   content.contractsPage.sharedExclusions.slice(0, 10).forEach((item, index) => {
     entries.push({
@@ -305,7 +375,7 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
     entries.push({
       id: `pricing-hourly-${index}`,
       title: `${category.title} Hourly Rates`,
-      href: "/pricing",
+      href: "/pricing#callout-rates",
       category: "Pricing",
       snippet: category.rates
         .map((rate) => `${rate.period}: ${rate.price}`)
@@ -314,21 +384,18 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
     });
   });
 
-  [
-    ...content.pricingPage.serviceItems,
-    ...content.pricingPage.installationItems,
-    ...content.pricingPage.salesItems,
-    ...content.pricingPage.electricalItems,
-  ].forEach((item, index) => {
-    entries.push({
-      id: `pricing-item-${index}`,
-      title: item.label,
-      href: "/pricing",
-      category: "Pricing",
-      snippet: `${item.label}: ${item.value}`,
-      keywords: [item.label, item.value, "pricing", "cost", "quote"],
+  for (const section of priceSections(content.pricingPage)) {
+    section.items.forEach((item, index) => {
+      entries.push({
+        id: `pricing-${section.id}-${index}`,
+        title: item.label,
+        href: "/pricing#" + section.id,
+        category: "Pricing",
+        snippet: `${item.label}: ${item.value}`,
+        keywords: [item.label, item.value, "pricing", "cost", "quote"],
+      });
     });
-  });
+  }
 
   content.helpAdvicePage.items.forEach((item, index) => {
     entries.push({
@@ -346,26 +413,63 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
   return entries;
 };
 
-const scoreEntry = (entry: SearchEntry, query: string, tokens: string[]): number => {
+const scoreEntry = (
+  entry: SearchEntry,
+  query: string,
+  tokens: string[],
+): number => {
   const haystack = normalize(
-    [entry.title, entry.snippet, ...(entry.keywords ?? [])].join(" ")
+    [entry.title, entry.snippet, ...(entry.keywords ?? [])].join(" "),
   );
   const title = normalize(entry.title);
   let score = 0;
 
   if (!query) return 0;
+  // Prefer the actual service destination over summaries and related guides.
+  const route = entry.href.slice(1).replace(/-/g, " ");
+  if (route === query || route + "s" === query) score += 24;
+  if (entry.id.startsWith("seo-") && title.includes(query)) score += 3;
+  if (
+    entry.id === "page-london" &&
+    /gas engineers? (in )?london/.test(query)
+  )
+    score += 24;
+  if (
+    entry.id === "supplier-guide" &&
+    /\b(suppliers?|supplies my gas|mprn)\b/.test(query)
+  )
+    score += 24;
   if (title.includes(query)) score += 12;
   if (haystack.includes(query)) score += 8;
-  if (entry.href === "/services" && /(boiler|plumb|drain|service|repair|install)/.test(query)) {
+  if (
+    entry.href === "/services" &&
+    /(boiler|plumb|drain|service|repair|install)/.test(query)
+  ) {
     score += 1;
   }
-  if (entry.href === "/contracts" && /(contract|cover|terms|exclude|included?)/.test(query)) {
+  if (
+    entry.href === "/contracts" &&
+    /(contract|cover|terms|exclude|included?)/.test(query)
+  ) {
     score += 1;
   }
-  if (entry.href === "/pricing" && /(price|pricing|rate|cost|quote)/.test(query)) {
+  if (
+    entry.href === "/pricing" &&
+    /(price|pricing|rate|cost|quote)/.test(query)
+  ) {
     score += 1;
   }
-  if (entry.category === "Page") score += 1;
+  if (query === "boiler" || query === "boilers") {
+    if (entry.href === "/boiler-repair") score += 30;
+    if (entry.href === "/boiler-service") score += 26;
+    if (entry.href === "/boiler-installation") score += 22;
+  }
+  if (
+    /^(price|prices|rates|costs|call[- ]out rates)$/.test(query) &&
+    entry.href === "/pricing"
+  )
+    score += 32;
+  if (score && entry.category === "Page") score += 1;
 
   for (const token of tokens) {
     if (title.includes(token)) score += 5;
@@ -404,7 +508,7 @@ const dedupeAndDiversify = (results: SearchResult[]): SearchResult[] => {
 
 export const searchSiteContent = async (
   queryInput: string,
-  content: SiteContent
+  content: SiteContent,
 ): Promise<SearchResult[]> => {
   const query = normalize(queryInput);
   if (!query) return [];
@@ -424,9 +528,8 @@ export const searchSiteContent = async (
         b.score - a.score ||
         a.href.localeCompare(b.href) ||
         a.title.length - b.title.length ||
-        a.title.localeCompare(b.title)
-    )
-    ;
+        a.title.localeCompare(b.title),
+    );
 
   return dedupeAndDiversify(rankedResults).slice(0, 24);
 };

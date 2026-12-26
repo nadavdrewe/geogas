@@ -1,4 +1,5 @@
 import { cache } from "react";
+import engineerSeed from "@/content/services/gas-engineer.json";
 import {
   getSeoContentRecords,
   getSeoDefaultsByType,
@@ -224,7 +225,7 @@ const enrichLinks = (page: SeoPage, bySlug: Map<string, SeoPage>): SeoPage => {
 
     const target = bySlug.get(slug);
 
-    if (!target || target.slug === page.slug) {
+    if (!target || target.noindex || target.slug === page.slug) {
       return;
     }
 
@@ -235,6 +236,27 @@ const enrichLinks = (page: SeoPage, bySlug: Map<string, SeoPage>): SeoPage => {
     slugs?.forEach((slug) => addBySlug(slug));
   };
 
+  if (page.type === "location_service" || page.type === "service") {
+    links.push({
+      href: "/gas-engineer-london",
+      label: "London gas engineers and call-out rates",
+      intent: "location",
+    });
+  }
+  if (page.slug === "gas-engineer") {
+    links.push({
+      href: "/gas-supplier-london",
+      label: "Find your gas supplier in London",
+      intent: "guide",
+    });
+  }
+  if (page.type === "location_service") {
+    for (const local of bySlug.values()) {
+      if (local.type === "location_service" && local.location === page.location) {
+        addBySlug(local.slug);
+      }
+    }
+  }
   if (page.parentServiceSlug) {
     addBySlug(page.parentServiceSlug);
   }
@@ -291,6 +313,10 @@ const validateInternalLinks = (page: SeoPage) => {
   });
 };
 
+// Older published records repeated the region in descriptions and link labels.
+const cleanRegion = (text: string) =>
+  text.replace(/London and Sussex(?: and Sussex)+/gi, "London and Sussex");
+
 const loadRawPages = async (): Promise<SeoPage[]> => {
   const [defaultsByType, records] = await Promise.all([
     getSeoDefaultsByType(),
@@ -304,6 +330,24 @@ const loadRawPages = async (): Promise<SeoPage[]> => {
     ) as SeoPage;
     validateCommonPageFields(merged);
     validateTypedPageFields(merged);
+    merged.metaDescription = cleanRegion(merged.metaDescription);
+    merged.linkTitle = cleanRegion(merged.linkTitle);
+    merged.internalLinks = merged.internalLinks?.map((link) => ({
+      ...link,
+      label: cleanRegion(link.label),
+    }));
+    // Keep the general service page about choosing a visit. Preserve custom CMS copy.
+    if (merged.slug === engineerSeed.slug) {
+      const visitCopy = {
+        metaTitle: "Gas Engineer Visits | Fault Finding & Safety Checks | Geo Gas",
+        metaDescription: "Choose a gas engineer visit for a boiler fault, annual service or landlord check in London or Sussex. See what to have ready when you book.",
+        h1: "Which gas engineer visit do I need?",
+        intro: "If the boiler has stopped working, ask for a repair and tell us the model and any fault code. For routine maintenance, book a service. If you let the property and need a gas safety record, request a landlord check.",
+      };
+      for (const key of Object.keys(visitCopy) as (keyof typeof visitCopy)[]) {
+        if (merged[key] === engineerSeed[key]) merged[key] = visitCopy[key];
+      }
+    }
     return merged;
   });
 };
@@ -386,38 +430,40 @@ export const getSeoHubSections = async () => {
     {
       title: "Core Services",
       description:
-        "Lead-focused service pages covering repairs, installs, servicing, landlord checks and urgent call-outs.",
+        "Arrange repairs, servicing, installation or a landlord safety check.",
       pages: index.byType.service,
     },
     {
-      title: "Location Pages",
+      title: "Local engineers",
       description:
-        "Local landing pages for the areas you want to win more boiler and gas leads from.",
+        "Find an engineer in Camden, Islington or Hackney.",
       pages: index.byType.location_service,
     },
     {
       title: "Problem Guides",
       description:
-        "High-intent fault pages that answer what the issue means, what is safe to check and when to book an engineer.",
+        "Learn what common symptoms mean and when to call for help.",
       pages: index.byType.problem,
     },
     {
       title: "Parts & Components",
       description:
-        "Component guides that explain signs of failure, likely repair costs and when replacement is needed.",
+        "Find out what boiler parts do and when they may need attention.",
       pages: index.byType.part_guide,
     },
     {
       title: "Boiler Brand Support",
       description:
-        "Brand-specific repair pages that connect common fault types to your wider repair and location pages.",
+        "Look up repair options by boiler manufacturer.",
       pages: index.byType.brand_service,
     },
     {
       title: "Guides",
-      description:
-        "Supportive education content linked back to the core money pages and local service pages.",
-      pages: index.byType.guide,
+      description: "Find your gas supplier, plan maintenance or prepare for a visit.",
+      pages: [
+        ...index.byType.guide,
+        { slug: "gas-supplier-london", linkTitle: "Who is my gas supplier in London?" },
+      ],
     },
   ].filter((section) => section.pages.length > 0);
 };

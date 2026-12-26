@@ -17,7 +17,8 @@ const boilerRepairVisuals: SeoPageVisuals = {
     alt: "Engineer using diagnostic equipment on a domestic boiler with copper pipework",
     label: "A proper repair visit",
     title: "We test first, then explain the best repair route",
-    description: "Clear fault finding gives you a practical recommendation before any major work is approved.",
+    description:
+      "Clear fault finding gives you a practical recommendation before any major work is approved.",
   },
 };
 
@@ -28,8 +29,15 @@ const fallbackVisualsBySlug: Record<string, SeoPageVisuals> = {
 export const getSeoPageVisuals = (page: SeoPage): SeoPageVisuals => {
   const fallback = fallbackVisualsBySlug[page.slug];
 
+  const optimized = (asset?: SeoVisualAsset) => {
+    if (asset?.src === boilerRepairVisuals.heroImage?.src && asset)
+      return { ...asset, src: "/geo/engineer.webp" };
+    if (asset?.src === boilerRepairVisuals.featureImage?.src && asset)
+      return { ...asset, src: "/geo/diagnostics.webp" };
+    return asset;
+  };
   return {
-    heroImage: page.heroImage ?? fallback?.heroImage,
-    featureImage: page.featureImage ?? fallback?.featureImage,
+    heroImage: optimized(page.heroImage ?? fallback?.heroImage),
+    featureImage: optimized(page.featureImage ?? fallback?.featureImage),
   };
 };

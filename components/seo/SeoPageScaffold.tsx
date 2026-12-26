@@ -1,3 +1,5 @@
+import { StoryRow } from "@/components/comics/Connections";
+import { SafetyNotice } from "@/components/site/Services";
 import { ReactNode } from "react";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import { SeoPage } from "@/lib/seo/types";
@@ -29,23 +31,33 @@ const SeoPageScaffold = ({
   sidebarExtra,
 }: SeoPageScaffoldProps) => {
   const contentsLinks = [
-    ...page.sections.map((section) => ({ href: `#${seoSectionId(section.heading)}`, label: section.heading })),
-    ...(page.faq.length ? [{ href: "#page-faq", label: "Frequently asked questions" }] : []),
-    ...(page.internalLinks?.length ? [{ href: "#page-related", label: "Related pages" }] : []),
+    ...page.sections.map((section) => ({
+      href: `#${seoSectionId(section.heading)}`,
+      label: section.heading,
+    })),
+    ...(page.faq.length
+      ? [{ href: "#page-faq", label: "Frequently asked questions" }]
+      : []),
+    ...(page.internalLinks?.length
+      ? [{ href: "#page-related", label: "Related pages" }]
+      : []),
   ];
   return (
-    <main className="seo-page section-padding-three">
+    <main className="seo-page gg-content">
+      <SeoHero
+        company={company}
+        page={page}
+        summaryItems={summaryItems}
+        summaryTitle={summaryTitle}
+      />
+      {(page.type === "problem" ||
+        page.slug.includes("gas-") ||
+        page.slug.includes("emergency")) && <SafetyNotice />}
       <div className="container">
-        <SeoHero
-          company={company}
-          page={page}
-          summaryItems={summaryItems}
-          summaryTitle={summaryTitle}
-        />
         {contentsLinks.length > 1 ? (
           <SectionLinks label="On this page" links={contentsLinks} />
         ) : null}
-        <div className="row g-4">
+        <div className="row g-4 gg-reading">
           <div className="col-lg-8">{children}</div>
           <div className="col-lg-4">
             <div className="seo-page__sidebar">
@@ -55,9 +67,14 @@ const SeoPageScaffold = ({
           </div>
         </div>
       </div>
+      {[
+        "boiler-repair",
+        "boiler-not-heating-water",
+        "radiators-not-heating-up",
+        "boiler-not-igniting",
+      ].includes(page.slug) && <StoryRow selection="heating" />}
     </main>
   );
 };
 
 export default SeoPageScaffold;
-
