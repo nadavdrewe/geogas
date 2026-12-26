@@ -12,7 +12,20 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async headers() {
+    // Reuse shared artwork during a visit. These static files have stable
+    // names, so bound freshness and leave pages, forms and APIs untouched.
+    const artwork = [
+      "/geo/:path*.webp",
+      "/geo/:font.woff2",
+      "/img/geologowhite.png",
+      "/cartoons/van1.jpeg",
+      "/cartoons/van2.jpeg",
+    ];
     return [
+      ...artwork.map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600" }],
+      })),
       {
         source: "/:path*",
         headers: [
