@@ -1295,7 +1295,7 @@ body:has(.gg-header) .competition-page__hero {
     width: 91%;
   }
 }
-@media (max-width: 1040px) {
+@media (max-width: 1040px), (any-pointer: coarse) {
   :is(.gg-title, .gg-detail) nav[aria-label="Breadcrumb"] a {
     display: inline-flex;
     align-items: center;

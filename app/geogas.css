@@ -1227,6 +1227,32 @@ body:has(.gg-header) .whatsapp-widget__label {
     padding: 14px 17px;
     font-size: 15px;
   }
+  .gg-assistant .chatbot__section :is(input, select, textarea) {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .gg-assistant .chatbot__form input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+  .gg-assistant .chatbot__section button {
+    min-height: 44px;
+  }
+  .gg-assistant .chatbot__section .container {
+    padding-inline: 0;
+  }
+  .gg-assistant .chatbot__shell > * {
+    min-width: 0;
+  }
+}
+/* Landscape tablets use the full navigation but still need touch-sized links. */
+@media (max-width: 1040px), (any-pointer: coarse) {
+  .gg-head nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
   .gg-bar a,
   .gg-strip a,
   .gg-drawer > a,
@@ -1267,22 +1293,6 @@ body:has(.gg-header) .whatsapp-widget__label {
   }
   .gg-foot h2 {
     margin-bottom: 8px;
-  }
-  .gg-assistant .chatbot__section :is(input, select, textarea) {
-    font-size: 16px;
-    min-width: 0;
-  }
-  .gg-assistant .chatbot__form input:placeholder-shown {
-    text-overflow: ellipsis;
-  }
-  .gg-assistant .chatbot__section button {
-    min-height: 44px;
-  }
-  .gg-assistant .chatbot__section .container {
-    padding-inline: 0;
-  }
-  .gg-assistant .chatbot__shell > * {
-    min-width: 0;
   }
 }
 @media (max-width: 800px) {
