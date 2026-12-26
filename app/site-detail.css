@@ -856,6 +856,10 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   transform: translateX(-50%);
   filter: drop-shadow(-3px 2px #35081488);
 }
+.gg-content .seo-page__sidebar {
+  /* Let the guide cards shrink with their column on orientation changes. */
+  grid-template-columns: minmax(0, 1fr);
+}
 .gg-content .seo-page__sidebar-card {
   border: 0;
   border-radius: 7px;
