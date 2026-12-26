@@ -1,0 +1,64 @@
+// Exercise deterministic replies against an isolated local preview.
+// Never submits a customer enquiry or calls a production site.
+import assert from "node:assert/strict";
+const host = "http://127.0.0.1:" + Number(process.argv[2] || 4319);
+async function ask(message, history = []) {
+  const response = await fetch(host + "/api/chatbot", {
+    method: "POST",
+    headers: { origin: host, "Content-Type": "application/json" },
+    body: JSON.stringify({ message, history }),
+  });
+  assert.equal(response.status, 200);
+  const events = (await response.text())
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  const end = events.at(-1);
+  assert.equal(end.type, "final");
+  return {
+    text: events.map((e) => e.delta || "").join(""),
+    links: end.sources,
+    suggestions: end.suggestions,
+  };
+}
+async function check() {
+  for (const message of [
+    "I can smell gas",
+    "I left my gas hob on",
+    "CO alarm is beeping",
+    "Hissing at my meter",
+  ]) {
+    const result = await ask(message);
+    assert.match(result.text, /0800 111 999/);
+    assert.deepEqual(result.links, []);
+    assert.deepEqual(result.suggestions, []);
+  }
+  assert.deepEqual((await ask("Who is my gas supplier?")).links, [
+    "/gas-supplier-london",
+  ]);
+  assert.deepEqual((await ask("Where can I leave a review?")).links, [
+    "/#home-reviews",
+  ]);
+  const question = "How much for a plumber?";
+  const first = await ask(question);
+  const follow = await ask("What about 6:30am?", [
+    { role: "user", text: question },
+    { role: "assistant", text: first.text },
+  ]);
+  assert.match(follow.text, /no published plumbing rate/);
+  assert.doesNotMatch(follow.text, /£/);
+  assert.match(
+    (await ask("How do I fix my gas valve myself?")).text,
+    /Gas Safe registered/,
+  );
+  console.log(
+    "Assistant emergency, supplier, review, pricing and repair checks passed.",
+  );
+}
+check().catch((error) => {
+  console.error(
+    error.name,
+    error.stack.split("\n").find((s) => s.includes("at check ")),
+  );
+  process.exitCode = 1;
+});

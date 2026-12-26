@@ -6,13 +6,13 @@ export const gasEmergencyAdvice =
 export function gasEmergency(input: string) {
   const t = input.toLowerCase().replace(/[^a-z0-9]+/g, " ");
   if (
-    /\b(?:gas (?:is )?(?:leak|smell|escap|hiss|emergency)|leak\w* (?:of )?gas|(?:smell|sniff|odour|odor|hiss)\w* .{0,45}gas\b|gas\b.{0,32}(?:smell|odour|odor|hissing|leaking)|rotten eggs?|boiler fumes|fumes from|gas left on|left .{0,20}gas on|alarm going off|monoxide poisoning)/.test(
+    /\b(?:gas (?:is |has been |was )?(?:left on|leak|smell|escap|hiss|emergency)|leak\w* (?:of )?gas|(?:smell|sniff|odour|odor|hiss)\w* .{0,45}gas\b|gas\b.{0,32}(?:smell|odour|odor|hissing|leaking)|rotten eggs?|boiler fumes|fumes from|gas (?:hob|cooker|stove|burner) (?:was |is )?left on|left .{0,20}gas (?:hob |cooker |stove |burner )?on|gas (?:has been |is )?escaping|hiss\w* .{0,18}meter|gas alarm|gas detector .{0,12}(?:beep|sound|going off)|alarm going off|monoxide poisoning)/.test(
       t,
     )
   )
     return true;
   const co =
-    /\b(?:carbon monoxide|co alarm|co detector|co leak|co poisoning|co monitor)\b/.test(
+    /\b(?:carbon monoxide|co alarms?|co detectors?|co leak|co poisoning|co monitor)\b/.test(
       t,
     );
   if (!co) return false;

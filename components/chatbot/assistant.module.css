@@ -289,8 +289,7 @@
   }
   .header small,
   .badge,
-  .bottom small,
-  .actions {
+  .bottom small {
     display: none;
   }
   .header h2 {
@@ -304,5 +303,55 @@
   }
   .scroll {
     padding: 10px;
+  }
+}
+
+/* Keyboard height is independent of CSS viewport height on some phones. */
+.dialog[data-compact] .header {
+  padding: 0 10px;
+}
+.dialog[data-compact] .header h2 {
+  font-size: 19px;
+}
+.dialog[data-compact] :is(.badge, .header small, .bottom small) {
+  display: none;
+}
+.dialog[data-compact] .bottom {
+  padding: 4px 10px;
+}
+.dialog[data-compact] .composer {
+  margin: 0;
+}
+.dialog[data-compact] .actions {
+  margin: 0 0 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.dialog .scroll {
+  min-height: 0;
+  overflow-anchor: none;
+}
+.dialog .sources a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lead label {
+  min-width: 0;
+}
+.lead [role="alert"] {
+  color: #9c1520;
+}
+@media (max-width: 375px) {
+  .scroll {
+    padding: 12px;
+  }
+  .topics {
+    gap: 6px;
+  }
+  .topics button {
+    padding-inline: 10px;
+  }
+  .dialog .safety {
+    font-size: 12px;
   }
 }

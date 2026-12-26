@@ -14,7 +14,8 @@ import {
   Zap,
 } from "lucide-react";
 import { gasEmergency, gasEmergencyAdvice } from "@/lib/gasEmergency";
-import { requestPath } from "@/components/site/jobs";
+import { serviceForPage, serviceForQuestion } from "./service";
+import { jobs, requestPath } from "@/components/site/jobs";
 import styles from "./assistant.module.css";
 import Link from "@/components/site/SiteLink";
 import {
@@ -38,6 +39,7 @@ type ChatMessage = {
   sourceKinds?: ChatSourceKind[];
   confidence?: "low" | "medium" | "high";
   isTyping?: boolean;
+  interrupted?: boolean;
   sequence: number;
 };
 
@@ -98,6 +100,7 @@ function ChatDialog() {
   const page = usePathname().slice(1);
   const panel = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const initialMessageText =
     "Hi, I’m Geo, the Geo Gas AI assistant. What can I help you with today?";
   const initialMessage: ChatMessage = {
@@ -142,6 +145,9 @@ function ChatDialog() {
     function show() {
       if (!dialog || dialog.open) return;
       dialog.showModal();
+      dialog
+        .querySelector<HTMLButtonElement>('[aria-label="Close assistant"]')
+        ?.focus({ preventScroll: true });
       setOpen(true);
     }
     function reveal() {
@@ -162,6 +168,7 @@ function ChatDialog() {
     function fit() {
       const d = panel.current;
       if (!d || !viewport) return;
+      setCompact(viewport.height < 510);
       d.style.setProperty("--vh", viewport.height + "px");
       d.style.setProperty("--vy", viewport.offsetTop + "px");
     }
@@ -175,7 +182,11 @@ function ChatDialog() {
   }, [open]);
   useEffect(() => {
     const node = messagesRef.current;
-    if (node && open)
+    if (!node || !open) return;
+    // Keep the start of the latest answer visible when the keyboard opens or
+    // the customer turns the phone sideways. Leave the callback form alone.
+    function align() {
+      if (!node) return;
       node.scrollTop = showLeadForm
         ? 0
         : Math.min(
@@ -183,7 +194,25 @@ function ChatDialog() {
             (node.querySelector<HTMLElement>('[role="log"] > div:last-child')
               ?.offsetTop ?? node.scrollHeight) - 12,
           );
+    }
+    align();
+    if (showLeadForm) return;
+    const observer = new ResizeObserver(align);
+    observer.observe(node);
+    return () => observer.disconnect();
   }, [messages, open, showLeadForm, isSending, leadStatus]);
+
+  useEffect(() => {
+    if (!showLeadForm || !open) return;
+    if (leadStatus === "idle" && !leadError)
+      panel.current
+        ?.querySelector<HTMLElement>("h3")
+        ?.focus({ preventScroll: true });
+    if (leadError)
+      panel.current
+        ?.querySelector('[role="alert"]')
+        ?.scrollIntoView({ block: "nearest" });
+  }, [showLeadForm, open, leadStatus, leadError]);
 
   const canSend = useMemo(
     () => inputValue.trim().length > 0 && !isSending,
@@ -209,13 +238,45 @@ function ChatDialog() {
       );
   }, [messages]);
 
-  const danger = lastAssistantMessage?.text === gasEmergencyAdvice;
+  const danger = Boolean(
+    lastAssistantMessage &&
+    (lastAssistantMessage.text === gasEmergencyAdvice ||
+      /0800\s?111\s?999|national gas emergency service/i.test(
+        lastAssistantMessage.text,
+      )),
+  );
+  const service = useMemo(() => {
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const m = messages[i];
+      if (m.role !== "user") continue;
+      const match = serviceForQuestion(m.text);
+      if (match) return match;
+    }
+    return serviceForPage(page);
+  }, [messages, page]);
+  const previousService = useRef("");
+  const openCallback = () => {
+    const label = service ? jobs[service].label : "";
+    const previous = previousService.current;
+    setLeadForm((prev) => ({
+      ...prev,
+      service:
+        !prev.service || prev.service === previous ? label : prev.service,
+    }));
+    previousService.current = label;
+    setShowLeadForm(true);
+  };
   const updateAssistantMessage = (
     messageId: string,
     patch: Partial<
       Pick<
         ChatMessage,
-        "text" | "sources" | "isTyping" | "confidence" | "sourceKinds"
+        | "text"
+        | "sources"
+        | "isTyping"
+        | "confidence"
+        | "sourceKinds"
+        | "interrupted"
       >
     >,
   ) => {
@@ -288,10 +349,16 @@ function ChatDialog() {
 
     const history = messages
       .filter(
-        (message) => message.sequence > 0 && message.text.trim().length > 0,
+        (message) =>
+          message.sequence > 0 &&
+          !message.interrupted &&
+          message.text.trim().length > 0,
       )
       .slice(-8)
-      .map((message) => ({ role: message.role, text: message.text }));
+      .map((message) => ({
+        role: message.role,
+        text: message.text.slice(0, 1000),
+      }));
 
     const userMessage: ChatMessage = {
       id: `user-${messages.length}`,
@@ -311,6 +378,10 @@ function ChatDialog() {
 
     const abortController = new AbortController();
     abortRef.current = abortController;
+    const deadline = window.setTimeout(
+      () => abortController.abort("timeout"),
+      30000,
+    );
 
     setMessages((prev) => [...prev, userMessage, assistantPlaceholder]);
     setInputValue("");
@@ -374,13 +445,16 @@ function ChatDialog() {
         throw new Error("Interrupted");
       }
     } catch (sendError) {
-      const aborted = abortController.signal.aborted;
+      const aborted =
+        abortController.signal.aborted &&
+        abortController.signal.reason !== "timeout";
 
       updateAssistantMessage(assistantId, {
         isTyping: false,
+        interrupted: true,
         text: aborted
           ? "Response stopped. You can ask another question."
-          : "I hit an error while responding. Please try again.",
+          : "I couldn’t finish that reply. Try again or contact the team.",
       });
 
       setSuggestions([]);
@@ -390,6 +464,7 @@ function ChatDialog() {
           : null,
       );
     } finally {
+      window.clearTimeout(deadline);
       setIsSending(false);
       abortRef.current = null;
     }
@@ -450,6 +525,11 @@ function ChatDialog() {
       return;
     }
 
+    if (gasEmergency(service + " " + leadForm.note)) {
+      setShowLeadForm(false);
+      void sendMessage("Possible gas leak or CO alarm");
+      return;
+    }
     setLeadStatus("sending");
     setLeadError(null);
 
@@ -462,12 +542,17 @@ function ChatDialog() {
         body: JSON.stringify({
           ...leadForm,
           sourceQuestion: lastUserMessage?.text || "",
-          sourceAnswer: lastAssistantMessage?.text || "",
+          sourceAnswer: lastAssistantMessage?.interrupted
+            ? ""
+            : lastAssistantMessage?.text || "",
         }),
       });
 
-      const payload = (await response.json()) as { error?: string };
-      if (!response.ok) {
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+      };
+      if (!response.ok || !payload.ok) {
         throw new Error(payload.error || "Unable to submit lead right now.");
       }
 
@@ -488,12 +573,31 @@ function ChatDialog() {
   };
 
   const close = () => panel.current?.close();
+  const actions = !danger && (
+    <div className={styles.actions}>
+      <Link href={requestPath(service ?? "")} onClick={close}>
+        Request a visit <ArrowUpRight size={16} />
+      </Link>
+      <a href={content.global.emergencyPhoneHref}>
+        <Phone size={15} /> Call 24/7
+      </a>
+    </div>
+  );
   return (
     <dialog
       ref={panel}
       aria-labelledby="chatbot-heading"
+      data-compact={compact || undefined}
       className={styles.dialog}
-      onClose={() => setOpen(false)}
+      onClose={() => {
+        setOpen(false);
+        if (location.hash === "#assistant")
+          history.replaceState(
+            history.state,
+            "",
+            location.pathname + location.search,
+          );
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
@@ -534,7 +638,7 @@ function ChatDialog() {
               >
                 ← Back to chat
               </button>
-              <h3>Request a callback</h3>
+              <h3 tabIndex={-1}>Request a callback</h3>
               {leadStatus === "success" ? (
                 <p role="status">
                   Request sent. Our team will contact you to confirm details.
@@ -554,6 +658,7 @@ function ChatDialog() {
                       Full name
                       <input
                         id="chatbot-lead-name"
+                        maxLength={120}
                         autoComplete="name"
                         type="text"
                         value={leadForm.name}
@@ -567,6 +672,7 @@ function ChatDialog() {
                       Email address
                       <input
                         id="chatbot-lead-email"
+                        maxLength={254}
                         autoComplete="email"
                         type="email"
                         value={leadForm.email}
@@ -580,6 +686,7 @@ function ChatDialog() {
                       Phone number
                       <input
                         id="chatbot-lead-phone"
+                        maxLength={40}
                         type="tel"
                         autoComplete="tel"
                         value={leadForm.phone}
@@ -593,6 +700,7 @@ function ChatDialog() {
                       Postcode
                       <input
                         id="chatbot-lead-postcode"
+                        maxLength={24}
                         autoComplete="postal-code"
                         type="text"
                         value={leadForm.postcode}
@@ -606,6 +714,7 @@ function ChatDialog() {
                       Service required
                       <input
                         id="chatbot-lead-service"
+                        maxLength={160}
                         type="text"
                         value={leadForm.service}
                         onChange={updateLeadField("service")}
@@ -618,6 +727,7 @@ function ChatDialog() {
                       Additional details (optional)
                       <textarea
                         id="chatbot-lead-note"
+                        maxLength={4000}
                         value={leadForm.note}
                         onChange={updateLeadField("note")}
                         placeholder={chatbotContent.fieldPlaceholders.note}
@@ -630,7 +740,14 @@ function ChatDialog() {
                         : "Request a callback"}
                     </button>
 
-                    {leadError && <p role="alert">{leadError}</p>}
+                    {leadError && (
+                      <p role="alert">
+                        {leadError}{" "}
+                        <a href={content.global.emergencyPhoneHref}>
+                          Call the team
+                        </a>
+                      </p>
+                    )}
                   </form>
                 </>
               )}
@@ -695,6 +812,7 @@ function ChatDialog() {
                 ))}
               </div>
               {error && <p role="alert">{error}</p>}
+              {compact && actions}
               {!isSending && !danger && (
                 <div className={styles.topics}>
                   {messages.length === 1
@@ -716,8 +834,18 @@ function ChatDialog() {
                           {text}
                         </button>
                       ))}
-                  {lastUserMessage && (
-                    <button type="button" onClick={() => setShowLeadForm(true)}>
+                  {lastAssistantMessage?.interrupted &&
+                    lastUserMessage &&
+                    !error && (
+                      <button
+                        type="button"
+                        onClick={() => void sendMessage(lastUserMessage.text)}
+                      >
+                        Try again
+                      </button>
+                    )}
+                  {lastUserMessage && leadStatus !== "success" && (
+                    <button type="button" onClick={openCallback}>
                       Request a callback
                     </button>
                   )}
@@ -728,16 +856,7 @@ function ChatDialog() {
         </div>
         {!showLeadForm && (
           <div className={styles.bottom}>
-            {!danger && (
-              <div className={styles.actions}>
-                <Link href={requestPath(page)} onClick={close}>
-                  Request a visit <ArrowUpRight size={16} />
-                </Link>
-                <a href={content.global.emergencyPhoneHref}>
-                  <Phone size={15} /> Call 24/7
-                </a>
-              </div>
-            )}
+            {!compact && actions}
             {danger ? (
               <button type="button" onClick={clearConversation}>
                 New chat when safe
@@ -747,7 +866,7 @@ function ChatDialog() {
                 <input
                   id="chatbot-question"
                   aria-label="Your question"
-                  placeholder={"Ask a question…"}
+                  placeholder="Ask a question…"
                   autoComplete="off"
                   maxLength={1000}
                   value={inputValue}

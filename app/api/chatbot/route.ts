@@ -2,7 +2,11 @@ import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import { needsConfirmation } from "@/lib/pricingHours";
 import { customerQuestions } from "@/lib/customerQuestions";
 import { gasEmergency, gasEmergencyAdvice } from "@/lib/gasEmergency";
-import { isJob, jobs } from "@/components/site/jobs";
+import {
+  serviceForPage,
+  serviceForQuestion,
+} from "@/components/chatbot/service";
+import { jobs } from "@/components/site/jobs";
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import type { SiteContent } from "@/data/siteContent";
@@ -312,6 +316,10 @@ const rankChunks = (question: string, knowledge: KnowledgeBase) => {
 
 const buildSuggestions = (question: string): string[] => {
   const intent = detectIntent(question);
+  if (
+    /areas|locations|postcodes|where do|where are|opening hours/i.test(question)
+  )
+    return ["How do I request a visit?", "What are your call-out rates?"];
   if (intent.contractIntent)
     return ["Compare the two plans", "What’s excluded?"];
   if (intent.pricingIntent)
@@ -371,11 +379,16 @@ function businessFacts(content: SiteContent) {
     email: c.email,
     services: content.home.services.cards.map((s) => [s.title, s.description]),
     tariff: buildPricingKnowledgeText(content),
-    plans: buildContractsKnowledgeText(content).slice(0, 7),
+    plans: buildContractsKnowledgeText(content),
   };
 }
 
-function quickAnswer(question: string, content: SiteContent, prior?: string) {
+function quickAnswer(
+  question: string,
+  content: SiteContent,
+  prior?: string,
+  job?: string,
+) {
   const g = content.global;
   if (gasEmergency(question)) return { text: gasEmergencyAdvice, href: "" };
   if (
@@ -420,12 +433,34 @@ function quickAnswer(question: string, content: SiteContent, prior?: string) {
       text: "Please leave this to a Gas Safe registered engineer. Don’t open the casing or attempt gas work yourself. Request a visit and tell the team what you’ve noticed from a safe distance.",
       href: "/contact",
     };
+  if (
+    /\b(?:call me back|request a callback|request a visit|arrange a callback|book a visit)\b/i.test(
+      question,
+    )
+  ) {
+    return {
+      text: "Choose Request a visit to send your enquiry, or Request a callback to ask the team to ring you. The team will confirm the price and time. Nothing has been booked yet.",
+      href: "/contact",
+    };
+  }
   const tariff = content.pricingPage;
   const follow =
     /^(?:and |what about |how about |at |for |after |before )?(?:at |after |before )?(?:weekend|evening|tomorrow|morning|night|daytime|\d)/i.test(
       question,
     );
-  const subject = follow && prior ? prior + " " + question : question;
+  const priceFollow =
+    follow ||
+    /^(?:and |so )?(?:how much|what (?:would|will|does) (?:it|that|this) cost|what about (?:the )?price)/i.test(
+      question,
+    );
+  const subject =
+    priceFollow &&
+    !serviceForQuestion(question) &&
+    !/install|bundle|extra appliance|cover|call[- ]?out|detector|inspection|swap|landlord|cp12|boiler|tap|toilet|gas check/i.test(
+      question,
+    )
+      ? [job ?? prior ?? "", question, follow ? "rate" : ""].join(" ")
+      : question;
   const timed =
     /\b(?:[0-9]{1,2}(?:[.:]\d\d)?\s*(?:am|pm)|\d\d?:\d\d|evenings?|overnight|daytime|mornings?|tonight)\b/i.test(
       question,
@@ -436,7 +471,9 @@ function quickAnswer(question: string, content: SiteContent, prior?: string) {
       subject,
     ) &&
     (pricing || timed) &&
-    !/include|contract|cover|bundle|install|cp12|boiler serv/i.test(subject)
+    !/include|contract|cover|claim|bundle|install|cp12|boiler serv/i.test(
+      subject,
+    )
   ) {
     const trade = /plumb/i.test(subject)
       ? /plumb/i
@@ -565,11 +602,18 @@ function createReply(
           answer({ text: gasEmergencyAdvice, href: "" });
           return;
         }
-        const prior = history
-          .slice()
-          .reverse()
-          .find((i) => i.role === "user")?.text;
-        const direct = quickAnswer(question, content, prior);
+        const recent = history.filter((m) => m.role === "user").reverse();
+        const prior = recent[0]?.text;
+        const job =
+          serviceForQuestion(question) ??
+          recent.map((m) => serviceForQuestion(m.text)).find(Boolean) ??
+          serviceForPage(page);
+        const direct = quickAnswer(
+          question,
+          content,
+          prior,
+          job ? jobs[job].label : undefined,
+        );
         if (direct) {
           answer(direct);
           return;
@@ -579,8 +623,9 @@ function createReply(
         const query = [question, question.length < 55 ? prior : ""].join(" ");
         const ranked = rankChunks(query, knowledge).slice(0, 8);
         const model = process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL;
-        const currentPage = isJob(page)
-          ? jobs[page].label
+        const pageJob = serviceForPage(page);
+        const currentPage = pageJob
+          ? jobs[pageJob].label
           : knowledge.chunks
               .find((i) => i.href === "/" + page)
               ?.text.slice(0, 120);
@@ -597,6 +642,7 @@ function createReply(
               facts: businessFacts(content),
               extracts: ranked.map((r) => r.chunk.text),
               currentPage,
+              likelyService: job ? jobs[job].label : undefined,
               history,
               question,
             }),
@@ -615,15 +661,16 @@ function createReply(
         const safety = /0800\s?111\s?999|gas emergency service/i.test(
           response.output_text,
         );
-        const sources = /book|appointment|visit|availability|contact/i.test(
-          question,
-        )
-          ? ["/contact"]
-          : Array.from(
-              new Set(
-                ranked.filter((r) => r.score >= 4).map((r) => r.chunk.href),
-              ),
-            ).slice(0, 2);
+        const sources =
+          /book|appointment|visit|availability|contact|areas|location|hours|postcode/i.test(
+            question,
+          )
+            ? ["/contact"]
+            : Array.from(
+                new Set(
+                  ranked.filter((r) => r.score >= 4).map((r) => r.chunk.href),
+                ),
+              ).slice(0, 2);
         send({
           type: "final",
           sources: safety ? [] : sources,
