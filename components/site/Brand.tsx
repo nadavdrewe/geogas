@@ -8,7 +8,7 @@ export default function Brand() {
         <Image src="/img/geologowhite.png" width={120} height={50} alt="" />
       </span>
       <span>
-        Geo Gas<small>Services</small>
+        Geo Gas <small>Services</small>
       </span>
     </Link>
   );

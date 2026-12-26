@@ -1249,9 +1249,18 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   color: #4f5662;
 }
 .gg-site .gg-enquiry-intro .gg-urgent {
-  background:
-    linear-gradient(105deg, #870218db, #ae0011da),
-    url("/geo/london-sunrise.webp") center/cover;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(105deg, #870218, #ae0011);
+}
+.gg-urgent .gg-call-skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  z-index: -1;
 }
 .gg-form .contact__form-feedback.is-success,
 .gg-form .contact__form-feedback.is-error {
@@ -1532,4 +1541,23 @@ body:has(.gg-header) .seo-page.gg-content {
   background:
     linear-gradient(95deg, #800016fa 45%, #820219bf),
     url("/geo/scenes/office.webp") right 55% / cover;
+}
+
+.gg-site .gg-work .blog__two-item-content h3,
+.gg-site .contracts__page-clauses-item h4,
+.gg-site .contracts__page-reputation-item h4 {
+  font: 800 20px/1.35 var(--body-font);
+  margin: 0 0 8px;
+}
+.gg-site .contracts__page i:has(> svg) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.gg-site .gg-work .blog__two-item-content .meta li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
 }

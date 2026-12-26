@@ -103,7 +103,7 @@ export default function HeaderTwo() {
             <a
               className="gg-gas-help"
               href="tel:0800111999"
-              aria-label="Smell gas? From a safe place call the National Gas Emergency Service on 0800 111 999"
+              aria-label="Smell gas? 0800 111 999. Call the National Gas Emergency Service from a safe place."
             >
               Smell gas? <strong>0800 111 999</strong>
             </a>

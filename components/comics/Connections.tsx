@@ -2,7 +2,7 @@ import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import { ArrowRight, BookOpen, Zap } from "lucide-react";
 import { portrait } from "@/lib/brandAssets";
-import { issues, issuePath, panelArt, type Issue } from "@/lib/comics";
+import { issues, issuePath, coverArt, type Issue } from "@/lib/comics";
 import { requestPath } from "@/components/site/jobs";
 import s from "./connections.module.css";
 
@@ -41,7 +41,7 @@ export function StoryRow({
             >
               <span className={s.art}>
                 <Image
-                  src={panelArt(issue, issue.cover[2])}
+                  src={coverArt(issue)}
                   width={756}
                   height={504}
                   alt=""

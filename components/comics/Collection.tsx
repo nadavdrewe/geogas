@@ -2,16 +2,16 @@ import Image from "next/image";
 
 import { Zap } from "lucide-react";
 import { portrait } from "@/lib/brandAssets";
-import { panelArt, type Issue } from "@/lib/comics";
+import { coverArt, type Issue } from "@/lib/comics";
 import s from "./comics.module.css";
 
 export function Cover({ issue }: { issue: Issue }) {
-  const [pose, side, number] = issue.cover;
+  const [pose, side] = issue.cover;
   return (
     <span className={s.cover} data-issue={issue.art} data-side={side}>
       <Image
         className={s.plate}
-        src={panelArt(issue, number)}
+        src={coverArt(issue)}
         alt=""
         width={756}
         height={504}

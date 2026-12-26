@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useHistoryFilter } from "@/components/site/useHistoryFilter";
 import Link from "@/components/site/SiteLink";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { issues, issuePath } from "@/lib/comics";
@@ -8,7 +9,9 @@ import { Cover, SeriesTitle } from "./Collection";
 import s from "./comics.module.css";
 
 export function ComicsFeature({ start = 0 }: { start?: number }) {
-  const [active, setActive] = useState(start);
+  const [slug, setSlug] = useHistoryFilter("featuredComic");
+  const saved = issues.findIndex((issue) => issue.slug === slug);
+  const active = saved < 0 ? start : saved;
   const fan = useRef<HTMLDivElement>(null);
   const [showArt, setShowArt] = useState(false);
 
@@ -39,7 +42,7 @@ export function ComicsFeature({ start = 0 }: { start?: number }) {
     (offset) => issues[(active + offset + issues.length) % issues.length],
   );
   const turn = (step: number) =>
-    setActive((n) => (n + step + issues.length) % issues.length);
+    setSlug(issues[(active + step + issues.length) % issues.length].slug);
   return (
     <section className={s.feature} id="home-story" data-comic>
       <div className={s.featureBody}>
@@ -64,7 +67,11 @@ export function ComicsFeature({ start = 0 }: { start?: number }) {
               <Link
                 key={issue.slug}
                 href={issuePath(issue)}
-                aria-label={`Read ${issue.title}`}
+                aria-label={
+                  showArt
+                    ? undefined
+                    : `Read issue ${issue.number} ${issue.title}`
+                }
                 prefetch={false}
               >
                 {showArt ? (

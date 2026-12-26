@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useHistoryFilter } from "./useHistoryFilter";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 import { customerQuestions } from "@/lib/customerQuestions";
 
 export default function Questions() {
   const { content } = useSiteContent();
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useHistoryFilter("faqFilter");
   const questions = customerQuestions(content);
   const query = filter.toLowerCase().trim();
   const results = questions.filter((item) =>
@@ -27,7 +28,7 @@ export default function Questions() {
     revealAnswer();
     window.addEventListener("hashchange", revealAnswer);
     return () => window.removeEventListener("hashchange", revealAnswer);
-  }, []);
+  }, [setFilter]);
   return (
     <div className="gg-faq">
       <div className="gg-filter">
@@ -35,6 +36,7 @@ export default function Questions() {
         <input
           id="question-search"
           type="search"
+          maxLength={100}
           placeholder="Try CP12, service or exclusions"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}

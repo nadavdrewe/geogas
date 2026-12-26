@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "@/components/site/SiteLink";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useHistoryFilter } from "./useHistoryFilter";
 import { ArrowRight, Search, X } from "lucide-react";
 import SectionLinks from "@/components/layout/SectionLinks";
 
@@ -26,26 +27,8 @@ const aliases: Record<string, string> = {
 };
 
 export default function GuideIndex({ sections }: { sections: Topic[] }) {
-  const [query, setQuery] = useState("");
+  const [query, filterGuides] = useHistoryFilter("guideFilter");
   const input = useRef<HTMLInputElement>(null);
-  // Store the filter on this history entry only. A new visit starts unfiltered.
-  useEffect(() => {
-    function restoreQuery() {
-      const saved = window.history.state?.guideFilter;
-      setQuery(typeof saved === "string" ? saved : "");
-    }
-    restoreQuery();
-    window.addEventListener("popstate", restoreQuery);
-    return () => window.removeEventListener("popstate", restoreQuery);
-  }, []);
-
-  function filterGuides(value: string) {
-    setQuery(value);
-    window.history.replaceState(
-      { ...window.history.state, guideFilter: value },
-      "",
-    );
-  }
 
   const terms = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   const matches = sections

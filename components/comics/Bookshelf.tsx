@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useHistoryFilter } from "@/components/site/useHistoryFilter";
 import Link from "@/components/site/SiteLink";
 import { ArrowRight, LibraryBig } from "lucide-react";
 import { issues, issuePath } from "@/lib/comics";
@@ -13,7 +13,8 @@ const filters = [
   [null, "Gas safety"],
 ] as const;
 export function Bookshelf() {
-  const [topic, setTopic] = useState<(typeof filters)[number][0]>("all");
+  const [selected, setSelected] = useHistoryFilter("comicTopic");
+  const [topic] = filters.find(([, label]) => label === selected) ?? filters[0];
   const visible = issues.filter(
     (issue) => topic === "all" || issue.job === topic,
   );
@@ -36,7 +37,7 @@ export function Bookshelf() {
             key={label}
             type="button"
             aria-pressed={topic === key}
-            onClick={() => setTopic(key)}
+            onClick={() => setSelected(label)}
           >
             {label}
           </button>

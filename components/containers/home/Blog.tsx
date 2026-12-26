@@ -1,6 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { CalendarCheck, Video } from "lucide-react";
+import { useInView } from "react-intersection-observer";
+import Link from "@/components/site/SiteLink";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 
 const mediaPath = (fileName: string) => {
@@ -19,9 +21,15 @@ const Blog = () => {
   const { content } = useSiteContent();
   const blogContent = content.home.blog;
   const videos = blogContent.videos;
+  // Video preload="none" still fetches every poster immediately.
+  const { ref, inView } = useInView({
+    rootMargin: "500px",
+    triggerOnce: true,
+    fallbackInView: true,
+  });
 
   return (
-    <div className="blog__two section-padding" id="home-gallery">
+    <div className="blog__two section-padding" id="home-gallery" ref={ref}>
       <div className="container">
         <div className="row mb-30">
           <div className="col-xl-12">
@@ -47,14 +55,14 @@ const Blog = () => {
                     aria-label={video.title}
                     preload="none"
                     playsInline
-                    poster={video.poster ? mediaPath(video.poster) : undefined}
+                    poster={inView && video.poster ? mediaPath(video.poster) : undefined}
                   >
                     <source src={mediaPath(video.file)} type="video/mp4" />
                     Your browser does not support HTML5 video.
                   </video>
                 </div>
                 <div className="blog__two-item-content">
-                  <h5>{video.title}</h5>
+                  <h3>{video.title}</h3>
                   <p>{video.summary}</p>
                   <div className="meta">
                     <ul>
@@ -65,13 +73,13 @@ const Blog = () => {
                           rel="noreferrer"
                           aria-label={`${blogContent.watchLabel}: ${video.title}`}
                         >
-                          <i className="fas fa-video" aria-hidden="true"></i>
+                          <Video size={16} aria-hidden />
                           {blogContent.watchLabel}
                         </a>
                       </li>
                       <li>
                         <Link href="/contact">
-                          <i className="fas fa-calendar-check"></i>
+                          <CalendarCheck size={16} aria-hidden />
                           {blogContent.bookingLabel}
                         </Link>
                       </li>

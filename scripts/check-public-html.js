@@ -316,6 +316,18 @@ assert.doesNotMatch(
   library,
   /src="\/geo\/(?:team-comic|crew\/(?:mia|sophia)_)/,
 );
+const covers = [
+  ...library.matchAll(/src="(\/geo\/comics\/covers\/[^"]+\.webp)"/g),
+].map((match) => match[1]);
+assert.equal(new Set(covers).size, issues.length, "Missing comic preview");
+for (const cover of covers) {
+  const file = path.join(__dirname, "..", "public", cover);
+  assert.ok(
+    fs.statSync(file).size <
+      fs.statSync(file.replace(path.sep + "covers" + path.sep, path.sep)).size,
+    "Run node scripts/comic-previews.js to prepare lightweight covers",
+  );
+}
 const comicCast = {
   "garden-geyser": ["Aaron", "aaron"],
   "duck-on-the-loose": ["Matthew", "matthew"],
@@ -334,6 +346,7 @@ for (const route of issues) {
   ].map((match) => match[1]);
   assert.equal(scenePaths.length, 4, "Expected four scenes in " + route);
   for (const [index, src] of scenePaths.entries()) {
+    assert.ok(!src.includes("/covers/"), "Reader must use full panels");
     assert.ok(
       src.endsWith("-" + (index + 1) + ".webp"),
       "Unexpected panel order on " + route,

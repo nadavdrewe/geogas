@@ -50,6 +50,16 @@ export default function Enquiry({ home = false }: { home?: boolean }) {
                 : "Tell us about the job. We’ll get in touch to discuss the cost and agree a time."}
           </p>
           <a className="gg-urgent" href={company.emergencyPhoneHref}>
+            {home && (
+              <Image
+                className="gg-call-skyline"
+                src="/geo/london-sunrise.webp"
+                alt=""
+                width={2060}
+                height={763}
+                loading="lazy"
+              />
+            )}
             <span className="gg-portrait">
               <Image
                 alt=""

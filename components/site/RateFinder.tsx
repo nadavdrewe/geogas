@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useHistoryFilter } from "./useHistoryFilter";
 import Link from "@/components/site/SiteLink";
 import {
   ArrowRight,
@@ -36,21 +36,23 @@ export default function RateFinder({
 }: {
   categories: PricingCategory[];
 }) {
-  const [selected, setSelected] = useState(0);
-  const category = categories[selected] ?? categories[0];
+  const [selected, setSelected] = useHistoryFilter("rateTrade");
+  const category =
+    categories.find((item) => item.title === selected) ?? categories[0];
   if (!category) return null;
   const current = trade(category.title);
   return (
     <div className="gg-rate-finder">
       <div role="group" aria-label="Choose a trade" className="gg-trades">
-        {categories.map(({ title }, i) => {
+        {categories.map((item) => {
+          const { title } = item;
           const { label, Icon } = trade(title);
           return (
             <button
               key={title}
               type="button"
-              aria-pressed={category === categories[i]}
-              onClick={() => setSelected(i)}
+              aria-pressed={category === item}
+              onClick={() => setSelected(title)}
             >
               <Icon aria-hidden="true" size={19} />
               {label}

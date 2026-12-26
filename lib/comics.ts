@@ -253,6 +253,10 @@ export function panelArt(issue: Issue, panel: number) {
   return `/geo/comics/${issue.art}-${panel}.webp`;
 }
 
+export function coverArt(issue: Issue) {
+  return `/geo/comics/covers/${issue.art}-${issue.cover[2]}.webp`;
+}
+
 export function issuePath(issue: Issue) {
   return "/comics/" + issue.slug;
 }

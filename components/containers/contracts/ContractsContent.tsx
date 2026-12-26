@@ -2,6 +2,9 @@
 
 import Link from "@/components/site/SiteLink";
 import Image from "next/image";
+import {
+  Check, ChevronRight, ExternalLink, FileCheck, House, Plus, Scale, X,
+} from "lucide-react";
 import { coverRequestPath } from "@/components/site/jobs";
 import DisclosureList from "@/components/common/DisclosureList";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
@@ -49,7 +52,7 @@ const ContractsContent = () => {
                 <ul>
                   {pkg.includes.map((item) => (
                     <li key={item}>
-                      <i className="fa-solid fa-check"></i>
+                      <i aria-hidden="true"><Check size="1em" strokeWidth={2.5} /></i>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -60,7 +63,7 @@ const ContractsContent = () => {
                     <ul>
                       {pkg.extraCover.map((item) => (
                         <li key={item}>
-                          <i className="fa-solid fa-plus"></i>
+                          <i aria-hidden="true"><Plus size="1em" strokeWidth={2.5} /></i>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -69,7 +72,7 @@ const ContractsContent = () => {
                 ) : null}
                 <Link className="contracts__page-package-action" href={coverRequestPath(pkg.name)}>
                   Ask about {pkg.name}
-                  <i className="fa-regular fa-angle-right" aria-hidden="true"></i>
+                  <i aria-hidden="true"><ChevronRight size="1em" strokeWidth={2.5} /></i>
                 </Link>
               </article>
             </div>
@@ -83,7 +86,7 @@ const ContractsContent = () => {
               <div className="contracts__page-benefits-grid">
                 {contractsContent.packageBenefits.map((benefit) => (
                   <div className="contracts__page-benefits-item" key={benefit}>
-                    <i className="fa-solid fa-check"></i>
+                    <i aria-hidden="true"><Check size="1em" strokeWidth={2.5} /></i>
                     <span>{benefit}</span>
                   </div>
                 ))}
@@ -100,7 +103,7 @@ const ContractsContent = () => {
               <ul>
                 {contractsContent.landlordHighlights.map((item) => (
                   <li key={item}>
-                    <i className="fa-solid fa-house-user"></i>
+                    <i aria-hidden="true"><House size="1em" strokeWidth={2.5} /></i>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -114,7 +117,7 @@ const ContractsContent = () => {
               <ul>
                 {contractsContent.atAGlance.map((item) => (
                   <li key={item}>
-                    <i className="fa-solid fa-scale-balanced"></i>
+                    <i aria-hidden="true"><Scale size="1em" strokeWidth={2.5} /></i>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -130,7 +133,7 @@ const ContractsContent = () => {
               <ul>
                 {contractsContent.annualServiceChecks.map((item) => (
                   <li key={item}>
-                    <i className="fa-solid fa-check"></i>
+                    <i aria-hidden="true"><Check size="1em" strokeWidth={2.5} /></i>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -146,7 +149,7 @@ const ContractsContent = () => {
               <ul>
                 {contractsContent.sharedExclusions.map((item) => (
                   <li key={item}>
-                    <i className="fa-solid fa-xmark"></i>
+                    <i aria-hidden="true"><X size="1em" strokeWidth={2.5} /></i>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -162,7 +165,7 @@ const ContractsContent = () => {
               <div className="contracts__page-terms-grid">
                 {contractsContent.termsHighlights.map((item) => (
                   <div key={item} className="contracts__page-terms-item">
-                    <i className="fa-solid fa-file-circle-check"></i>
+                    <i aria-hidden="true"><FileCheck size="1em" strokeWidth={2.5} /></i>
                     <p>{item}</p>
                   </div>
                 ))}
@@ -175,7 +178,7 @@ const ContractsContent = () => {
                     href={contractsContent.termsPrimaryAction.href}
                   >
                     {contractsContent.termsPrimaryAction.label}
-                    <i className="fa-regular fa-angle-right"></i>
+                    <i aria-hidden="true"><ChevronRight size="1em" strokeWidth={2.5} /></i>
                   </Link>
                   <Link
                     className="button-2"
@@ -184,7 +187,7 @@ const ContractsContent = () => {
                     rel="noreferrer"
                   >
                     {contractsContent.termsSecondaryAction.label}
-                    <i className="fa-regular fa-angle-right"></i>
+                    <i aria-hidden="true"><ChevronRight size="1em" strokeWidth={2.5} /></i>
                   </Link>
                 </div>
               </div>
@@ -202,7 +205,7 @@ const ContractsContent = () => {
                     <ul>
                       {section.points.map((point) => (
                         <li key={point}>
-                          <i className="fa-solid fa-check"></i>
+                          <i aria-hidden="true"><Check size="1em" strokeWidth={2.5} /></i>
                           <span>{point}</span>
                         </li>
                       ))}
@@ -223,9 +226,9 @@ const ContractsContent = () => {
                     key={clause.clause}
                     className="contracts__page-clauses-item"
                   >
-                    <h5>
+                    <h4>
                       Clause {clause.clause}: {clause.title}
-                    </h5>
+                    </h4>
                     <p>{clause.summary}</p>
                   </article>
                 ))}
@@ -263,7 +266,7 @@ const ContractsContent = () => {
                     <div className="contracts__page-brochure-item-image">
                       <Image
                         src={preview.src}
-                        alt={preview.title}
+                        alt=""
                         width={700}
                         height={990}
                       />
@@ -298,7 +301,7 @@ const ContractsContent = () => {
                 rel="noreferrer"
               >
                 {contractsContent.brochureLinkLabel}
-                <i className="fa-regular fa-angle-right"></i>
+                <i aria-hidden="true"><ChevronRight size="1em" strokeWidth={2.5} /></i>
               </a>
             </div>
           </div>
@@ -324,11 +327,11 @@ const ContractsContent = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <h5>{platform.name}</h5>
+                      <h4>{platform.name}</h4>
                       <p>{platform.note}</p>
                       <span>
                         {platform.ctaLabel || `Open ${platform.name}`}
-                        <i className="fa-regular fa-arrow-up-right-from-square"></i>
+                        <i aria-hidden="true"><ExternalLink size="1em" strokeWidth={2.5} /></i>
                       </span>
                     </a>
                   ) : (
@@ -336,7 +339,7 @@ const ContractsContent = () => {
                       key={platform.name}
                       className="contracts__page-reputation-item"
                     >
-                      <h5>{platform.name}</h5>
+                      <h4>{platform.name}</h4>
                       <p>{platform.note}</p>
                     </article>
                   )
