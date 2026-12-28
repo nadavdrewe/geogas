@@ -1,3 +1,4 @@
+import Link from "@/components/site/SiteLink";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
 import SeoCtaStrip from "@/components/seo/SeoCtaStrip";
@@ -26,14 +27,36 @@ const ServicePageTemplate = ({ company, page }: ServicePageTemplateProps) => {
       summaryItems={[
         { label: "Pricing", value: page.pricingGuidance || "Call for pricing" },
         { label: "Areas covered", value: page.areasCovered.join(", ") },
-        { label: "Local proof", value: page.localProof || "London and Sussex call-out coverage" },
+        {
+          label: "Local proof",
+          value: page.localProof || "London and Sussex call-out coverage",
+        },
       ]}
-      sidebarExtra={<SeoBulletPanel items={page.areasCovered} title="Areas covered" />}
+      sidebarExtra={
+        <SeoBulletPanel items={page.areasCovered} title="Areas covered" />
+      }
     >
       <SeoSectionList sections={page.sections.slice(0, 1)} />
       {featureImage ? <SeoVisualFeature image={featureImage} /> : null}
       <SeoSectionList sections={page.sections.slice(1)} />
-      <SeoBulletPanel items={page.trustSignals || []} title="About our engineers" />
+      {page.slug === "landlord-gas-safety-certificate" && (
+        <section className="seo-page__card">
+          <h2>Handing over the keys to a new tenant?</h2>
+          <p>
+            Show the tenant which meter serves the flat and record the opening
+            reading together. Explain whether the rent covers heating or the
+            tenant pays a supplier directly. The gas safety record covers the
+            appliance check. It won’t tell a tenant who bills them for gas.
+          </p>
+          <Link className="gg-text" href="/gas-supplier-london">
+            Find the gas supplier for a London rental
+          </Link>
+        </section>
+      )}
+      <SeoBulletPanel
+        items={page.trustSignals || []}
+        title="About our engineers"
+      />
       <SeoReviewsBlock reviews={page.reviews || []} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />

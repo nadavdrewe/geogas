@@ -2,6 +2,7 @@
 
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 import { defaultSiteContent } from "@/data/siteContent";
+import Link from "@/components/site/SiteLink";
 import SectionLinks from "@/components/layout/SectionLinks";
 
 const toAnchorId = (value: string) =>
@@ -31,6 +32,12 @@ const HelpAdviceContent = () => {
                   : helpAdviceContent.title}
               </h2>
               <p>{helpAdviceContent.description}</p>
+              <p>
+                Just moved in?{" "}
+                <Link className="gg-text" href="/gas-supplier-london">
+                  Find your gas supplier by postcode
+                </Link>
+              </p>
             </div>
 
             <SectionLinks

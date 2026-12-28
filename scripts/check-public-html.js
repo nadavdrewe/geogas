@@ -232,12 +232,34 @@ assert.match(supplier, /<h1[^>]*>Who is my gas supplier.*?in London\?/);
 assert.match(supplier, /href="https:\/\/findmysupplier\.energy\/"/);
 assert.match(supplier, /href="tel:0800111999"/);
 assert.doesNotMatch(supplier, /"@type":"Service"/);
+const guide = supplier.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+for (const fragment of ["find-supplier", "moving-in"]) {
+  assert.ok(
+    guide.includes('id="' + fragment + '"'),
+    "Missing guide target " + fragment,
+  );
+}
+assert.ok((guide.match(/<summary[ >]/g) ?? []).length >= 5);
+assert.match(guide, /MPRN/);
+assert.match(guide, /serial number/i);
+assert.doesNotMatch(
+  guide,
+  /<input[ >]/,
+  "Keep address entry on Find My Supplier",
+);
+assert.ok(graph.get("/gas-supplier-london").has("/gas-engineer-london"));
+assert.ok(graph.get("/gas-supplier-london").has("/boiler-repair"));
 for (const source of [
   "index",
   "gas-engineer-london",
   "guides",
   "faq",
   "gas-engineer",
+  "help-and-advice",
+  "landlord-gas-safety-certificate",
+  "gas-engineer-camden",
+  "gas-engineer-hackney",
+  "gas-engineer-islington",
 ]) {
   assert.ok(
     pageOutput(source).includes('href="/gas-supplier-london"'),

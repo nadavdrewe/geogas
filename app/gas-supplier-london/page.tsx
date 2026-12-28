@@ -69,13 +69,16 @@ export default async function SupplierGuide() {
           crumb="Find your gas supplier"
           title="Who is my gas supplier"
           accent="in London?"
-          text="Your latest gas bill names your supplier. If you’ve just moved, use your postcode and full address to find out who supplies your home."
+          text="Your latest gas bill names your supplier. No bill yet? Use your postcode and full address to check who supplies your London home."
         />
         <SafetyNotice />
-        <section className={"gg-wrap gg-section " + styles.lookup}>
+        <section
+          id="find-supplier"
+          className={"gg-wrap gg-section " + styles.lookup}
+        >
           <div>
             <span className="gg-label">No bill to hand?</span>
-            <h2>Find the supplier for your address</h2>
+            <h2>Find your gas supplier by postcode</h2>
             <p>
               Enter your postcode on Find My Supplier and choose the exact house
               or flat. The result shows your gas supplier and the Meter Point
@@ -96,13 +99,13 @@ export default async function SupplierGuide() {
               Which flat is yours?
             </h3>
             <p>
-              A converted house might list “Flat A” on the gas account and
-              “Ground floor” on the tenancy agreement. Check the flat number and
-              compare the MPRN with your bill before choosing an account.
+              Your tenancy may say “Ground floor” while the lookup lists “Flat
+              A” and “Flat B”. Ask your letting agent which flat matches the
+              meter on your check-in inventory. Don’t guess from the order of
+              the flats.
             </p>
             <p>
-              If you can’t match the address, ask your landlord or managing
-              agent and check the{" "}
+              If your flat is missing or you still can’t match it, check the{" "}
               <a
                 href={
                   advice +
@@ -115,47 +118,150 @@ export default async function SupplierGuide() {
             </p>
           </aside>
         </section>
-        <section className="gg-muted">
-          <div className="gg-wrap gg-section">
-            <span className="gg-label">London homes and rentals</span>
-            <h2>Who should I contact?</h2>
-            <div className={"gg-grid " + styles.options}>
-              <div className="gg-service">
-                <h3>
-                  <House aria-hidden="true" />
-                  Just moved in
-                </h3>
-                <p>
-                  If you pay for gas directly, give the existing supplier your
-                  move-in date and opening meter reading. Keep a copy for your
-                  first bill.
-                </p>
+        <section
+          className={"gg-wrap gg-section gg-pair " + styles.decisions}
+          id="moving-in"
+        >
+          <div className={styles.checklist}>
+            <span className="gg-label">Moving into a London flat</span>
+            <h2>Your first gas bill</h2>
+            <ol>
+              <li>
+                Check your tenancy agreement to see who pays for gas and who
+                pays for heating.
+              </li>
+              <li>
+                If you pay for gas directly, keep a dated photo of the opening
+                reading and meter number on moving day.
+              </li>
+              <li>
+                Give the current supplier your move-in date and reading. Compare
+                both with your first bill.
+              </li>
+            </ol>
+            <a
+              className="gg-text"
+              href={
+                advice +
+                "moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/"
+              }
+            >
+              Moving home checklist <ArrowUpRight size={17} aria-hidden />
+            </a>
+          </div>
+          <div className="gg-faq">
+            <h2>Who can help?</h2>
+            <details>
+              <summary>My flat isn’t listed. What do I ask the agent?</summary>
+              <p>
+                “Can you confirm the address used for the gas account, the meter
+                serial number for my flat and the move-in reading? Is heating
+                billed separately?” Ask for the details of your flat only. If
+                you still can’t identify the supplier, use the Meter Number
+                Helpline linked above.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Does the MPRN have to match the number on my meter?
+              </summary>
+              <p>
+                The MPRN identifies the gas supply point. The serial number
+                identifies the physical meter. Compare the MPRN on your bill
+                with Find My Supplier, then check any serial number on the bill
+                against the meter. If the numbers don’t match, ask the supplier
+                to check which flat they’re billing.{" "}
                 <a
                   href={
                     advice +
-                    "moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/"
+                    "problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/"
                   }
-                  className="gg-text"
                 >
-                  Moving home checklist <ArrowUpRight size={17} />
+                  Check a bill with Citizens Advice
+                </a>
+                .
+              </p>
+            </details>
+            <details>
+              <summary>
+                Heating is included in my rent. Do I need a gas account?
+              </summary>
+              <p>
+                Ask the landlord what the rent covers. A shared boiler can
+                supply heat to the whole block while a gas hob in your flat has
+                its own meter. Ask who bills for each and who handles heating
+                faults.{" "}
+                <a href="https://www.ofgem.gov.uk/low-carbon/heat-networks">
+                  How heat networks work
+                </a>
+                .
+              </p>
+            </details>
+            <details>
+              <summary>Can I choose a cheaper gas supplier in London?</summary>
+              <p>
+                If you pay a supplier directly, compare offers using your annual
+                gas use, the daily standing charge, unit rate and any exit fees.
+                Your postcode alone won’t tell you which deal costs least.{" "}
+                <a href="https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier">
+                  See Ofgem’s switching guide
+                </a>
+                .
+              </p>
+            </details>
+            <details>
+              <summary>
+                I know my supplier but my boiler has stopped working
+              </summary>
+              <p>
+                For a rented home, report the fault to your landlord or agent.
+                For shared heating, contact the building manager. If you’re
+                responsible for a private boiler, you can{" "}
+                <Link href="/gas-engineer-london">
+                  check London call-out rates
+                </Link>{" "}
+                or <Link href="/boiler-repair">request a boiler repair</Link>.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section className="gg-muted">
+          <div className="gg-wrap gg-section">
+            <span className="gg-label">London homes and rentals</span>
+            <h2>Who supplies what?</h2>
+            <div className={"gg-grid " + styles.options}>
+              <div className="gg-service">
+                <h3>
+                  <FileText aria-hidden="true" />
+                  Gas supplier
+                </h3>
+                <p>
+                  The company on your gas bill deals with payments, meter
+                  readings and tariffs. Two neighbours on the same street can
+                  have different suppliers.
+                </p>
+                <a href="#find-supplier" className="gg-text">
+                  Find your supplier <ArrowRight size={17} aria-hidden />
                 </a>
               </div>
               <div className="gg-service">
                 <h3>
-                  <FileText aria-hidden="true" />
-                  Bills and tariffs
+                  <House aria-hidden="true" />
+                  Shared heating
                 </h3>
                 <p>
-                  Your supplier handles payments, meter readings and tariff
-                  changes. If heating comes through a communal system, ask the
-                  building manager who bills your flat for heat.
+                  If one system heats several flats, the heat supplier may bill
+                  you through a service charge. Council residents can check
+                  local arrangements.
                 </p>
-                <a
-                  href="https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier"
-                  className="gg-text"
-                >
-                  Ofgem’s switching guide <ArrowUpRight size={17} />
-                </a>
+                <div className={styles.councils}>
+                  <a href="https://www.camden.gov.uk/heating-hot-water-and-gas-supply-service-charge">
+                    Camden heat charges
+                  </a>
+                  <a href="https://www.islington.gov.uk/housing/repairs-and-estate-management/estate-management/communal-heating">
+                    Islington communal heating
+                  </a>
+                </div>
               </div>
               <div className="gg-service">
                 <h3>
@@ -167,8 +273,7 @@ export default async function SupplierGuide() {
                   <a href="https://cadentgas.com/mynetwork">Cadent</a> operates
                   in north London and{" "}
                   <a href="https://www.sgn.co.uk/local-gas-work">SGN</a> in
-                  south London. Your neighbours can still have different
-                  suppliers.
+                  south London.
                 </p>
                 <a
                   className="gg-text"

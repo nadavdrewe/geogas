@@ -1,3 +1,4 @@
+import LondonHeatingHelp from "@/components/seo/LondonHeatingHelp";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
 import SeoCtaStrip from "@/components/seo/SeoCtaStrip";
@@ -37,6 +38,7 @@ const LocationServicePageTemplate = ({
       }
     >
       <SeoSectionList sections={page.sections} />
+      <LondonHeatingHelp slug={page.slug} />
       <SeoReviewsBlock reviews={page.reviews || []} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />

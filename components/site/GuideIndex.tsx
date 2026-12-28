@@ -15,7 +15,7 @@ type Topic = {
 // Common customer terms that don't appear in the published link titles.
 const aliases: Record<string, string> = {
   "gas-supplier-london":
-    "who supplies my gas energy bills meter MPRN postcode moving home tariff",
+    "who supplies my gas energy bills meter MPRN postcode moving home tariff communal heating flat rent serial number",
   "boiler-not-heating-water": "no hot water cold water",
   "radiators-not-heating-up": "cold radiators no heating",
   "landlord-gas-safety-certificate": "cp12 cp 12 landlord checks",
