@@ -23,7 +23,7 @@ const description =
 export async function generateMetadata(): Promise<Metadata> {
   const { global } = await getSiteContent();
   return buildPageMetadata({
-    title: "Gas Engineers in London | Gas & Boiler Repairs | Geo Gas",
+    title: "Gas Repairs in London | Gas Safe Engineers | Geo Gas",
     description,
     image: {
       url: "/geo/scenes/rooftops.webp",
@@ -76,6 +76,7 @@ export default async function London() {
               name: "Gas repairs and boiler services in London",
               serviceType: [
                 "Gas appliance repairs",
+                "Gas pipework repairs",
                 "Boiler repairs",
                 "Boiler servicing",
                 "Landlord gas safety checks",
@@ -86,7 +87,7 @@ export default async function London() {
               provider: { "@id": company.siteUrl + "/#business" },
             },
             buildBreadcrumbs(company, [
-              { name: "Gas engineers in London", path },
+              { name: "Gas repairs in London", path },
             ]),
           ]}
         />
@@ -96,11 +97,11 @@ export default async function London() {
               <Link href="/">Home</Link> / London
             </nav>
             <h1>
-              Gas engineers <span>in London</span>
+              Gas repairs <span>in London</span>
             </h1>
             <p>
-              Our Gas Safe registered engineers repair gas appliances, boilers
-              and heating systems across London. Call 24/7 for urgent repairs.
+              Our Gas Safe registered engineers repair boilers, gas appliances
+              and pipework across London. Call 24/7 for urgent repairs.
             </p>
             <div className="gg-actions">
               <RequestLink job="gas-engineer-london" label="Request a repair" />
@@ -119,6 +120,9 @@ export default async function London() {
           <a href="#home-pricing">
             Check call-out prices <ArrowRight size={16} />
           </a>
+          <a href="#gas-turned-off">
+            Gas turned off? <ArrowRight size={16} />
+          </a>
           <a href="#london-areas">
             Find your borough <ArrowRight size={16} />
           </a>
@@ -129,7 +133,7 @@ export default async function London() {
         <section className="gg-wrap gg-section gg-pair">
           <div>
             <span className="gg-label">Fault finding and call-outs</span>
-            <h2>Gas repairs in London</h2>
+            <h2>What needs repairing?</h2>
             <p>
               If a gas appliance has stopped working, tell us which one and
               where it’s fitted. We’ll check the job is within the engineer’s
@@ -175,6 +179,44 @@ export default async function London() {
           </div>
         </section>
         <RateOverview content={content} />
+        <section className="gg-wrap gg-section gg-pair" id="gas-turned-off">
+          <div>
+            <span className="gg-label">After an emergency visit</span>
+            <h2>Has an engineer turned off your gas?</h2>
+            <p>
+              If you still smell gas or suspect a leak, call the National Gas
+              Emergency Service from a safe place on{" "}
+              <a href="tel:0800111999">0800 111 999</a> straight away.
+            </p>
+            <p>
+              Leave the supply off and follow the engineer’s instructions. Don’t
+              use an appliance marked unsafe until a qualified engineer has
+              confirmed it’s safe.
+            </p>
+          </div>
+          <div>
+            <h3>Check the report before booking</h3>
+            <p>
+              If the network is arranging a repair, use the contact details on
+              the report. If Cadent attended, you can{" "}
+              <a href="https://cadentgas.com/emergency-engineer-visit">
+                get a copy of the visit summary
+              </a>.
+            </p>
+            <p>
+              If the report calls for a Gas Safe registered engineer to repair
+              your pipework or appliance, tell us what the notice says, your
+              postcode and whether one appliance or the whole supply is off. If
+              you rent, share the notice with your landlord or agent first.
+            </p>
+            <Link
+              href="/contact?service=gas-engineer-london#request"
+              className="gg-text"
+            >
+              Request a follow-up repair <ArrowRight size={18} aria-hidden />
+            </Link>
+          </div>
+        </section>
         {routine.length > 0 && (
           <section className="gg-wrap gg-section gg-pair gg-price-list">
             <div>

@@ -1,10 +1,6 @@
 import { ArrowUpRight, MessageSquarePlus, Star } from "lucide-react";
 import styles from "./reviews.module.css";
-
-const google =
-  "https://www.google.com/maps/search/?api=1&query=Geo+Gas+Services&query_place_id=ChIJi1OFvlkbdkgRrG3HVVkmLrk";
-const writeGoogle =
-  "https://search.google.com/local/writereview?placeid=ChIJi1OFvlkbdkgRrG3HVVkmLrk";
+import { googleProfile, googleReview } from "@/lib/googleProfile";
 
 // Public profile snapshots. Keep scores separate and date the comparison.
 // Update counts and the visible check date together after verifying the profiles.
@@ -14,8 +10,8 @@ const profiles = [
     score: "4.9",
     scale: 5,
     count: 77,
-    read: google,
-    write: writeGoogle,
+    read: googleProfile,
+    write: googleReview,
     text: "Customers talk about new boilers and replacing radiators.",
   },
   {
@@ -54,7 +50,7 @@ export default function Reviews({ id = "home-reviews" }: { id?: string }) {
           </div>
           <a
             className="gg-btn"
-            href={writeGoogle}
+            href={googleReview}
             target="_blank"
             rel="noreferrer"
           >

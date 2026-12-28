@@ -576,6 +576,20 @@
   color: #ae1021;
   font-weight: 800;
 }
+/* Leave the fixed chat controls clear of the last link on wide screens. */
+@media (min-width: 1311px) {
+  .gg-london + .gg-notice + .gg-london-links {
+    padding-right: max(0px, calc(820px - 50vw));
+  }
+}
+#gas-turned-off h3 {
+  text-transform: none;
+  margin-bottom: 12px;
+}
+#gas-turned-off p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .gg-london-links a:hover {
   text-decoration: underline;
 }

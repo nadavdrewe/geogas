@@ -1,3 +1,4 @@
+import { googleProfile } from "@/lib/googleProfile";
 import type { SiteContent } from "@/data/siteContent";
 import { defaultSiteContent } from "@/data/siteContent";
 
@@ -59,13 +60,16 @@ export const buildSeoCompanyInfo = (
   )}`,
   email: content.global.email,
   serviceAreas: content.global.serviceAreas,
-  profiles: content.global.reviewPlatforms
-    .map(({ href }) => href ?? "")
-    .filter((href) =>
-      /^https:\/\/(www\.checkatrade\.com|uk\.trustpilot\.com|www\.hamuch\.com)\//.test(
-        href,
+  profiles: [
+    googleProfile,
+    ...content.global.reviewPlatforms
+      .map(({ href }) => href ?? "")
+      .filter((href) =>
+        /^https:\/\/(www\.checkatrade\.com|uk\.trustpilot\.com|www\.hamuch\.com)\//.test(
+          href,
+        ),
       ),
-    ),
+  ],
 });
 
 export const SEO_COMPANY = buildSeoCompanyInfo();

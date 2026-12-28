@@ -159,11 +159,11 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
     },
     {
       id: "page-london",
-      title: "Gas engineers in London",
+      title: "Gas repairs and engineers in London",
       href: "/gas-engineer-london",
       category: "Location Page",
       snippet:
-        "London call-out prices, boiler repairs, servicing and landlord checks in Camden, Hackney and Islington.",
+        "Gas appliance and pipework repairs, call-out rates and what to do if an engineer has turned off your gas.",
       keywords: [
         "London",
         "Camden",
@@ -176,6 +176,10 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
         "gas repairs in London",
         "gas appliance repair",
         "gas pipework repair",
+        "gas turned off",
+        "gas capped off",
+        "gas warning notice",
+        "gas disconnected",
       ],
     },
     {

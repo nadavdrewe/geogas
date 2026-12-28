@@ -1,0 +1,32 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  color: #a71222;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.links a:first-child {
+  background: #ffce2b;
+  border: 2px solid #121f2b;
+  border-radius: 6px;
+  color: #121f2b;
+  padding: 8px 9px;
+  text-decoration: none;
+}
+.links a:first-child:hover {
+  background: #ffe27c;
+}
+.links a:focus-visible {
+  outline: 3px solid #121f2b;
+  outline-offset: 3px;
+}

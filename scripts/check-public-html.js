@@ -115,6 +115,9 @@ const graph = new Map();
 const titles = new Set();
 const descriptions = new Set();
 const canonicalSite = locations[0].origin;
+const place = "ChIJi1OFvlkbdkgRrG3HVVkmLrk";
+const profile = "https://www.google.com/maps/search/?api=1&query=Geo+Gas+Services&query_place_id=" + place;
+const writeReview = "https://search.google.com/local/writereview?placeid=" + place;
 let structured = 0;
 for (const url of locations) {
   const route = url.pathname;
@@ -190,6 +193,15 @@ for (const url of locations) {
       data["@context"] && data["@type"],
       route + " missing schema context or type",
     );
+    if (data["@type"] === "HVACBusiness") {
+      assert.ok(data.sameAs.includes(profile), route + " missing Google identity");
+      assert.ok(!data.sameAs.includes(writeReview), route + " links to review form as identity");
+    }
+    if (data["@type"] === "Service") {
+      const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+      assert.ok(main.includes('href="' + profile.replaceAll("&", "&amp;") + '"'), route + " missing Maps link");
+      assert.ok(main.includes('href="' + writeReview + '"'), route + " missing Google feedback link");
+    }
     if (data["@type"] === "BreadcrumbList") {
       const trail = data.itemListElement;
       assert.equal(
@@ -292,6 +304,10 @@ for (const source of [
   );
 }
 const london = pageOutput("gas-engineer-london");
+assert.match(london, /<h1[^>]*>Gas repairs <span>in London<\/span>/);
+assert.match(london, /id="gas-turned-off"/);
+assert.match(london, /href="tel:0800111999"/);
+assert.match(pageOutput("gas-engineer"), /href="\/gas-engineer-london#gas-turned-off"/);
 for (const route of paths) {
   if (!/-(camden|hackney|islington)$/.test(route)) continue;
   assert.ok(

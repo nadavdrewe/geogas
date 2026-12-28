@@ -106,6 +106,28 @@ const ServicePageTemplate = async ({
           )}
         </section>
       )}
+      {page.slug === "gas-engineer" && (
+        <section className="seo-page__card">
+          <h2>Booking a repair in London?</h2>
+          <p>
+            Check the{" "}
+            <Link href="/gas-engineer-london#home-pricing">
+              London call-out rates
+            </Link>{" "}
+            before booking. If an emergency engineer has already made your home
+            safe, keep the report handy so you can explain which part needs
+            attention.
+          </p>
+          <p>
+            <Link
+              className="gg-text"
+              href="/gas-engineer-london#gas-turned-off"
+            >
+              After an engineer has turned off your gas
+            </Link>
+          </p>
+        </section>
+      )}
       {featureImage ? <SeoVisualFeature image={featureImage} /> : null}
       <SeoSectionList sections={page.sections.slice(1)} />
       {page.slug === "landlord-gas-safety-certificate" && (
