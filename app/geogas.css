@@ -1725,11 +1725,21 @@ body:has(.whatsapp-widget) .gg-foot {
   font-weight: 800;
   margin-bottom: 6px;
 }
+#gas-turned-off a[href^="tel:"] {
+  white-space: nowrap;
+}
 .gg-hazard a[href^="tel:"] {
-  display: inline-block;
-  font-size: 1.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 10px;
+  min-height: 48px;
+  width: min(100%, 260px);
+  border-radius: 6px;
+  font-size: 1.125em;
   font-weight: 800;
-  color: #991123;
+  background: #a30f21;
+  color: white;
   text-decoration: underline;
 }
 .site-search__form > .gg-hazard {

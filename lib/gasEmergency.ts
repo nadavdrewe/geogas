@@ -1,7 +1,12 @@
 // Available without a network round trip. See SGN's smell-gas advice and
 // NHS carbon monoxide poisoning guidance for England.
+export const gasEmergencyStart =
+  "Get everyone outside immediately. Avoid flames and electrical switches. Use a phone only once outside. From a safe place, phone the National Gas Emergency Service.";
+export const gasEmergencyAfterCall =
+  "Stay out until told it’s safe. For immediate danger, breathing difficulty, confusion, weakness, chest or muscle pain, or collapse call 999. If you think you’ve been exposed to carbon monoxide, seek urgent medical advice via NHS 111.";
+
 export const gasEmergencyAdvice =
-  "Get everyone outside immediately. Avoid flames and electrical switches. Use a phone only once outside. Call the National Gas Emergency Service on 0800 111 999 from a safe place. Stay out until told it’s safe. For immediate danger, breathing difficulty, confusion, weakness, chest or muscle pain, or collapse call 999. If you think you’ve been exposed to carbon monoxide, seek urgent medical advice via NHS 111.";
+  gasEmergencyStart + " Call 0800 111 999. " + gasEmergencyAfterCall;
 
 export function gasEmergency(input: string) {
   const t = input.toLowerCase().replace(/[^a-z0-9]+/g, " ");
