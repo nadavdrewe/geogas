@@ -59,6 +59,19 @@ const ProblemPageTemplate = ({ company, page }: ProblemPageTemplateProps) => {
           </Link>
         </p>
       </section>
+      {page.slug === "boiler-not-heating-water" && (
+        <section className="seo-page__card">
+          <h2>Could it be the hot water cylinder?</h2>
+          <p>
+            In one W9 home, the taps ran cold because of a plumbing fault at
+            the tank. If you have a separate cylinder, mention it when you
+            call so the team can arrange the right visit.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#repair-w9">
+            Read the London hot water repair example
+          </Link>
+        </section>
+      )}
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />

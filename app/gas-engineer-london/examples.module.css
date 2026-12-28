@@ -1,0 +1,61 @@
+.examples {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+.examples .safety {
+  margin-top: 22px;
+  background: white;
+  padding: 14px 18px;
+  border-left: 4px solid var(--red);
+  color: var(--ink);
+}
+.safety a {
+  white-space: nowrap;
+}
+.examples article + article {
+  border-top: 1px solid #ccd2da;
+  padding-top: 24px;
+  margin-top: 20px;
+}
+.examples h3 {
+  text-transform: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.examples h3 span {
+  background: var(--gold);
+  color: var(--ink);
+  font: 400 19px/1 var(--display);
+  letter-spacing: 0.02em;
+  padding: 6px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 2px 2px var(--ink);
+  transform: rotate(-3deg);
+}
+.examples time {
+  display: block;
+  font: 700 14px/1.5 var(--body-font);
+  margin: 12px 0 6px;
+  color: var(--soft);
+}
+.examples article p + p {
+  margin-top: 8px;
+}
+.examples strong {
+  color: var(--ink);
+  margin-right: 4px;
+}
+.examples a:global(.gg-text) {
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+}
+@media (max-width: 850px) {
+  .examples {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}

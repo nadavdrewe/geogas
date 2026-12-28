@@ -1,3 +1,4 @@
+import RepairExamples from "./RepairExamples";
 import Reviews from "@/components/site/Reviews";
 import CrewArt from "@/components/site/CrewArt";
 import type { Metadata } from "next";
@@ -150,7 +151,11 @@ export default async function London() {
             <p>
               If a gas appliance has stopped working, tell us which one and
               where it’s fitted. We’ll check the job is within the engineer’s
-              qualifications and confirm availability for your postcode.
+              qualifications and confirm availability for your postcode.{" "}
+              <Link href="#london-repairs">
+                See three London repair examples
+              </Link>
+              .
             </p>
             <p>
               For a breakdown, tell us whether you’ve lost heating, hot water or
@@ -342,35 +347,7 @@ export default async function London() {
             so we can check coverage.
           </p>
         </section>
-        <section className="gg-muted">
-          <div className="gg-wrap gg-section gg-pair">
-            <div>
-              <span className="gg-label">London customer reports</span>
-              <h2>What happens on a visit?</h2>
-              <a
-                className="gg-text"
-                href="https://www.checkatrade.com/trades/geogasserviceslondon/reviews"
-              >
-                Read the Checkatrade reviews{" "}
-                <ArrowRight size={17} aria-hidden />
-              </a>
-            </div>
-            <div>
-              <p>
-                <strong>W14 · Annual boiler service</strong>
-                <br />A customer reported that the engineer arrived within the
-                agreed time slot and completed the service logbook. If you have
-                a logbook, leave it near the boiler for your visit.
-              </p>
-              <p>
-                <strong>W1H · Boiler and flue replacement</strong>
-                <br />A customer described a complicated replacement and praised
-                the team’s communication. For a flat, tell us where the flue
-                exits and whether access to a shared area needs arranging.
-              </p>
-            </div>
-          </div>
-        </section>
+        <RepairExamples />
         <Reviews id="london-reviews" />
         <section className="gg-muted" id="gas-supplier">
           <div className="gg-wrap gg-section gg-pair">

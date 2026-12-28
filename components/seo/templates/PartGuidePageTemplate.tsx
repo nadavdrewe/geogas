@@ -1,3 +1,4 @@
+import Link from "@/components/site/SiteLink";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
 import SeoCtaStrip from "@/components/seo/SeoCtaStrip";
@@ -26,6 +27,19 @@ const PartGuidePageTemplate = ({ company, page }: PartGuidePageTemplateProps) =>
       sidebarExtra={<SeoBulletPanel items={page.symptoms} title="Signs it may have failed" />}
     >
       <SeoSectionList sections={page.sections} />
+      {page.slug === "boiler-thermostat" && (
+        <section className="seo-page__card">
+          <h2>What should I ask after a replacement?</h2>
+          <p>
+            Ask the engineer to show you how to change the temperature and set
+            your usual heating times. A customer in SW15 described getting a
+            demonstration when their thermostat was replaced.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#repair-sw15">
+            See the thermostat replacement and other London repairs
+          </Link>
+        </section>
+      )}
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />

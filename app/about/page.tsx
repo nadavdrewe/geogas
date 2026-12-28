@@ -56,6 +56,9 @@ export default async function Page() {
             and talk you through the options before you decide on a repair.
           </p>
           <div className="gg-area" id="about-cover">
+            <Link href="/gas-engineer-london#london-repairs">
+              See the team’s London repairs →
+            </Link>
             <Link href="/services">Find a service →</Link>
             <Link href="/contracts">Explore home cover →</Link>
             <Link href="#home-story">Explore the comics ↓</Link>

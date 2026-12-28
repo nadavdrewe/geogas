@@ -119,6 +119,18 @@ const ServicePageTemplate = async ({
             attention.
           </p>
           <p>
+            See how a customer in W2 described a{" "}
+            <Link href="/gas-engineer-london#london-repairs">
+              boiler, flue and pipework repair
+            </Link>
+            . Before work starts, ask to see the engineer’s Gas Safe ID card.
+            The back lists the types of work they’re qualified to do.{" "}
+            <a href="https://www.hse.gov.uk/gas/gas-safe-register-check.htm">
+              Check the engineer’s registration
+            </a>
+            .
+          </p>
+          <p>
             <Link
               className="gg-text"
               href="/gas-engineer-london#gas-turned-off"

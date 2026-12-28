@@ -349,6 +349,30 @@ assert.match(london, /id="gas-turned-off"/);
 assert.match(london, /id="after-gas-safety-check"/);
 assert.match(pageOutput("landlord-gas-safety-certificate"), /href="\/gas-engineer-london#after-gas-safety-check"/);
 assert.match(pageOutput("gas-safety-certificate"), /href="\/gas-engineer-london#gas-turned-off"/);
+const examples =
+  london.match(/<section [^>]*id="london-repairs"[\s\S]*?<\/section>/)?.[0] ?? "";
+assert.equal((examples.match(/<article\b/g) ?? []).length, 3);
+assert.match(examples, /www\.checkatrade\.com\/trades\/geogasserviceslondon\/reviews/);
+assert.ok(examples.indexOf('href="tel:0800111999"') >= 0);
+assert.ok(examples.indexOf('href="tel:0800111999"') < examples.indexOf("<article"));
+for (const [district, link] of [
+  ["W2", "#gas-turned-off"],
+  ["W9", "/contact?service=plumbing#request"],
+  ["SW15", "/contact?service=gas-engineer-london#request"],
+]) {
+  const report = examples.split("<article ").slice(1).find((s) =>
+    s.startsWith('id="repair-' + district.toLowerCase() + '"'),
+  );
+  assert.ok(report?.includes('href="' + link + '"'), district + " repair link");
+}
+for (const [source, id] of [
+  ["about", "london-repairs"],
+  ["gas-engineer", "london-repairs"],
+  ["boiler-not-heating-water", "repair-w9"],
+  ["boiler-thermostat", "repair-sw15"],
+]) {
+  assert.ok(pageOutput(source).includes('href="/gas-engineer-london#' + id + '"'), source);
+}
 const londonPrices = london.match(/<section [^>]*id="home-pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
 assert.match(londonPrices, /href="\/contact\?service=gas-engineer-london#request"/);
 if (londonPrices.includes("estimated labour")) {
