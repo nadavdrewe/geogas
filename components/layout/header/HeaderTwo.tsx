@@ -1,5 +1,6 @@
 "use client";
 
+import { preload } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppWidget from "@/components/chatbot/WhatsAppWidget";
 import Link from "@/components/site/SiteLink";
@@ -40,6 +41,13 @@ const navigation = [
 ];
 
 export default function HeaderTwo() {
+  for (const font of ["manrope", "anton"]) {
+    preload("/geo/" + font + ".woff2", {
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous",
+    });
+  }
   const { content } = useSiteContent();
   const company = buildSeoCompanyInfo(content);
   const pathname = usePathname();

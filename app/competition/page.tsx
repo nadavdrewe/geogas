@@ -1,3 +1,4 @@
+import "@/public/icons/css/all.min.css";
 import { competitionCampaigns } from "@/components/competition/campaigns";
 import { getActiveCompetitionPhase } from "@/lib/competitionCampaign";
 import Image from "next/image";

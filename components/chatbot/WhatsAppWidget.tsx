@@ -3,7 +3,7 @@ import { signal } from "@/components/site/Signals";
 
 import { usePathname } from "next/navigation";
 
-import { MessageCircleMore } from "lucide-react";
+import { MessageCircleMore, X } from "lucide-react";
 import Image from "next/image";
 import WhatsAppIcon from "@/components/common/WhatsAppIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -100,7 +100,7 @@ const WhatsAppWidget = () => {
               onClick={closePanel}
               aria-label="Close WhatsApp widget"
             >
-              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
           <p className="whatsapp-widget__copy">

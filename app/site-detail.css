@@ -919,7 +919,8 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   background: #ffefaf;
   color: var(--ink);
 }
-.gg-content .seo-page__link i {
+.gg-content .seo-page__link svg {
+  flex: none;
   margin-left: auto;
 }
 

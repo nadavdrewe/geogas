@@ -1,3 +1,4 @@
+import "@/public/icons/css/all.min.css";
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";

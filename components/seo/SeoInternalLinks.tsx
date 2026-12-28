@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/site/SiteLink";
 import { SeoLink } from "@/lib/seo/types";
 
@@ -18,7 +19,7 @@ const SeoInternalLinks = ({
         {links.map((link) => (
           <Link key={`${link.href}-${link.label}`} href={link.href} className="seo-page__link">
             <span>{link.label}</span>
-            <i className="fa-regular fa-arrow-right"></i>
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         ))}
       </div>

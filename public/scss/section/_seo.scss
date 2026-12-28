@@ -246,7 +246,7 @@
         min-width: 0;
       }
 
-      i {
+      .seo-action-link__label + svg {
         justify-self: end;
       }
     }
@@ -514,7 +514,7 @@
     font-weight: 600;
     transition: 0.3s ease;
 
-    i {
+    svg {
       color: var(--primary-color-1);
     }
 
@@ -615,7 +615,7 @@
         min-width: 0;
       }
 
-      i {
+      .seo-action-link__label + svg {
         justify-self: end;
       }
     }

@@ -6,10 +6,6 @@ import { getSiteContent } from "@/lib/siteContent";
 
 // bootstrap five
 import "bootstrap/dist/css/bootstrap.min.css";
-// font awesome 6
-import "@/public/icons/css/all.min.css";
-// modal video
-import "yet-another-react-lightbox/styles.css";
 // main styles
 import "@/public/scss/main.scss";
 import "./geogas.css";

@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import Link from "@/components/site/SiteLink";
 
 type SeoActionLinkProps = {
@@ -22,7 +23,7 @@ const SeoActionLink = ({ href, label, className }: SeoActionLinkProps) => {
         rel={href.startsWith("http") ? "noreferrer" : undefined}
       >
         <span className="seo-action-link__label">{label}</span>
-        <i className="fa-regular fa-angle-right"></i>
+        <ChevronRight size={18} aria-hidden="true" />
       </a>
     );
   }
@@ -30,7 +31,7 @@ const SeoActionLink = ({ href, label, className }: SeoActionLinkProps) => {
   return (
     <Link className={className} href={href}>
       <span className="seo-action-link__label">{label}</span>
-      <i className="fa-regular fa-angle-right"></i>
+      <ChevronRight size={18} aria-hidden="true" />
     </Link>
   );
 };

@@ -140,6 +140,27 @@ for (const url of locations) {
   assert.equal(url.origin, canonicalSite, "Mixed sitemap hosts");
   const filename = (route === "/" ? "index" : route.slice(1)) + ".html";
   const html = fs.readFileSync(path.join(root, filename), "utf8");
+  const skylineHints = [
+    ...html.matchAll(/<link [^>]*href="\/geo\/hero-westminster[^>]+>/g),
+  ].map((m) => m[0]);
+  if (route === "/" || route === "/gas-engineer-london") {
+    assert.equal(skylineHints.length, 2, route + " needs responsive sky images");
+    for (const [file, media] of [
+      ["hero-westminster-mobile.webp", "(max-width: 800px)"],
+      ["hero-westminster.webp", "(min-width: 825px)"],
+    ]) {
+      const hint = skylineHints.find((tag) => tag.includes(file)) ?? "";
+      assert.match(hint, /rel="preload"/);
+      assert.match(hint, /as="image"/);
+      assert.ok(hint.includes('media="' + media + '"'), route + " " + file);
+    }
+  } else {
+    assert.equal(skylineHints.length, 0, route + " must skip the sky preload");
+  }
+  assert.ok(
+    !/class="[^"]*\bfa-(?:regular|solid|brands)\b/.test(html),
+    route + " needs inline icons",
+  );
   assert.equal(
     html.match(/class="gg-assist-trigger"/g)?.length,
     1,
