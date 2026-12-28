@@ -51,6 +51,15 @@ const ServicePageTemplate = ({ company, page }: ServicePageTemplateProps) => {
           <Link className="gg-text" href="/gas-supplier-london">
             Find the gas supplier for a London rental
           </Link>
+          <p>
+            <a
+              className="gg-text"
+              href="/info/london-gas-handover.pdf"
+              download
+            >
+              Download the meter handover sheet (PDF)
+            </a>
+          </p>
         </section>
       )}
       <SeoBulletPanel

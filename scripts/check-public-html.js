@@ -233,7 +233,7 @@ assert.match(supplier, /href="https:\/\/findmysupplier\.energy\/"/);
 assert.match(supplier, /href="tel:0800111999"/);
 assert.doesNotMatch(supplier, /"@type":"Service"/);
 const guide = supplier.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
-for (const fragment of ["find-supplier", "moving-in"]) {
+for (const fragment of ["find-supplier", "moving-in", "compare-gas-tariffs"]) {
   assert.ok(
     guide.includes('id="' + fragment + '"'),
     "Missing guide target " + fragment,
@@ -242,10 +242,35 @@ for (const fragment of ["find-supplier", "moving-in"]) {
 assert.ok((guide.match(/<summary[ >]/g) ?? []).length >= 5);
 assert.match(guide, /MPRN/);
 assert.match(guide, /serial number/i);
+const numbers = guide.match(/<input\b[^>]*>/g) ?? [];
+assert.equal(
+  numbers.length,
+  5,
+  "Expected usage and two pairs of tariff prices",
+);
+for (const [index, input] of numbers.entries()) {
+  assert.match(
+    input,
+    index === 0 ? /inputMode="numeric"/i : /inputMode="decimal"/i,
+  );
+  assert.doesNotMatch(input, /\s(?:name|form)=/i);
+}
 assert.doesNotMatch(
   guide,
-  /<input[ >]/,
+  /<form\b/i,
   "Keep address entry on Find My Supplier",
+);
+assert.match(guide, /href="#compare-gas-tariffs"/);
+const handover = "/info/london-gas-handover.pdf";
+for (const page of [guide, pageOutput("landlord-gas-safety-certificate")]) {
+  assert.ok(page.includes('href="' + handover + '"'));
+}
+assert.equal(
+  fs
+    .readFileSync(path.join(__dirname, "..", "public", handover))
+    .subarray(0, 5)
+    .toString(),
+  "%PDF-",
 );
 assert.ok(graph.get("/gas-supplier-london").has("/gas-engineer-london"));
 assert.ok(graph.get("/gas-supplier-london").has("/boiler-repair"));

@@ -150,6 +150,10 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
         "gas supplier London",
         "meter number",
         "tariffs",
+        "gas tariff calculator",
+        "compare gas tariffs",
+        "unit rate standing charge",
+        "meter handover sheet",
       ],
     },
     {

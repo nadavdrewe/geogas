@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   FileText,
+  FileDown,
   House,
   MapPin,
 } from "lucide-react";
@@ -14,12 +15,13 @@ import { getSiteContent } from "@/lib/siteContent";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBusinessSchema, buildBreadcrumbs } from "@/lib/seo/schema";
+import TariffComparison from "./TariffComparison";
 import styles from "./supplier.module.css";
 
 const path = "/gas-supplier-london";
 const heading = "Who is my gas supplier in London?";
 const description =
-  "Find your gas supplier by postcode, check the right meter for a London flat and see who to contact about bills, a house move or a boiler fault.";
+  "Find your gas supplier by postcode, match the meter to your London flat, print a moving-day checklist or compare two gas tariffs using your annual usage.";
 const advice =
   "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/";
 
@@ -90,8 +92,12 @@ export default async function SupplierGuide() {
             </a>
             <p className={styles.note}>
               You enter your address on the lookup site. Geo Gas won’t receive
-              it.
+              it. If you’re a letting agent, get the occupier’s permission
+              before searching on their behalf.
             </p>
+            <a className="gg-text" href="#compare-gas-tariffs">
+              Compare two gas tariffs <ArrowRight size={17} aria-hidden />
+            </a>
           </div>
           <aside className={styles.flat}>
             <h3>
@@ -139,15 +145,26 @@ export default async function SupplierGuide() {
                 both with your first bill.
               </li>
             </ol>
-            <a
-              className="gg-text"
-              href={
-                advice +
-                "moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/"
-              }
-            >
-              Moving home checklist <ArrowUpRight size={17} aria-hidden />
-            </a>
+            <div className={styles.resources}>
+              <a
+                className="gg-text"
+                href="/info/london-gas-handover.pdf"
+                download
+              >
+                <FileDown size={19} aria-hidden /> Download the gas handover
+                sheet (PDF)
+              </a>
+              <a
+                className="gg-text"
+                href={
+                  advice +
+                  "moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/"
+                }
+              >
+                Citizens Advice moving checklist{" "}
+                <ArrowUpRight size={17} aria-hidden />
+              </a>
+            </div>
           </div>
           <div className="gg-faq">
             <h2>Who can help?</h2>
@@ -202,9 +219,11 @@ export default async function SupplierGuide() {
               <p>
                 If you pay a supplier directly, compare offers using your annual
                 gas use, the daily standing charge, unit rate and any exit fees.
-                Your postcode alone won’t tell you which deal costs least.{" "}
+                <a href="#compare-gas-tariffs">
+                  Compare two offers below
+                </a> or{" "}
                 <a href="https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier">
-                  See Ofgem’s switching guide
+                  see Ofgem’s switching guide
                 </a>
                 .
               </p>
@@ -224,6 +243,42 @@ export default async function SupplierGuide() {
               </p>
             </details>
           </div>
+        </section>
+        <section
+          id="compare-gas-tariffs"
+          aria-labelledby="tariff-heading"
+          className={"gg-wrap gg-section gg-pair " + styles.compare}
+        >
+          <div>
+            <span className="gg-label">Gas tariff calculator</span>
+            <h2 id="tariff-heading">Which offer costs less?</h2>
+            <p>
+              Use the annual gas estimate from your bill, rounded to whole kWh.
+              For each single-rate offer, enter the prices for your postcode in
+              pence, including VAT. If the price is 6.2p per kWh, enter 6.2.
+            </p>
+            <p>
+              We multiply your annual use by the unit rate, add 365 days of
+              standing charges and divide by 100 to get pounds. A lower unit
+              rate can still mean a higher bill if the daily charge is higher.
+            </p>
+            <p>
+              These estimates assume unchanged rates and exclude exit fees,
+              discounts and other extras. Check those before you switch.{" "}
+              <a
+                href={
+                  advice + "get-a-better-energy-deal/choosing-energy-tariff/"
+                }
+              >
+                How to choose a tariff with Citizens Advice
+              </a>
+              .
+            </p>
+            <p>
+              Geo Gas doesn’t sell energy. Your figures stay on this device.
+            </p>
+          </div>
+          <TariffComparison />
         </section>
         <section className="gg-muted">
           <div className="gg-wrap gg-section">
