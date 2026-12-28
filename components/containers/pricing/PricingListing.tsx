@@ -44,6 +44,17 @@ export default function PricingListing() {
                     </div>
                   ))}
                 </dl>
+                {job === "gas-engineer" && (
+                  <p>
+                    <Link
+                      className="gg-text"
+                      href="/gas-engineer-london#home-pricing"
+                    >
+                      Estimate a London gas repair including VAT{" "}
+                      <ArrowRight size={17} aria-hidden />
+                    </Link>
+                  </p>
+                )}
                 {needsConfirmation(c) && (
                   <p>
                     For plumbing between 6 and 7 am,{" "}

@@ -17,11 +17,25 @@ import { getSeoPagesByType } from "@/lib/seo/content";
 import { buildBusinessSchema, buildBreadcrumbs } from "@/lib/seo/schema";
 import SeoStructuredData from "@/components/seo/SeoStructuredData";
 
+import { londonRates } from "@/lib/repairPricing";
+import { visitService } from "@/lib/seo/visit";
+
 const path = "/gas-engineer-london";
-const description =
-  "Book a Gas Safe registered engineer for gas repairs in London. Check call-out prices, request a boiler repair or call 24/7 for urgent heating faults.";
+function repairDescription(
+  pricing: Awaited<ReturnType<typeof getSiteContent>>["pricingPage"],
+) {
+  const rates = londonRates(pricing);
+  if (rates)
+    return (
+      "Gas repairs in London from " +
+      rates.first +
+      " including VAT for the first hour of labour. Parts extra. Estimate your visit and book a Gas Safe registered engineer."
+    );
+  return "Book a Gas Safe registered engineer for gas repairs in London. Check call-out prices, request a boiler repair or call 24/7 for urgent heating faults.";
+}
 export async function generateMetadata(): Promise<Metadata> {
-  const { global } = await getSiteContent();
+  const { global, pricingPage } = await getSiteContent();
+  const description = repairDescription(pricingPage);
   return buildPageMetadata({
     title: "Gas Repairs in London | Gas Safe Engineers | Geo Gas",
     description,
@@ -46,9 +60,7 @@ export default async function London() {
     .filter((page) => page.type === "location_service")
     .filter((page) => !page.noindex);
   const boroughs = directory.filter(
-    (page) =>
-      page.serviceKey === "gas-engineer" &&
-      ["Camden", "Islington", "Hackney"].includes(page.location),
+    (page) => visitService(page) === "gas-engineer-london",
   );
   const labels: Record<string, string> = {
     "gas-engineer": "Gas engineers",
@@ -62,6 +74,7 @@ export default async function London() {
     /^(boiler servicing|landlord gas inspection)\b/i.test(item.label),
   );
   const company = buildSeoCompanyInfo(content);
+  const description = repairDescription(content.pricingPage);
   const url = company.siteUrl + path;
   return (
     <>
@@ -118,7 +131,7 @@ export default async function London() {
         <SafetyNotice />
         <nav className="gg-wrap gg-london-links" aria-label="London services">
           <a href="#home-pricing">
-            Check call-out prices <ArrowRight size={16} />
+            Gas repair costs <ArrowRight size={16} />
           </a>
           <a href="#gas-turned-off">
             Gas turned off? <ArrowRight size={16} />
@@ -178,7 +191,7 @@ export default async function London() {
             ))}
           </div>
         </section>
-        <RateOverview content={content} />
+        <RateOverview content={content} london />
         <section className="gg-wrap gg-section gg-pair" id="gas-turned-off">
           <div>
             <span className="gg-label">After an emergency visit</span>
@@ -201,7 +214,8 @@ export default async function London() {
               the report. If Cadent attended, you can{" "}
               <a href="https://cadentgas.com/emergency-engineer-visit">
                 get a copy of the visit summary
-              </a>.
+              </a>
+              .
             </p>
             <p>
               If the report calls for a Gas Safe registered engineer to repair
@@ -318,10 +332,32 @@ export default async function London() {
         <section className="gg-muted" id="gas-supplier">
           <div className="gg-wrap gg-section gg-pair">
             <div>
-              <span className="gg-label">Bills and meters</span>
-              <h2>Need your energy supplier?</h2>
+              <span className="gg-label">Help with a fault</span>
+              <h2>What’s happening at home?</h2>
+              <p>
+                Choose the closest symptom to see what to tell the engineer and
+                when to call for help.
+              </p>
+              <div className="gg-area">
+                {[
+                  ["boiler-not-igniting", "The boiler won’t fire up"],
+                  ["boiler-not-heating-water", "The taps run cold"],
+                  [
+                    "boiler-keeps-losing-pressure",
+                    "The boiler keeps losing pressure",
+                  ],
+                  ["boiler-leaking-water", "Water is dripping from the boiler"],
+                  ["radiators-not-heating-up", "The radiators stay cold"],
+                ].map(([slug, label]) => (
+                  <Link key={slug} href={"/" + slug}>
+                    {label}
+                    <ArrowRight size={18} />
+                  </Link>
+                ))}
+              </div>
             </div>
             <div>
+              <h2>Is it a billing issue?</h2>
               <p>
                 Your supplier handles gas bills and tariffs. If you’ve moved or
                 need the name on your account, you can look it up by address.

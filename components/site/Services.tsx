@@ -1,3 +1,5 @@
+import { londonRates } from "@/lib/repairPricing";
+import { LabourEstimate } from "@/components/seo/RepairCost";
 import RateFinder from "./RateFinder";
 import JobArt from "./JobArt";
 import Link from "@/components/site/SiteLink";
@@ -113,14 +115,38 @@ export function ServiceGrid({ full = false }: { full?: boolean }) {
   );
 }
 
-export function RateOverview({ content }: { content: SiteContent }) {
+export function RateOverview({
+  content,
+  london = false,
+}: {
+  content: SiteContent;
+  london?: boolean;
+}) {
   const pricing = content.pricingPage;
+  const rates = london ? londonRates(pricing) : null;
   return (
     <section className="gg-muted" id="home-pricing">
       <div className="gg-wrap gg-pair gg-section">
         <div>
           <span className="gg-label">Call-out prices</span>
-          <h2>What will a visit cost?</h2>
+          <h2>
+            {london
+              ? "How much does a gas repair in London cost?"
+              : "What will a visit cost?"}
+          </h2>
+          {rates && (
+            <>
+              <p>
+                <strong>
+                  {rates.period} · {rates.first} for the first hour
+                </strong>{" "}
+                including VAT, then {rates.extra} per extra 15 minutes. For
+                example, a 90-minute repair in this time band costs{" "}
+                {rates.ninety} in labour.
+              </p>
+              <LabourEstimate bands={rates.bands} />
+            </>
+          )}
           <p>{pricing.description}</p>
           <p>
             For a boiler service or landlord check, see our{" "}
@@ -130,7 +156,7 @@ export function RateOverview({ content }: { content: SiteContent }) {
             All rates and fixed prices <ArrowRight size={18} />
           </Link>
         </div>
-        <RateFinder categories={pricing.hourlyCategories} />
+        <RateFinder categories={pricing.hourlyCategories} london={london} />
       </div>
     </section>
   );

@@ -306,6 +306,22 @@ for (const source of [
 const london = pageOutput("gas-engineer-london");
 assert.match(london, /<h1[^>]*>Gas repairs <span>in London<\/span>/);
 assert.match(london, /id="gas-turned-off"/);
+const londonPrices = london.match(/<section [^>]*id="home-pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
+assert.match(londonPrices, /href="\/contact\?service=gas-engineer-london#request"/);
+if (londonPrices.includes("estimated labour")) {
+  assert.equal((londonPrices.match(/<select\b/g) ?? []).length, 2);
+  assert.match(londonPrices, /including VAT/);
+  assert.doesNotMatch(londonPrices, /NaN|Infinity/);
+}
+for (const area of ["camden", "islington", "hackney"]) {
+  const local = pageOutput("gas-engineer-" + area);
+  assert.match(local, /href="\/contact\?service=gas-engineer-london#request"/);
+  assert.doesNotMatch(local, /href="\/contact\?service=gas-engineer#request"/);
+  assert.match(local, /href="\/gas-engineer-london#home-pricing"/);
+}
+for (const source of ["pricing", "services"]) {
+  assert.match(pageOutput(source), /href="\/gas-engineer-london#home-pricing"/);
+}
 assert.match(london, /href="tel:0800111999"/);
 assert.match(pageOutput("gas-engineer"), /href="\/gas-engineer-london#gas-turned-off"/);
 for (const route of paths) {

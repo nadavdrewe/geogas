@@ -1,3 +1,4 @@
+import { visitService } from "@/lib/seo/visit";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -55,10 +56,7 @@ const SeoPageRoute = async ({ params }: SeoPageRouteProps) => {
   }
 
   const company = buildSeoCompanyInfo(content);
-  const job =
-    page.type === "service" || page.type === "location_service"
-      ? page.serviceKey
-      : page.parentServiceSlug;
+  const job = visitService(page);
   const linkedPage =
     page.cta.primaryHref === "/contact"
       ? { ...page, cta: { ...page.cta, primaryHref: requestPath(job ?? "") } }

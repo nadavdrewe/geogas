@@ -1,3 +1,4 @@
+import { isLondonGasPage } from "@/lib/seo/visit";
 import { isJob, type JobKey } from "@/components/site/jobs";
 
 // Only a known service slug can go into the visit URL. Never include chat text.
@@ -48,6 +49,7 @@ export function serviceForQuestion(question: string): JobKey | undefined {
 }
 
 export function serviceForPage(page: string) {
+  if (isLondonGasPage(page)) return "gas-engineer-london";
   const base = page.replace(/-(camden|islington|hackney)$/, "");
   return isJob(base) ? base : undefined;
 }

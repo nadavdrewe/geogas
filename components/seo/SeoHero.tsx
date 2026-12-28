@@ -1,3 +1,4 @@
+import { visitService } from "@/lib/seo/visit";
 import Image from "next/image";
 import Link from "@/components/site/SiteLink";
 import { ArrowRight, Phone } from "lucide-react";
@@ -21,8 +22,7 @@ export default function SeoHero({
 }: SeoHeroProps) {
   const { heroImage } = getSeoPageVisuals(page);
   const area = page.type === "location_service";
-  const job =
-    area || page.type === "service" ? page.serviceKey : page.parentServiceSlug;
+  const job = visitService(page);
   const urgent = job === "emergency-boiler-repair";
   return (
     <section
@@ -91,11 +91,13 @@ export default function SeoHero({
             <Link
               className="gg-text"
               href={
-                job === "boiler-service" || job?.includes("certificate")
-                  ? "/pricing#servicing-prices"
-                  : job === "boiler-installation"
-                    ? "/pricing#installation-prices"
-                    : "/pricing#callout-rates"
+                job === "gas-engineer-london"
+                  ? "/gas-engineer-london#home-pricing"
+                  : job === "boiler-service" || job?.includes("certificate")
+                    ? "/pricing#servicing-prices"
+                    : job === "boiler-installation"
+                      ? "/pricing#installation-prices"
+                      : "/pricing#callout-rates"
               }
             >
               View prices <ArrowRight size={17} />

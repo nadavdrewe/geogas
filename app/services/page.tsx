@@ -47,6 +47,9 @@ export default function Page() {
         </div>
         <div className="gg-area">
           <Link href="/gas-safety-certificate">Gas safety certificates →</Link>
+          <Link href="/gas-engineer-london#home-pricing">
+            London gas repair costs →
+          </Link>
           <Link href="/pricing#callout-rates">Hourly prices →</Link>
           <Link href="/contracts#contract-exclusions">
             Annual service checklist →

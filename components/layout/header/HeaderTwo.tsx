@@ -21,7 +21,7 @@ import usePanelFocus from "./usePanelFocus";
 
 const serviceLinks = [
   ["/services", "All services"],
-  ["/gas-engineer-london", "London gas engineers"],
+  ["/gas-engineer-london", "London gas repairs"],
   ["/boiler-repair", "Boiler repairs"],
   ["/emergency-boiler-repair", "Emergency boiler repairs"],
   ["/boiler-service", "Boiler servicing"],
