@@ -1,4 +1,4 @@
-import { londonRates } from "@/lib/repairPricing";
+import { labour, londonRates } from "@/lib/repairPricing";
 import { LabourEstimate } from "@/components/seo/RepairCost";
 import RateFinder from "./RateFinder";
 import JobArt from "./JobArt";
@@ -137,14 +137,29 @@ export function RateOverview({
           {rates && (
             <>
               <p>
-                <strong>
-                  {rates.period} · {rates.first} for the first hour
-                </strong>{" "}
-                including VAT, then {rates.extra} per extra 15 minutes. For
-                example, a 90-minute repair in this time band costs{" "}
-                {rates.ninety} in labour.
+                <strong>{rates.period} · {rates.first} for the first hour</strong>{" "}
+                including VAT, then {rates.extra} per extra 15 minutes. A
+                90-minute visit at this rate costs {rates.ninety} in labour.
               </p>
-              <LabourEstimate bands={rates.bands} />
+              <table className="gg-repair-bands">
+                <caption>Gas and boiler labour including VAT</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Visit time</th>
+                    <th scope="col">First hour</th>
+                    <th scope="col">Extra 15 min</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rates.bands.map(({ period, pence }) => (
+                    <tr key={period}>
+                      <th scope="row">{period}</th>
+                      <td>{labour(pence, 60).total}</td>
+                      <td>{labour(pence, 15).total}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </>
           )}
           <p>{pricing.description}</p>
@@ -156,7 +171,25 @@ export function RateOverview({
             All rates and fixed prices <ArrowRight size={18} />
           </Link>
         </div>
-        <RateFinder categories={pricing.hourlyCategories} london={london} />
+        {london ? (
+          <div className="gg-repair-quote">
+            {rates ? (
+              <>
+                <h3>Estimate your gas repair labour</h3>
+                <LabourEstimate bands={rates.bands} />
+              </>
+            ) : (
+              <p>Ask our team to confirm the labour rate for your visit.</p>
+            )}
+            <RequestLink job="gas-engineer-london" label="Request a repair" />
+            <p>
+              Need a different trade?{" "}
+              <Link href="/pricing#callout-rates">Plumbing and drain rates</Link>
+            </p>
+          </div>
+        ) : (
+          <RateFinder categories={pricing.hourlyCategories} />
+        )}
       </div>
     </section>
   );

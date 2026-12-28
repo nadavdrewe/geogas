@@ -428,8 +428,19 @@ for (const [source, id] of [
 }
 const londonPrices = london.match(/<section [^>]*id="home-pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
 assert.match(londonPrices, /href="\/contact\?service=gas-engineer-london#request"/);
+assert.doesNotMatch(londonPrices, /gg-trades|service=(?:plumbing|drains)#/);
+assert.match(londonPrices, /href="\/pricing#callout-rates"/);
 if (londonPrices.includes("estimated labour")) {
   assert.equal((londonPrices.match(/<select\b/g) ?? []).length, 2);
+  const bands = [...londonPrices.matchAll(/<th scope="row">([^<]+)<\/th><td>£([\d.]+)<\/td><td>£([\d.]+)<\/td>/g)];
+  assert.ok(bands.length > 0);
+  assert.deepEqual(
+    bands.map((row) => row[1]),
+    [...londonPrices.split("</select>")[0].matchAll(/<option [^>]*>([^<]+)<\/option>/g)].map((row) => row[1]),
+  );
+  const lowest = Math.min(...bands.map((row) => Number(row[2])));
+  const hero = london.match(/<section class="gg-title gg-london gg-burst">([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.ok(hero.replace(/<!-- -->/g, "").includes("£" + lowest.toFixed(2).replace(/\.00$/, "") + " including VAT"));
   assert.match(londonPrices, /including VAT/);
   assert.doesNotMatch(londonPrices, /NaN|Infinity/);
 }
@@ -489,10 +500,9 @@ for (const page of ["index", "gas-engineer-london"]) {
     "Unexpected team lineup on " + page,
   );
 }
+assert.match(pageOutput("index"), /class="gg-rate-finder"/);
 for (const name of ["index", "gas-engineer-london"]) {
-  const html = pageOutput(name);
-  assert.match(html, /class="gg-rate-finder"/);
-  assert.match(html, /href="\/pricing#servicing-prices"/);
+  assert.match(pageOutput(name), /href="\/pricing#servicing-prices"/);
 }
 assert.match(pageOutput("faq"), /id="question-search"/);
 assert.match(pageOutput("guides"), /id="guide-search"/);

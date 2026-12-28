@@ -26,9 +26,7 @@ export function trade(title: string) {
 
 export default function RateFinder({
   categories,
-  london = false,
 }: {
-  london?: boolean;
   categories: PricingCategory[];
 }) {
   const [selected, setSelected] = useHistoryFilter("rateTrade");
@@ -77,11 +75,7 @@ export default function RateFinder({
           )}
         </dl>
         <Link
-          href={requestPath(
-            london && current.job === "gas-engineer"
-              ? "gas-engineer-london"
-              : current.job,
-          )}
+          href={requestPath(current.job)}
           className="gg-text"
         >
           Request a visit <ArrowRight size={17} />

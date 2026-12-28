@@ -76,6 +76,7 @@ export default async function London() {
   );
   const company = buildSeoCompanyInfo(content);
   const description = repairDescription(content.pricingPage);
+  const rates = londonRates(content.pricingPage);
   const url = company.siteUrl + path;
   return (
     <>
@@ -114,8 +115,15 @@ export default async function London() {
               Gas repairs <span>in London</span>
             </h1>
             <p>
-              Our Gas Safe registered engineers repair boilers, gas appliances
-              and pipework across London. Call 24/7 for urgent repairs.
+              Gas Safe registered engineers for boilers, gas appliances and
+              pipework.{" "}
+              {rates && (
+                <>
+                  <strong>{rates.first} including VAT</strong> for the first
+                  hour of labour ({rates.period}). Parts extra.{" "}
+                </>
+              )}
+              Call 24/7 for urgent repairs.
             </p>
             <div className="gg-actions">
               <RequestLink job="gas-engineer-london" label="Request a repair" />

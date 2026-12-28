@@ -641,6 +641,42 @@
   background: #f8f5ed;
   border-block: 1px solid var(--rule);
 }
+.gg-repair-bands {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(14px, 1.4vw, 16px);
+  margin: 20px 0;
+}
+.gg-repair-bands caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 10px;
+  color: var(--ink);
+  font-weight: 800;
+}
+.gg-repair-bands :is(th, td) {
+  padding: 10px 5px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.gg-repair-bands th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.gg-repair-bands thead th {
+  color: var(--soft);
+  font-size: 14px;
+}
+.gg-repair-quote h3 {
+  margin-bottom: 16px;
+}
+.gg-repair-quote .gg-btn,
+.gg-repair-quote .gg-btn + p {
+  margin-top: 18px;
+}
 .gg-rate-finder {
   border: 2px solid var(--ink);
   border-radius: 8px;
