@@ -4,8 +4,7 @@
   position: relative;
   overflow: hidden;
   border-block: 3px solid var(--ink);
-  background: #910918 url("/geo/london-sunrise.webp") center bottom / 100% 100%
-    no-repeat;
+  background: #9a0010;
 }
 .gg-burst::before {
   content: "";
@@ -117,28 +116,8 @@
   .gg-london .gg-wrap {
     padding-block: 40px 82px;
   }
-  .gg-site .gg-burst {
-    background-size: 108% 100%;
-    background-position: 28% 100%;
-  }
 }
 @media (max-width: 800px) {
-  .gg-site .gg-burst {
-    background:
-      linear-gradient(
-        180deg,
-        #8e0114 0%,
-        #b20718 calc(100% - 65vw),
-        transparent calc(100% - 41vw)
-      ),
-      url("/geo/london-sunrise.webp") 94% bottom / 186% 69vw no-repeat,
-      #990714;
-  }
-  .gg-site .gg-burst::before {
-    background: radial-gradient(#34001099 1.1px, transparent 1.3px) top left/5px
-      5px;
-    mask-image: linear-gradient(145deg, #000a, transparent 23%);
-  }
   .gg-hero .gg-intro,
   .gg-london .gg-wrap {
     padding: 34px 0 0;
@@ -1389,17 +1368,20 @@ body:has(.gg-header) .competition-page__hero {
 body:has(.gg-header) .seo-page.gg-content {
   background: #fff;
 }
-@media (min-width: 1051px) and (max-width: 1179px) {
-  .gg-site .gg-burst {
-    background-size: 112% 100%;
-    background-position: 20% bottom;
-  }
+/* Keep the background behind the contrast gradient and the crew. */
+.gg-skyline {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
 }
-
-/* London and the homepage share the Westminster skyline. */
-.gg-site :is(.gg-hero, .gg-london) {
-  background: #9a0010 url("/geo/hero-westminster.webp") left bottom / 104% 100%
-    no-repeat;
+.gg-skyline img {
+  display: block;
+  width: 104%;
+  max-width: none;
+  height: 100%;
+  object-fit: fill;
 }
 .gg-hero::before {
   background: linear-gradient(100deg, #42001736, transparent 48%);
@@ -1468,8 +1450,8 @@ body:has(.gg-header) .seo-page.gg-content {
   }
 }
 @media (min-width: 801px) and (max-width: 1160px) {
-  .gg-site .gg-hero {
-    background-size: 109% 100%;
+  .gg-hero .gg-skyline img {
+    width: 109%;
   }
   .gg-hero .gg-crew {
     width: 55%;
@@ -1486,9 +1468,8 @@ body:has(.gg-header) .seo-page.gg-content {
   }
 }
 @media (max-width: 800px) {
-  .gg-site :is(.gg-hero, .gg-london) {
-    background: #960517 url("/geo/hero-westminster-mobile.webp") center bottom /
-      100% 100% no-repeat;
+  .gg-skyline img {
+    width: 100%;
   }
   .gg-site :is(.gg-hero, .gg-london)::before {
     background: none;
@@ -1508,9 +1489,10 @@ body:has(.gg-header) .seo-page.gg-content {
       linear-gradient(#720011, #bc081b 70%, #59011b);
   }
   :is(.gg-hero, .gg-london)::before {
-    background:
-      linear-gradient(100deg, #42001736, transparent 48%),
-      url("/geo/hero-westminster.webp") left bottom / 104% 100% no-repeat;
+    background: linear-gradient(100deg, #42001736, transparent 48%);
+  }
+  .gg-skyline,
+  :is(.gg-hero, .gg-london)::before {
     width: 2000px;
     margin: auto;
     mask-image: linear-gradient(

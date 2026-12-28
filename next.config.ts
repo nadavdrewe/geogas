@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
     // names, so bound freshness and leave pages, forms and APIs untouched.
     const artwork = [
       "/geo/:path*.webp",
+      "/geo/:path*.avif",
       "/geo/:font.woff2",
       "/img/geologowhite.png",
       "/cartoons/van1.jpeg",

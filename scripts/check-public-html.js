@@ -169,22 +169,26 @@ for (const url of locations) {
     assert.match(html, /64 Star Street, London, England, W2 1QG/);
     assert.match(html, /gas-safe-register-check\.htm/);
   }
-  const skylineHints = [
-    ...html.matchAll(/<link [^>]*href="\/geo\/hero-westminster[^>]+>/g),
-  ].map((m) => m[0]);
+  // A separate preload can fetch the fallback in addition to the selected source.
+  assert.doesNotMatch(html, /<link [^>]*href="\/geo\/hero-westminster/);
+  const sky = html.match(/<picture class="gg-skyline"[^>]*>(.*?)<\/picture>/)?.[1];
   if (route === "/" || route === "/gas-engineer-london") {
-    assert.equal(skylineHints.length, 2, route + " needs responsive sky images");
-    for (const [file, media] of [
-      ["hero-westminster-mobile.webp", "(max-width: 800px)"],
-      ["hero-westminster.webp", "(min-width: 825px)"],
-    ]) {
-      const hint = skylineHints.find((tag) => tag.includes(file)) ?? "";
-      assert.match(hint, /rel="preload"/);
-      assert.match(hint, /as="image"/);
-      assert.ok(hint.includes('media="' + media + '"'), route + " " + file);
+    assert.ok(sky, route + " needs a responsive skyline");
+    const sources = [...sky.matchAll(/<source [^>]+>/g)].map((m) => m[0]);
+    assert.equal(sources.length, 3);
+    for (const [index, file] of [
+      "hero-westminster-mobile.avif",
+      "hero-westminster-mobile.webp",
+      "hero-westminster.avif",
+    ].entries()) {
+      assert.ok(sources[index].includes('/geo/' + file));
+      assert.ok(sources[index].includes('type="image/' + file.split(".")[1] + '"'));
+      assert.equal(sources[index].includes('media="(max-width: 800px)"'), index < 2);
     }
+    assert.match(sky, /<img [^>]*src="\/geo\/hero-westminster\.webp"/);
+    assert.match(sky, /fetchpriority="high"/i);
   } else {
-    assert.equal(skylineHints.length, 0, route + " must skip the sky preload");
+    assert.equal(sky, undefined, route + " must skip the skyline");
   }
   assert.ok(
     !/class="[^"]*\bfa-(?:regular|solid|brands)\b/.test(html),
