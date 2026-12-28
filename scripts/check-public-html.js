@@ -299,6 +299,17 @@ for (const url of locations) {
     }
     if (data["@type"] === "Service") {
       const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+      if (route === "/gas-engineer-london") {
+        assert.ok(main.includes('href="#london-reviews"'), "Missing London reviews shortcut");
+        assert.ok(main.includes('id="london-reviews"'), "Missing London reviews section");
+      } else {
+        assert.ok(main.includes('href="#customer-reviews"'), route + " missing reviews shortcut");
+        assert.ok(main.includes('id="customer-reviews"'), route + " missing reviews section");
+        assert.ok(main.includes('href="/gas-engineer-london#london-reviews"'), route + " missing review options");
+        if (route.includes("boiler-repair")) {
+          assert.ok(main.includes('href="/gas-engineer-london#london-repairs"'), route + " missing repair examples");
+        }
+      }
       assert.ok(main.includes('href="' + profile.replaceAll("&", "&amp;") + '"'), route + " missing Maps link");
       assert.ok(main.includes('href="' + writeReview + '"'), route + " missing Google feedback link");
     }
@@ -339,6 +350,16 @@ console.log(
 
 const pageOutput = (name) =>
   fs.readFileSync(path.join(root, name + ".html"), "utf8");
+for (const seed of [
+  require("../content/services/boiler-repair.json"),
+  require("../content/location-services/boiler-repair-camden.json"),
+  require("../content/brands/vaillant-boiler-repair.json"),
+]) {
+  const html = pageOutput(seed.slug);
+  for (const { quote } of seed.reviews) {
+    assert.ok(!html.includes(quote), seed.slug + " still publishes an unsourced testimonial");
+  }
+}
 const supplier = pageOutput("gas-supplier-london");
 assert.match(supplier, /<h1[^>]*>Who is my gas supplier.*?in London\?/);
 assert.match(supplier, /href="https:\/\/findmysupplier\.energy\/"/);

@@ -47,6 +47,9 @@ const SeoPageScaffold = ({
     ...(page.type === "location_service" && heatingHelp(page)
       ? [{ href: "#council-repairs", label: page.location + " Council repairs" }]
       : []),
+    ...(["service", "location_service", "brand_service"].includes(page.type)
+      ? [{ href: "#customer-reviews", label: "Customer reviews" }]
+      : []),
     ...(page.faq.length
       ? [{ href: "#page-faq", label: "Frequently asked questions" }]
       : []),

@@ -1,9 +1,15 @@
 import { ArrowUpRight, MessageSquarePlus } from "lucide-react";
 import { googleProfile, googleReview } from "@/lib/googleProfile";
-import type { SeoReview } from "@/lib/seo/types";
+import Link from "@/components/site/SiteLink";
+import type { BrandServicePage, LocationServicePage, ServicePage } from "@/lib/seo/types";
 import styles from "./profile.module.css";
 
-export default function SeoReviewsBlock({ reviews }: { reviews: SeoReview[] }) {
+type Props = { page: BrandServicePage | LocationServicePage | ServicePage };
+
+export default function SeoReviewsBlock({ page }: Props) {
+  const { reviews = [], serviceKey } = page;
+  const boilerRepair =
+    serviceKey === "boiler-repair" || serviceKey === "emergency-boiler-repair";
   return (
     <section className="seo-page__card" id="customer-reviews">
       <h2>Geo Gas customer reviews</h2>
@@ -21,6 +27,15 @@ export default function SeoReviewsBlock({ reviews }: { reviews: SeoReview[] }) {
           ))}
         </div>
       )}
+      {boilerRepair && (
+        <p>
+          <Link href="/gas-engineer-london#london-repairs">
+            Read about three London repairs
+          </Link>{" "}
+          customers described on Checkatrade, from a boiler and flue problem
+          to a broken thermostat.
+        </p>
+      )}
       <div className={styles.links}>
         <a href={googleProfile} target="_blank" rel="noreferrer">
           Read Google reviews <ArrowUpRight size={18} aria-hidden />
@@ -28,6 +43,9 @@ export default function SeoReviewsBlock({ reviews }: { reviews: SeoReview[] }) {
         <a href={googleReview} target="_blank" rel="noreferrer">
           <MessageSquarePlus size={18} aria-hidden /> Leave a Google review
         </a>
+        <Link href="/gas-engineer-london#london-reviews">
+          Checkatrade, Trustpilot and other review sites
+        </Link>
       </div>
     </section>
   );

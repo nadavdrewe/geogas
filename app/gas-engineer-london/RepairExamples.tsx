@@ -65,6 +65,11 @@ export default function RepairExamples() {
           >
             Read the Checkatrade reviews <ArrowUpRight size={18} aria-hidden />
           </a>
+          <div>
+            <Link className="gg-text" href="#london-reviews">
+              Read or leave a review on other sites <ArrowRight size={18} aria-hidden />
+            </Link>
+          </div>
           <p className={styles.safety}>
             Smell gas or suspect a leak? From a safe place, call the National
             Gas Emergency Service immediately on{" "}

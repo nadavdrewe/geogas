@@ -2,6 +2,9 @@ import { updateBoroughCopy } from "./boroughCopy";
 import { updateFaultGuide } from "./faultGuideCopy";
 import { cache } from "react";
 import { isRepairPage, updateRepairCopy } from "./repairPages";
+import boilerSeed from "@/content/services/boiler-repair.json";
+import camdenSeed from "@/content/location-services/boiler-repair-camden.json";
+import vaillantSeed from "@/content/brands/vaillant-boiler-repair.json";
 import engineerSeed from "@/content/services/gas-engineer.json";
 import {
   getSeoContentRecords,
@@ -324,6 +327,10 @@ const validateInternalLinks = (page: SeoPage) => {
 const cleanRegion = (text: string) =>
   text.replace(/London and Sussex(?: and Sussex)+/gi, "London and Sussex");
 
+// The four original testimonials lack a traceable source and permission record.
+// Keep the stored content intact and allow replacement quotes from the editor.
+const originalReviews = [boilerSeed, camdenSeed, vaillantSeed];
+
 const loadRawPages = async (): Promise<SeoPage[]> => {
   const [defaultsByType, records] = await Promise.all([
     getSeoDefaultsByType(),
@@ -339,6 +346,14 @@ const loadRawPages = async (): Promise<SeoPage[]> => {
       updateFaultGuide(merged);
     }
     if (merged.type === "location_service") updateBoroughCopy(merged);
+    if (merged.reviews?.length) {
+      const seed = originalReviews.find((item) => item.slug === merged.slug);
+      if (seed) {
+        merged.reviews = merged.reviews.filter(
+          (review) => !seed.reviews.some((old) => old.quote === review.quote),
+        );
+      }
+    }
     validateCommonPageFields(merged);
     validateTypedPageFields(merged);
     merged.metaDescription = cleanRegion(merged.metaDescription);

@@ -37,7 +37,7 @@ const LocationServicePageTemplate = ({
     >
       <SeoSectionList sections={page.sections} />
       <LondonHeatingHelp page={page} />
-      <SeoReviewsBlock reviews={page.reviews || []} />
+      <SeoReviewsBlock page={page} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />

@@ -29,7 +29,7 @@ const BrandServicePageTemplate = ({ company, page }: BrandServicePageTemplatePro
     >
       <BoilerCover page={page} />
       <SeoSectionList sections={page.sections} />
-      <SeoReviewsBlock reviews={page.reviews || []} />
+      <SeoReviewsBlock page={page} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />

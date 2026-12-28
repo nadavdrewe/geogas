@@ -197,7 +197,7 @@ const ServicePageTemplate = async ({
         items={page.trustSignals || []}
         title="About our engineers"
       />
-      <SeoReviewsBlock reviews={page.reviews || []} />
+      <SeoReviewsBlock page={page} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />
