@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { isRepairPage, updateRepairCopy } from "./repairPages";
 import engineerSeed from "@/content/services/gas-engineer.json";
 import {
   getSeoContentRecords,
@@ -243,6 +244,10 @@ const enrichLinks = (page: SeoPage, bySlug: Map<string, SeoPage>): SeoPage => {
       intent: "location",
     });
   }
+  if (page.type === "problem" || page.type === "brand_service" ||
+      page.slug === "boiler-repair" || page.slug === "gas-engineer") {
+    addBySlug("emergency-boiler-repair");
+  }
   if (page.slug === "gas-engineer") {
     links.push({
       href: "/gas-supplier-london",
@@ -336,6 +341,9 @@ const loadRawPages = async (): Promise<SeoPage[]> => {
       ...link,
       label: cleanRegion(link.label),
     }));
+    if (merged.type === "service" && isRepairPage(merged.slug)) {
+      updateRepairCopy(merged);
+    }
     // Keep the general service page about choosing a visit. Preserve custom CMS copy.
     if (merged.slug === engineerSeed.slug) {
       const visitCopy = {

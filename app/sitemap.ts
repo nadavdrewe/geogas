@@ -28,7 +28,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...routes,
     ...pages.filter((page) => !page.noindex).map((page) => "/" + page.slug),
   ]);
+  // Date of the substantive repair content update, never the time of a rebuild.
+  const updated = new Set([
+    "/gas-engineer-london",
+    "/gas-supplier-london",
+    "/boiler-repair",
+    "/emergency-boiler-repair",
+  ]);
   return Array.from(paths, (path) => ({
+    ...(updated.has(path) ? { lastModified: "2026-12-28" } : {}),
     url: new URL(path, content.global.siteUrl).href,
   }));
 }

@@ -54,10 +54,16 @@ export default function SeoHero({
             ) : (
               <RequestLink job={job} />
             )}
-            <a className="gg-text" href={company.londonOfficePhoneHref}>
-              <Phone size={17} />
-              London {company.londonOfficePhoneDisplay}
-            </a>
+            {page.slug === "boiler-repair" ? (
+              <a className="gg-text" href={company.emergencyPhoneHref}>
+                <Phone size={17} /> Urgent · {company.emergencyPhoneDisplay}
+              </a>
+            ) : (
+              <a className="gg-text" href={company.londonOfficePhoneHref}>
+                <Phone size={17} />
+                London {company.londonOfficePhoneDisplay}
+              </a>
+            )}
           </div>
         </div>
         {heroImage ? (

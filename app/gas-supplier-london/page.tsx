@@ -21,7 +21,7 @@ import styles from "./supplier.module.css";
 const path = "/gas-supplier-london";
 const heading = "Who is my gas supplier in London?";
 const description =
-  "Find your gas supplier by postcode, match the meter to your London flat, print a moving-day checklist or compare two gas tariffs using your annual usage.";
+  "Find your gas supplier by postcode and check which meter belongs to your London flat. See who to call about a bill, a heating fault or a boiler repair.";
 const advice =
   "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/";
 
@@ -71,9 +71,20 @@ export default async function SupplierGuide() {
           crumb="Find your gas supplier"
           title="Who is my gas supplier"
           accent="in London?"
-          text="Your latest gas bill names your supplier. No bill yet? Use your postcode and full address to check who supplies your London home."
+          text="Your gas bill names your supplier. Geo Gas repairs boilers and gas appliances. We don’t sell gas or manage energy accounts."
         />
         <SafetyNotice />
+        <nav className="gg-wrap gg-london-links" aria-label="Who to contact">
+          <a href="#find-supplier">
+            Bills and meters <ArrowRight size={16} />
+          </a>
+          <Link href="/gas-engineer-london">
+            Gas repairs in London <ArrowRight size={16} />
+          </Link>
+          <Link href="/emergency-boiler-repair">
+            No heating or hot water? <ArrowRight size={16} />
+          </Link>
+        </nav>
         <section
           id="find-supplier"
           className={"gg-wrap gg-section " + styles.lookup}
@@ -95,9 +106,9 @@ export default async function SupplierGuide() {
               it. If you’re a letting agent, get the occupier’s permission
               before searching on their behalf.
             </p>
-            <a className="gg-text" href="#compare-gas-tariffs">
-              Compare two gas tariffs <ArrowRight size={17} aria-hidden />
-            </a>
+            <Link className="gg-text" href="/boiler-repair#repair-cost">
+              Check boiler repair costs <ArrowRight size={17} aria-hidden />
+            </Link>
           </div>
           <aside className={styles.flat}>
             <h3>
@@ -219,7 +230,10 @@ export default async function SupplierGuide() {
               <p>
                 If you pay a supplier directly, compare offers using your annual
                 gas use, the daily standing charge, unit rate and any exit fees.{" "}
-                <a href="#compare-gas-tariffs">Compare two offers below</a> or{" "}
+                <a href="#compare-gas-tariffs">
+                  Use the calculator at the end of this guide
+                </a>{" "}
+                or{" "}
                 <a href="https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier">
                   see Ofgem’s switching guide
                 </a>
@@ -241,42 +255,6 @@ export default async function SupplierGuide() {
               </p>
             </details>
           </div>
-        </section>
-        <section
-          id="compare-gas-tariffs"
-          aria-labelledby="tariff-heading"
-          className={"gg-wrap gg-section gg-pair " + styles.compare}
-        >
-          <div>
-            <span className="gg-label">Gas tariff calculator</span>
-            <h2 id="tariff-heading">Which offer costs less?</h2>
-            <p>
-              Use the annual gas estimate from your bill, rounded to whole kWh.
-              For each single-rate offer, enter the prices for your postcode in
-              pence, including VAT. If the price is 6.2p per kWh, enter 6.2.
-            </p>
-            <p>
-              We multiply your annual use by the unit rate, add 365 days of
-              standing charges and divide by 100 to get pounds. A lower unit
-              rate can still mean a higher bill if the daily charge is higher.
-            </p>
-            <p>
-              These estimates assume unchanged rates and exclude exit fees,
-              discounts and other extras. Check those before you switch.{" "}
-              <a
-                href={
-                  advice + "get-a-better-energy-deal/choosing-energy-tariff/"
-                }
-              >
-                How to choose a tariff with Citizens Advice
-              </a>
-              .
-            </p>
-            <p>
-              Geo Gas doesn’t sell energy. Your figures stay on this device.
-            </p>
-          </div>
-          <TariffComparison />
         </section>
         <section className="gg-muted">
           <div className="gg-wrap gg-section">
@@ -360,6 +338,42 @@ export default async function SupplierGuide() {
               Landlord gas safety checks <ArrowRight size={18} />
             </Link>
           </div>
+        </section>
+        <section
+          id="compare-gas-tariffs"
+          aria-labelledby="tariff-heading"
+          className={"gg-wrap gg-section gg-pair " + styles.compare}
+        >
+          <div>
+            <span className="gg-label">Gas tariff calculator</span>
+            <h2 id="tariff-heading">Which offer costs less?</h2>
+            <p>
+              Use the annual gas estimate from your bill, rounded to whole kWh.
+              For each single-rate offer, enter the prices for your postcode in
+              pence, including VAT. If the price is 6.2p per kWh, enter 6.2.
+            </p>
+            <p>
+              We multiply your annual use by the unit rate, add 365 days of
+              standing charges and divide by 100 to get pounds. A lower unit
+              rate can still mean a higher bill if the daily charge is higher.
+            </p>
+            <p>
+              These estimates assume unchanged rates and exclude exit fees,
+              discounts and other extras. Check those before you switch.{" "}
+              <a
+                href={
+                  advice + "get-a-better-energy-deal/choosing-energy-tariff/"
+                }
+              >
+                How to choose a tariff with Citizens Advice
+              </a>
+              .
+            </p>
+            <p>
+              Geo Gas doesn’t sell energy. Your figures stay on this device.
+            </p>
+          </div>
+          <TariffComparison />
         </section>
       </main>
     </SeoSiteShell>

@@ -19,11 +19,11 @@ import SeoStructuredData from "@/components/seo/SeoStructuredData";
 
 const path = "/gas-engineer-london";
 const description =
-  "Find a Gas Safe registered engineer in London. Check call-out rates, arrange a boiler repair or service and book landlord gas safety checks with Geo Gas.";
+  "Book a Gas Safe registered engineer for gas repairs in London. Check call-out prices, request a boiler repair or call 24/7 for urgent heating faults.";
 export async function generateMetadata(): Promise<Metadata> {
   const { global } = await getSiteContent();
   return buildPageMetadata({
-    title: "Gas Engineer London | Boiler Repairs & CP12 | Geo Gas",
+    title: "Gas Engineers in London | Gas & Boiler Repairs | Geo Gas",
     description,
     image: {
       url: "/geo/scenes/rooftops.webp",
@@ -73,7 +73,13 @@ export default async function London() {
             {
               "@context": "https://schema.org",
               "@type": "Service",
-              name: "Gas engineering in London",
+              name: "Gas repairs and boiler services in London",
+              serviceType: [
+                "Gas appliance repairs",
+                "Boiler repairs",
+                "Boiler servicing",
+                "Landlord gas safety checks",
+              ],
               description,
               areaServed: { "@type": "City", name: "London" },
               url,
@@ -93,16 +99,16 @@ export default async function London() {
               Gas engineers <span>in London</span>
             </h1>
             <p>
-              Book a Gas Safe registered engineer for boiler repairs, servicing
-              or landlord checks. Call with your postcode to check availability.
+              Our Gas Safe registered engineers repair gas appliances, boilers
+              and heating systems across London. Call 24/7 for urgent repairs.
             </p>
             <div className="gg-actions">
-              <RequestLink job="gas-engineer-london" />
+              <RequestLink job="gas-engineer-london" label="Request a repair" />
               <a
                 className="gg-btn gg-outline"
-                href={company.londonOfficePhoneHref}
+                href={company.emergencyPhoneHref}
               >
-                <Phone size={18} /> {company.londonOfficePhoneDisplay}
+                <Phone size={18} /> {company.emergencyPhoneDisplay}
               </a>
             </div>
           </div>
@@ -116,14 +122,19 @@ export default async function London() {
           <a href="#london-areas">
             Find your borough <ArrowRight size={16} />
           </a>
-          <Link href="/gas-supplier-london">
-            Find your gas supplier <ArrowRight size={16} />
+          <Link href="/emergency-boiler-repair">
+            Urgent boiler repairs <ArrowRight size={16} />
           </Link>
         </nav>
         <section className="gg-wrap gg-section gg-pair">
           <div>
-            <span className="gg-label">London call-outs</span>
-            <h2>Which visit do you need?</h2>
+            <span className="gg-label">Fault finding and call-outs</span>
+            <h2>Gas repairs in London</h2>
+            <p>
+              If a gas appliance has stopped working, tell us which one and
+              where it’s fitted. We’ll check the job is within the engineer’s
+              qualifications and confirm availability for your postcode.
+            </p>
             <p>
               For a breakdown, tell us whether you’ve lost heating, hot water or
               both, the boiler make and any fault code. For a landlord check,
@@ -139,7 +150,15 @@ export default async function London() {
           </div>
           <div className="gg-area">
             {[
+              [
+                "contact?service=gas-engineer-london#request",
+                "Request a gas appliance or pipework repair",
+              ],
               ["boiler-repair", "Heating or hot water has stopped"],
+              [
+                "boiler-repair#repair-cost",
+                "Estimate boiler repair costs including VAT",
+              ],
               ["emergency-boiler-repair", "I need an urgent boiler repair"],
               ["boiler-service", "My boiler needs its annual service"],
               ["boiler-installation", "I need a replacement boiler"],

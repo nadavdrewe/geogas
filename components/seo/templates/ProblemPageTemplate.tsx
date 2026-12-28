@@ -1,3 +1,4 @@
+import Link from "@/components/site/SiteLink";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
 import SeoCtaStrip from "@/components/seo/SeoCtaStrip";
@@ -31,8 +32,33 @@ const ProblemPageTemplate = ({ company, page }: ProblemPageTemplateProps) => {
       }
     >
       <SeoSectionList sections={page.sections} />
-      <SeoBulletPanel items={page.doNotDiy} title="Do not DIY these repairs" tone="warning" />
+      <SeoBulletPanel
+        items={page.doNotDiy}
+        title="Do not DIY these repairs"
+        tone="warning"
+      />
       <SeoBulletPanel items={page.typicalFixes} title="What usually fixes it" />
+      <section className="seo-page__card">
+        <h2>Do you need an engineer today?</h2>
+        <p>
+          For an urgent boiler breakdown, call{" "}
+          <a href={company.emergencyPhoneHref}>
+            {company.emergencyPhoneDisplay}
+          </a>{" "}
+          to check availability. Tell us your postcode and whether you have
+          heating and hot water.
+        </p>
+        <p>
+          <Link className="gg-text" href="/emergency-boiler-repair">
+            Urgent repairs and overnight rates
+          </Link>
+        </p>
+        <p>
+          <Link className="gg-text" href="/boiler-repair#repair-cost">
+            Estimate the labour cost of a visit
+          </Link>
+        </p>
+      </section>
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />
@@ -41,4 +67,3 @@ const ProblemPageTemplate = ({ company, page }: ProblemPageTemplateProps) => {
 };
 
 export default ProblemPageTemplate;
-

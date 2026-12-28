@@ -104,6 +104,7 @@ const buildSeoEntries = (pages: SeoPage[]): SearchEntry[] => {
       ].filter(Boolean);
 
       const keywords = [
+        ...(page.slug === "boiler-repair" ? ["boiler repair cost", "boiler repair calculator", "repair estimate"] : []),
         page.linkTitle,
         page.metaTitle,
         page.h1,
@@ -170,6 +171,11 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
         "Hackney",
         "Gas Safe",
         "gas engineer London",
+        "gas repair London",
+        "gas repairs London",
+        "gas repairs in London",
+        "gas appliance repair",
+        "gas pipework repair",
       ],
     },
     {

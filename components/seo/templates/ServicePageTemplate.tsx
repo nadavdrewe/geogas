@@ -1,3 +1,6 @@
+import { isRepairPage } from "@/lib/seo/repairPages";
+import { getSiteContent } from "@/lib/siteContent";
+import RepairCost from "@/components/seo/RepairCost";
 import Link from "@/components/site/SiteLink";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
@@ -16,9 +19,16 @@ type ServicePageTemplateProps = {
   page: ServicePage;
 };
 
-const ServicePageTemplate = ({ company, page }: ServicePageTemplateProps) => {
+const ServicePageTemplate = async ({
+  company,
+  page,
+}: ServicePageTemplateProps) => {
   const { featureImage } = getSeoPageVisuals(page);
 
+  const pricing = isRepairPage(page.slug)
+    ? (await getSiteContent()).pricingPage
+    : null;
+  const urgent = page.slug === "emergency-boiler-repair";
   return (
     <SeoPageScaffold
       company={company}
@@ -36,7 +46,66 @@ const ServicePageTemplate = ({ company, page }: ServicePageTemplateProps) => {
         <SeoBulletPanel items={page.areasCovered} title="Areas covered" />
       }
     >
+      {pricing && (
+        <RepairCost
+          category={pricing.hourlyCategories.find((item) =>
+            /gas|boiler/i.test(item.title),
+          )}
+          terms={pricing.description}
+          urgent={urgent}
+          phone={company.emergencyPhoneDisplay}
+          phoneHref={company.emergencyPhoneHref}
+        />
+      )}
       <SeoSectionList sections={page.sections.slice(0, 1)} />
+      {pricing && (
+        <section className="seo-page__card">
+          <h2>
+            {urgent
+              ? "No heating in a London flat?"
+              : "What to have ready for your engineer"}
+          </h2>
+          {urgent ? (
+            <>
+              <p>
+                If your whole block has lost heat, report it to the building
+                manager or communal heating provider. If you rent a flat with
+                its own boiler, tell your landlord or agent and agree who can
+                authorise the work.
+              </p>
+              <p>
+                For a private boiler, tell the team how to get in after hours.
+                Let us know if the porter needs the engineer’s name or if access
+                to a locked plant room needs arranging.
+              </p>
+              <Link
+                className="gg-text"
+                href="/gas-engineer-london#london-areas"
+              >
+                Check London areas and local services
+              </Link>
+            </>
+          ) : (
+            <>
+              <p>
+                Note when the problem started and whether it affects the taps,
+                radiators or both. A photo of the display can help with
+                intermittent faults. Leave the boiler casing closed.
+              </p>
+              <p>
+                Ask to see the engineer’s Gas Safe ID. You can{" "}
+                <a href="https://www.hse.gov.uk/gas/gas-safe-register-check.htm">
+                  check their qualifications using the licence number
+                </a>
+                .
+              </p>
+              <Link className="gg-text" href="/emergency-boiler-repair">
+                Need an urgent boiler repair?
+              </Link>
+            </>
+          )}
+        </section>
+      )}
       {featureImage ? <SeoVisualFeature image={featureImage} /> : null}
       <SeoSectionList sections={page.sections.slice(1)} />
       {page.slug === "landlord-gas-safety-certificate" && (

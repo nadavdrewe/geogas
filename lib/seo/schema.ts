@@ -118,7 +118,14 @@ const buildPageSchema = (page: SeoPage, company: SeoCompanyInfo) => {
         ? page.serviceKey.replaceAll("-", " ")
         : page.linkTitle,
     areaServed:
-      page.type === "location_service" ? page.location : page.areasCovered,
+      page.type === "location_service"
+        ? page.location
+        : Array.from(
+            new Set([
+              ...page.areasCovered,
+              ...page.primaryLocation.split(" and "),
+            ]),
+          ),
   };
 };
 

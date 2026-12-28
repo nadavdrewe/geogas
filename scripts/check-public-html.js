@@ -303,6 +303,18 @@ for (const route of paths) {
     route + " missing London link",
   );
 }
+for (const slug of ["boiler-repair", "emergency-boiler-repair"]) {
+  const page = pageOutput(slug);
+  const main = page.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  assert.match(main, /id="repair-cost"/);
+  assert.match(main, /href="#repair-cost"/);
+  assert.match(main, /href="tel:0800111999"/);
+  assert.match(main, /href="tel:[^"]+">[^<]*(?:<svg[\s\S]*?<\/svg>)?[^<]*(?:Urgent|24\/7)/);
+  assert.match(main, /href="\/contact\?service=(?:emergency-)?boiler-repair#request"/);
+}
+assert.ok(graph.get("/gas-supplier-london").has("/emergency-boiler-repair"));
+assert.ok(graph.get("/gas-engineer-london").has("/boiler-repair"));
+assert.match(guide, /We don’t sell gas/);
 const poses = [
   "sophia_normal",
   "james_hero",

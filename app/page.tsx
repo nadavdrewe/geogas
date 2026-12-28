@@ -147,7 +147,8 @@ export default async function Home() {
                 with your postcode to check availability.
               </p>
               <Link className="gg-text" href="/gas-engineer-london">
-                London gas engineers and local rates <ArrowRight size={18} />
+                Gas repairs in London and call-out rates{" "}
+                <ArrowRight size={18} />
               </Link>
             </div>
             <div className="gg-area">
@@ -194,10 +195,11 @@ export default async function Home() {
               </p>
             </details>
             <details>
-              <summary>How do I find my gas supplier in London?</summary>
+              <summary>Do I need a gas engineer or my supplier?</summary>
               <p>
-                Look for the company name on a recent bill. If you’ve just
-                moved,{" "}
+                For a boiler fault,{" "}
+                <Link href="/boiler-repair">request a repair</Link>. For a bill
+                or meter query,{" "}
                 <Link href="/gas-supplier-london">
                   find your gas supplier by address
                 </Link>{" "}

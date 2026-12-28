@@ -1,0 +1,92 @@
+.card {
+  scroll-margin-top: 140px;
+}
+.card .rates {
+  margin: 18px 0;
+}
+.rates div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.rates dd {
+  margin: 0;
+  font-weight: 750;
+}
+.panel {
+  background: var(--ink);
+  padding: clamp(14px, 2vw, 24px);
+  color: white;
+  border-radius: 7px;
+  box-shadow: 4px 4px var(--gold);
+  margin: 0 0 22px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 14px;
+}
+.fields label {
+  display: grid;
+  min-width: 0;
+  font-weight: 700;
+  color: white;
+  gap: 5px;
+  margin: 0;
+}
+.fields select {
+  background: white;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 8px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 4px;
+  appearance: auto;
+}
+.fields select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  line-height: 1.45;
+}
+.total svg {
+  flex: none;
+  color: var(--gold);
+}
+.total strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 22px);
+  color: var(--gold);
+}
+.total span {
+  font-size: 15px;
+  color: white;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 10px;
+}
+.card .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: #a71222;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 800;
+}

@@ -1,3 +1,4 @@
+import { isRepairPage } from "@/lib/seo/repairPages";
 import { StoryRow } from "@/components/comics/Connections";
 import { SafetyNotice } from "@/components/site/Services";
 import { ReactNode } from "react";
@@ -31,6 +32,9 @@ const SeoPageScaffold = ({
   sidebarExtra,
 }: SeoPageScaffoldProps) => {
   const contentsLinks = [
+    ...(isRepairPage(page.slug)
+      ? [{ href: "#repair-cost", label: "Estimate repair costs" }]
+      : []),
     ...page.sections.map((section) => ({
       href: `#${seoSectionId(section.heading)}`,
       label: section.heading,
@@ -51,6 +55,7 @@ const SeoPageScaffold = ({
         summaryTitle={summaryTitle}
       />
       {(page.type === "problem" ||
+        page.slug.includes("boiler-repair") ||
         page.slug.includes("gas-") ||
         page.slug.includes("emergency")) && <SafetyNotice />}
       <div className="container">

@@ -35,6 +35,10 @@ export default function Page() {
         <div>
           <h2>Planning a visit?</h2>
           <div className="gg-area">
+            <Link href="/boiler-repair#repair-cost">
+              Estimate a boiler repair →
+            </Link>
+            <Link href="/emergency-boiler-repair">Urgent boiler repairs →</Link>
             <Link href="/gas-supplier-london">
               Who supplies my gas in London? →
             </Link>
