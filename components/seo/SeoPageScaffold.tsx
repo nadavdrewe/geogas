@@ -1,3 +1,4 @@
+import { heatingHelp } from "./LondonHeatingHelp";
 import { isRepairPage } from "@/lib/seo/repairPages";
 import { StoryRow } from "@/components/comics/Connections";
 import { SafetyNotice } from "@/components/site/Services";
@@ -39,6 +40,9 @@ const SeoPageScaffold = ({
       href: `#${seoSectionId(section.heading)}`,
       label: section.heading,
     })),
+    ...(page.type === "location_service" && heatingHelp(page)
+      ? [{ href: "#council-repairs", label: page.location + " Council repairs" }]
+      : []),
     ...(page.faq.length
       ? [{ href: "#page-faq", label: "Frequently asked questions" }]
       : []),
@@ -55,6 +59,7 @@ const SeoPageScaffold = ({
         summaryTitle={summaryTitle}
       />
       {(page.type === "problem" ||
+        page.type === "location_service" ||
         page.slug.includes("boiler-repair") ||
         page.slug.includes("gas-") ||
         page.slug.includes("emergency")) && <SafetyNotice />}

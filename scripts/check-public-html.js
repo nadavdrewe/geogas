@@ -471,6 +471,20 @@ assert.match(london, /href="tel:0800111999"/);
 assert.match(pageOutput("gas-engineer"), /href="\/gas-engineer-london#gas-turned-off"/);
 for (const route of paths) {
   if (!/-(camden|hackney|islington)$/.test(route)) continue;
+  const body = pageOutput(route.slice(1)).match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  assert.doesNotMatch(body, /urgent faults and unsafe situations/, route);
+  assert.match(body, /class="gg-notice"[\s\S]*?href="tel:0800111999"/, route);
+  if (/^\/(gas-engineer|(?:emergency-)?boiler-repair)-/.test(route)) {
+    const area = route.split("-").at(-1);
+    assert.match(body, /href="#council-repairs"/, route);
+    const panel = body.match(/<section [^>]*id="council-repairs"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.ok(panel.includes('href="https://www.' + area + '.gov.uk/'), route);
+    assert.ok(!panel.includes('href="/contact'), route);
+  }
+  if (route.startsWith("/gas-engineer-")) {
+    assert.match(body, /Gas turned off after a visit|A fault after a landlord check|Hot taps but cold radiators/, route);
+    assert.doesNotMatch(body, /How quickly can you attend\?/, route);
+  }
   assert.ok(
     london.includes('href="' + route + '"'),
     route + " missing from London",

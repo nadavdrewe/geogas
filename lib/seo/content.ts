@@ -1,3 +1,4 @@
+import { updateBoroughCopy } from "./boroughCopy";
 import { updateFaultGuide } from "./faultGuideCopy";
 import { cache } from "react";
 import { isRepairPage, updateRepairCopy } from "./repairPages";
@@ -337,6 +338,7 @@ const loadRawPages = async (): Promise<SeoPage[]> => {
     if (merged.type === "problem" || merged.type === "part_guide") {
       updateFaultGuide(merged);
     }
+    if (merged.type === "location_service") updateBoroughCopy(merged);
     validateCommonPageFields(merged);
     validateTypedPageFields(merged);
     merged.metaDescription = cleanRegion(merged.metaDescription);

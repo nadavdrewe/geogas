@@ -24,8 +24,7 @@ const LocationServicePageTemplate = ({
       page={page}
       summaryTitle={`${page.location} coverage`}
       summaryItems={[
-        { label: "Service", value: page.h1 },
-        { label: "Local proof", value: page.localProof || `${page.location} coverage` },
+        { label: "Local visits", value: page.localProof || `${page.location} coverage` },
         { label: "Nearby areas", value: page.nearbyAreas.join(", ") },
       ]}
       sidebarExtra={
@@ -33,12 +32,11 @@ const LocationServicePageTemplate = ({
           {page.areasCovered?.length ? (
             <SeoBulletPanel items={page.areasCovered} title={`Areas we cover in ${page.location}`} />
           ) : null}
-          <SeoBulletPanel items={page.nearbyAreas} title="Nearby areas" />
         </>
       }
     >
       <SeoSectionList sections={page.sections} />
-      <LondonHeatingHelp slug={page.slug} />
+      <LondonHeatingHelp page={page} />
       <SeoReviewsBlock reviews={page.reviews || []} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
