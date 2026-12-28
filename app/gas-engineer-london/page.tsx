@@ -222,14 +222,33 @@ export default async function London() {
             </span>
             <h2>Has an engineer turned off your gas?</h2>
             <p>
-              If you still smell gas or suspect a leak, call the National Gas
-              Emergency Service from a safe place on{" "}
-              <a href="tel:0800111999">0800 111 999</a> straight away.
+              If you smell gas or suspect a leak, call the National Gas
+              Emergency Service immediately from a safe place on{" "}
+              <a href="tel:0800111999">0800 111 999</a>. The call is free.
             </p>
             <p>
               Leave the supply off and follow the engineer’s instructions. Don’t
               use an appliance marked unsafe until a qualified engineer has
               confirmed it’s safe.
+            </p>
+            <h3>Are gas leak repairs free?</h3>
+            <p>
+              The emergency engineer’s job is to make things safe. You may need
+              to pay for a separate repair to a pipe or appliance in your home.
+              If you book Geo Gas, we charge for{" "}
+              <a href="#home-pricing">labour and any parts needed</a>.
+            </p>
+            <p>
+              Check the network name on your report. If Cadent referred you
+              for help, see{" "}
+              <a href="https://cadentgas.com/getting-your-gas-back-on">
+                Cadent’s free services for eligible households
+              </a>
+              . If SGN attended,{" "}
+              <a href="https://www.sgn.co.uk/extrahelp">
+                check SGN’s priority support
+              </a>{" "}
+              for temporary heating and cooking facilities.
             </p>
             <p>
               <strong>Lost your gas supply unexpectedly?</strong> If the gas has

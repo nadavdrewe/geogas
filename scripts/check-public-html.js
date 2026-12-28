@@ -408,7 +408,13 @@ assert.equal((booking.match(/id="request"/g) ?? []).length, 1);
 assert.match(booking, /<main[^>]+id="request"[^>]*>[\s\S]*?class="gg-notice"[\s\S]*?href="tel:0800111999"[\s\S]*?class="gg-enquiry gg-section"/);
 const london = pageOutput("gas-engineer-london");
 assert.match(london, /<h1[^>]*>Gas repairs <span>in London<\/span>/);
-assert.match(london, /id="gas-turned-off"/);
+const followUp = london.match(/<section [^>]*id="gas-turned-off"[\s\S]*?<\/section>/)?.[0] ?? "";
+assert.match(followUp, /href="tel:0800111999"[\s\S]*?The call is free[\s\S]*?Are gas leak repairs free\?/);
+assert.match(followUp, /we charge for[\s\S]*?href="#home-pricing"/);
+for (const support of ["https://cadentgas.com/getting-your-gas-back-on", "https://www.sgn.co.uk/extrahelp"]) {
+  assert.ok(followUp.includes('href="' + support + '"'));
+  assert.ok(followUp.indexOf(support) < followUp.indexOf("/contact?service=gas-engineer-london#request"));
+}
 assert.ok(london.includes('href="/gas-supplier-london#find-supplier"'));
 assert.ok(supplier.includes('href="/gas-engineer-london#gas-turned-off"'));
 assert.ok(supplier.includes('id="find-supplier"'));

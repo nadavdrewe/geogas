@@ -1725,6 +1725,9 @@ body:has(.whatsapp-widget) .gg-foot {
   font-weight: 800;
   margin-bottom: 6px;
 }
+#gas-turned-off p + h3 {
+  margin-block: 24px 10px;
+}
 #gas-turned-off a[href^="tel:"] {
   white-space: nowrap;
 }
