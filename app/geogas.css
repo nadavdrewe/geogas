@@ -68,6 +68,7 @@ body:has(.gg-header) [data-aos] {
   margin: 0;
 }
 :is(.gg-site, .gg-detail, .gg-title) p a,
+.gg-content .seo-page__card p a:not([class]),
 .gg-notice a,
 .gg-end div > a {
   color: #ab1728;

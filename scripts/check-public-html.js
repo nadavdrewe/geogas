@@ -475,8 +475,26 @@ for (const source of ["pricing", "services"]) {
 }
 assert.match(london, /href="tel:0800111999"/);
 assert.match(pageOutput("gas-engineer"), /href="\/gas-engineer-london#gas-turned-off"/);
+for (const [brand, host] of Object.entries({
+  baxi: "warranty.baxi.co.uk",
+  "glow-worm": "www.glow-worm.co.uk",
+  ideal: "idealheating.com",
+  vaillant: "vaillant.co.uk",
+  "worcester-bosch": "www.worcester-bosch.co.uk",
+})) {
+  const slug = brand + "-boiler-repair";
+  const body = pageOutput(slug).match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  const cover = body.match(/<section id="boiler-cover"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(datedPages.has("/" + slug), slug);
+  assert.match(body, /href="tel:0800111999"[\s\S]*?href="#boiler-cover"/, slug);
+  assert.ok(cover.includes('href="https://' + host + '/'), slug);
+  assert.ok(cover.includes('href="/gas-engineer-london#home-pricing"'), slug);
+  assert.ok(cover.includes('href="/boiler-repair#repair-cost"'), slug);
+  assert.ok(body.includes('href="/contact?service=boiler-repair#request"'), slug);
+}
 for (const route of paths) {
   if (!/-(camden|hackney|islington)$/.test(route)) continue;
+  assert.ok(datedPages.has(route), route + " missing borough update date");
   const body = pageOutput(route.slice(1)).match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
   assert.doesNotMatch(body, /urgent faults and unsafe situations/, route);
   assert.match(body, /class="gg-notice"[\s\S]*?href="tel:0800111999"/, route);

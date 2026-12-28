@@ -1,4 +1,5 @@
 import { heatingHelp } from "./LondonHeatingHelp";
+import { boilerCover } from "./BoilerCover";
 import { isRepairPage } from "@/lib/seo/repairPages";
 import { StoryRow } from "@/components/comics/Connections";
 import { SafetyNotice } from "@/components/site/Services";
@@ -33,6 +34,9 @@ const SeoPageScaffold = ({
   sidebarExtra,
 }: SeoPageScaffoldProps) => {
   const contentsLinks = [
+    ...(page.type === "brand_service" && boilerCover(page)
+      ? [{ href: "#boiler-cover", label: "Check manufacturer cover" }]
+      : []),
     ...(isRepairPage(page.slug)
       ? [{ href: "#repair-cost", label: "Estimate repair costs" }]
       : []),

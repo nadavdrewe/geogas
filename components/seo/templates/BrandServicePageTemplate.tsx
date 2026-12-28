@@ -1,4 +1,5 @@
 import { SeoCompanyInfo } from "@/lib/seo/company";
+import BoilerCover from "@/components/seo/BoilerCover";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
 import SeoCtaStrip from "@/components/seo/SeoCtaStrip";
 import SeoFaqBlock from "@/components/seo/SeoFaqBlock";
@@ -26,6 +27,7 @@ const BrandServicePageTemplate = ({ company, page }: BrandServicePageTemplatePro
       ]}
       sidebarExtra={<SeoBulletPanel items={page.commonFaults} title="Common faults" />}
     >
+      <BoilerCover page={page} />
       <SeoSectionList sections={page.sections} />
       <SeoReviewsBlock reviews={page.reviews || []} />
       <SeoFaqBlock faq={page.faq} />
