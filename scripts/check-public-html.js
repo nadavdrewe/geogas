@@ -138,6 +138,10 @@ const manifest = JSON.parse(
 for (const [source, destination] of Object.entries({
   "/home": "/",
   "/about-us": "/about",
+  "/team": "/about#about-team",
+  "/our-team": "/about#about-team",
+  "/book": "/contact",
+  "/book-now": "/contact",
   "/contact-us": "/contact",
   "/contactus": "/contact",
   "/contact.html": "/contact",
@@ -146,7 +150,7 @@ for (const [source, destination] of Object.entries({
   const rule = manifest.redirects.find((entry) => entry.source === source);
   assert.equal(rule?.destination, destination, source);
   assert.equal(rule.statusCode, 308, source);
-  assert.ok(paths.has(destination) && !paths.has(source), source);
+  assert.ok(paths.has(destination.split("#")[0]) && !paths.has(source), source);
 }
 const graph = new Map();
 const titles = new Set();
@@ -163,7 +167,14 @@ for (const url of locations) {
   const html = fs.readFileSync(path.join(root, filename), "utf8");
   const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
   assert.ok(footer.includes('href="/about#company-details"'), route + " missing company link");
+  if (route === "/") {
+    const strip = html.match(/<div class="gg-strip">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    assert.match(strip, /href="\/gas-engineer-london"[^>]*>.*?London gas repairs/);
+    assert.match(html, /href="\/#home-team"/);
+    assert.match(html, /id="home-team"/);
+  }
   if (route === "/about") {
+    assert.equal(html.match(/id="about-team"/g)?.length, 1);
     assert.equal(html.match(/id="company-details"/g)?.length, 1);
     assert.ok(html.includes('href="' + register + '"'));
     assert.match(html, /64 Star Street, London, England, W2 1QG/);

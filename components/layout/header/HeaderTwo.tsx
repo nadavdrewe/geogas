@@ -109,7 +109,7 @@ export default function HeaderTwo() {
       <header className="gg-header">
         <div className="gg-bar">
           <div className="gg-wrap">
-            <Link href="/gas-engineer-london">
+            <Link href="/#home-team">
               <MapPin size={15} /> London &amp; Sussex
             </Link>
             <a

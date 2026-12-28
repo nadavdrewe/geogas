@@ -102,9 +102,9 @@ export default async function Home() {
               <ReceiptText />
               Upfront pricing
             </Link>
-            <Link href="#home-team">
+            <Link href="/gas-engineer-london">
               <MapPin />
-              London &amp; Sussex
+              London gas repairs
             </Link>
           </div>
         </div>

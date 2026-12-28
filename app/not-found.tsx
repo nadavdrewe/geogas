@@ -9,10 +9,11 @@ export default function NotFound() {
       crumb="404"
       title="Page"
       accent="not found"
-      text="That link may be out of date. Try one of the links below or search for the service you need."
+      text="That link may be out of date. You can still check repair costs, request a visit or search for a service."
     >
       <div className="gg-section gg-wrap gg-area">
-        <Link href="/">Back to the homepage →</Link>
+        <Link href="/gas-engineer-london">Gas repairs in London →</Link>
+        <Link href="/contact">Request an engineer →</Link>
         <Link href="/services">View all services →</Link>
         <Link href="/pricing">Check prices →</Link>
         <Link href="/search">Search Geo Gas →</Link>
