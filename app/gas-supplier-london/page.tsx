@@ -218,10 +218,8 @@ export default async function SupplierGuide() {
               <summary>Can I choose a cheaper gas supplier in London?</summary>
               <p>
                 If you pay a supplier directly, compare offers using your annual
-                gas use, the daily standing charge, unit rate and any exit fees.
-                <a href="#compare-gas-tariffs">
-                  Compare two offers below
-                </a> or{" "}
+                gas use, the daily standing charge, unit rate and any exit fees.{" "}
+                <a href="#compare-gas-tariffs">Compare two offers below</a> or{" "}
                 <a href="https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier">
                   see Ofgem’s switching guide
                 </a>

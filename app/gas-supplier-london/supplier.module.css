@@ -96,11 +96,22 @@
 .checklist .resources {
   display: grid;
   justify-items: start;
-  gap: 5px;
+  gap: 12px;
 }
 .resources a,
 .calculator button {
-  min-height: 44px;
+  min-height: 48px;
+}
+.decisions :is(a, summary),
+.compare :is(button, input, a) {
+  scroll-margin-block: 24px;
+}
+@media (max-width: 800px) {
+  .decisions > div + div {
+    border-top: 1px solid var(--rule);
+    padding-top: 30px;
+    margin-top: 16px;
+  }
 }
 .compare {
   border-top: 1px solid var(--rule);
