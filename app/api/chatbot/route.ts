@@ -6,7 +6,8 @@ import {
   serviceForPage,
   serviceForQuestion,
 } from "@/components/chatbot/service";
-import { jobs } from "@/components/site/jobs";
+import { labour, londonRates } from "@/lib/repairPricing";
+import { jobs, type JobKey } from "@/components/site/jobs";
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import type { SiteContent } from "@/data/siteContent";
@@ -387,7 +388,7 @@ function quickAnswer(
   question: string,
   content: SiteContent,
   prior?: string,
-  job?: string,
+  job?: JobKey,
 ) {
   const g = content.global;
   if (gasEmergency(question)) return { text: gasEmergencyAdvice, href: "" };
@@ -443,6 +444,17 @@ function quickAnswer(
       href: "/contact",
     };
   }
+  if (
+    job === "gas-engineer-london" &&
+    /^(?:gas repairs?(?: in)? london|london gas repairs?)[.?!]?$/i.test(
+      question,
+    )
+  ) {
+    return {
+      text: "We handle gas appliance and pipework repairs in London. Which appliance or pipework needs attention? When you request a visit, include your postcode so the team can check availability and match the right engineer.",
+      href: "/gas-engineer-london",
+    };
+  }
   const tariff = content.pricingPage;
   const follow =
     /^(?:and |what about |how about |at |for |after |before )?(?:at |after |before )?(?:weekend|evening|tomorrow|morning|night|daytime|\d)/i.test(
@@ -459,7 +471,11 @@ function quickAnswer(
     !/install|bundle|extra appliance|cover|call[- ]?out|detector|inspection|swap|landlord|cp12|boiler|tap|toilet|gas check/i.test(
       question,
     )
-      ? [job ?? prior ?? "", question, follow ? "rate" : ""].join(" ")
+      ? [
+          job ? jobs[job].label : (prior ?? ""),
+          question,
+          follow ? "rate" : "",
+        ].join(" ")
       : question;
   const timed =
     /\b(?:[0-9]{1,2}(?:[.:]\d\d)?\s*(?:am|pm)|\d\d?:\d\d|evenings?|overnight|daytime|mornings?|tonight)\b/i.test(
@@ -467,9 +483,35 @@ function quickAnswer(
     );
   const pricing = /how much|cost|price|rate|charge|pricing/i.test(subject);
   if (
-    /\b(?:plumb|drain|hourly|call[- ]?out|gas work|boiler repair)/i.test(
+    job === "gas-engineer-london" &&
+    /\bgas (?:engineer|repair|pipe|appliance|work)/i.test(subject) &&
+    (pricing || timed) &&
+    !/contract|cover|claim|bundle|install|cp12|servic|plumb|drain|boiler|certificate|landlord/i.test(
       subject,
-    ) &&
+    )
+  ) {
+    const rates = londonRates(tariff);
+    if (rates) {
+      const rows = rates.bands.map(
+        ({ period, pence }) =>
+          `${period} — ${labour(pence, 60).total} for the first hour, then ${labour(pence, 15).total} per 15 minutes`,
+      );
+      return {
+        text: [
+          "London gas repair labour includes VAT. The minimum charge is one hour.",
+          ...rows,
+          "Parts and return visits are extra. Ask the team to confirm the cost if your visit crosses two time bands.",
+        ].join("\n"),
+        href: "/gas-engineer-london#home-pricing",
+      };
+    }
+  }
+  if (
+    (/\b(?:plumb|drain|hourly|call[- ]?out|gas work|boiler repair)/i.test(
+      subject,
+    ) ||
+      ((job === "gas-engineer" || job === "gas-engineer-london") &&
+        /\bgas (?:repair|engineer|pipe|appliance)/i.test(subject))) &&
     (pricing || timed) &&
     !/include|contract|cover|claim|bundle|install|cp12|boiler serv/i.test(
       subject,
@@ -605,15 +647,10 @@ function createReply(
         const recent = history.filter((m) => m.role === "user").reverse();
         const prior = recent[0]?.text;
         const job =
-          serviceForQuestion(question) ??
-          recent.map((m) => serviceForQuestion(m.text)).find(Boolean) ??
+          serviceForQuestion(question, page) ??
+          recent.map((m) => serviceForQuestion(m.text, page)).find(Boolean) ??
           serviceForPage(page);
-        const direct = quickAnswer(
-          question,
-          content,
-          prior,
-          job ? jobs[job].label : undefined,
-        );
+        const direct = quickAnswer(question, content, prior, job);
         if (direct) {
           answer(direct);
           return;

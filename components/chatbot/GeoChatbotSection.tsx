@@ -82,6 +82,8 @@ const topics = [
   ["Call-out prices", "What are your call-out rates?"],
 ];
 function sourceName(path: string) {
+  if (path === "/gas-engineer-london#home-pricing")
+    return "London repair costs";
   if (path === "/#home-reviews") return "Customer reviews";
   if (path === "/gas-supplier-london") return "Find my gas supplier";
   if (path === "/contracts") return "Home cover";
@@ -249,7 +251,7 @@ function ChatDialog() {
     for (let i = messages.length - 1; i >= 0; i--) {
       const m = messages[i];
       if (m.role !== "user") continue;
-      const match = serviceForQuestion(m.text);
+      const match = serviceForQuestion(m.text, page);
       if (match) return match;
     }
     return serviceForPage(page);
@@ -783,7 +785,8 @@ function ChatDialog() {
                               ?.filter(
                                 (h) =>
                                   /^\/[a-z0-9-]+$/.test(h) ||
-                                  h === "/#home-reviews",
+                                  h === "/#home-reviews" ||
+                                  h === "/gas-engineer-london#home-pricing",
                               )
                               .slice(0, 2)
                               .map((h) => (

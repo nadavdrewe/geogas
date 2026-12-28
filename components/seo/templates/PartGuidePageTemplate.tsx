@@ -27,6 +27,19 @@ const PartGuidePageTemplate = ({ company, page }: PartGuidePageTemplateProps) =>
       sidebarExtra={<SeoBulletPanel items={page.symptoms} title="Signs it may have failed" />}
     >
       <SeoSectionList sections={page.sections} />
+      {page.slug === "gas-pressure-regulator" && (
+        <section className="seo-page__card">
+          <h2>Who is arranging the repair?</h2>
+          <p>
+            If an engineer has already visited, check the notice for the name
+            of the organisation handling the work. When you call, tell us
+            whether the notice mentions the meter, pipework or an appliance.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#gas-turned-off">
+            Check the next steps after a gas shut-off in London
+          </Link>
+        </section>
+      )}
       {page.slug === "boiler-thermostat" && (
         <section className="seo-page__card">
           <h2>What should I ask after a replacement?</h2>

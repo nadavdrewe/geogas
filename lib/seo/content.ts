@@ -1,3 +1,4 @@
+import { updateFaultGuide } from "./faultGuideCopy";
 import { cache } from "react";
 import { isRepairPage, updateRepairCopy } from "./repairPages";
 import engineerSeed from "@/content/services/gas-engineer.json";
@@ -333,6 +334,9 @@ const loadRawPages = async (): Promise<SeoPage[]> => {
       defaultsByType.get(record.type) ?? {},
       record.content
     ) as SeoPage;
+    if (merged.type === "problem" || merged.type === "part_guide") {
+      updateFaultGuide(merged);
+    }
     validateCommonPageFields(merged);
     validateTypedPageFields(merged);
     merged.metaDescription = cleanRegion(merged.metaDescription);

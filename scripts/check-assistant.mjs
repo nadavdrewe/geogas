@@ -2,11 +2,11 @@
 // Never submits a customer enquiry or calls a production site.
 import assert from "node:assert/strict";
 const host = "http://127.0.0.1:" + Number(process.argv[2] || 4319);
-async function ask(message, history = []) {
+async function ask(message, history = [], page = "") {
   const response = await fetch(host + "/api/chatbot", {
     method: "POST",
     headers: { origin: host, "Content-Type": "application/json" },
-    body: JSON.stringify({ message, history }),
+    body: JSON.stringify({ message, history, page }),
   });
   assert.equal(response.status, 200);
   const events = (await response.text())
@@ -39,6 +39,44 @@ async function check() {
   assert.deepEqual((await ask("Where can I leave a review?")).links, [
     "/#home-reviews",
   ]);
+  const repair = "gas repairs London";
+  const intro = await ask(repair);
+  assert.deepEqual(intro.links, ["/gas-engineer-london"]);
+  const costs = "/gas-engineer-london#home-pricing";
+  const rates = await ask("How much are gas repairs in London?");
+  assert.deepEqual(rates.links, [costs]);
+  assert.match(rates.text, /VAT/);
+  assert.match(rates.text, /£[0-9.]+ per 15 minutes/);
+  assert.deepEqual(
+    (
+      await ask("How much?", [
+        { role: "user", text: repair },
+        { role: "assistant", text: intro.text },
+      ])
+    ).links,
+    [costs],
+  );
+  assert.deepEqual(
+    (await ask("How much for a gas engineer?", [], "gas-engineer-hackney"))
+      .links,
+    [costs],
+  );
+  assert.deepEqual(
+    (
+      await ask(
+        "Gas pipework repairs in Sussex price?",
+        [],
+        "gas-engineer-london",
+      )
+    ).links,
+    ["/pricing"],
+  );
+  assert.deepEqual((await ask("Gas repairs London, I smell gas")).links, []);
+  assert.deepEqual(
+    (await ask("How much for a landlord CP12?", [], "gas-engineer-london"))
+      .links,
+    ["/pricing"],
+  );
   const question = "How much for a plumber?";
   const first = await ask(question);
   const follow = await ask("What about 6:30am?", [

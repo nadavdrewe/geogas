@@ -32,6 +32,60 @@ const ProblemPageTemplate = ({ company, page }: ProblemPageTemplateProps) => {
       }
     >
       <SeoSectionList sections={page.sections} />
+      {page.slug === "boiler-pressure-dropping" && (
+        <section className="seo-page__card">
+          <h2>First warning or a recurring fault?</h2>
+          <p>
+            Tell the engineer when you first noticed the warning, what the
+            display showed and whether the heating still worked. If the pressure
+            has fallen again since a previous visit, the time between drops is
+            useful too.
+          </p>
+          <Link className="gg-text" href="/boiler-keeps-losing-pressure">
+            What to report if the pressure keeps falling
+          </Link>
+        </section>
+      )}
+      {page.slug === "boiler-keeps-losing-pressure" && (
+        <section className="seo-page__card">
+          <h2>What happened between visits?</h2>
+          <p>
+            Have the previous job sheet to hand if you have one. Mention any
+            parts the engineer changed and how long the pressure held
+            afterwards. A drop the same evening tells the team something
+            different from a drop three weeks later.
+          </p>
+          <Link className="gg-text" href="/boiler-pressure-dropping">
+            Seeing a low pressure warning for the first time?
+          </Link>
+        </section>
+      )}
+      {page.slug === "boiler-not-igniting" && (
+        <section className="seo-page__card">
+          <h2>Did an engineer turn off the gas?</h2>
+          <p>
+            The visit report should tell you who is arranging the next repair.
+            Check whether it names the gas network or asks you to find an
+            engineer for work inside the property.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#gas-turned-off">
+            Who to contact in London after a gas shut-off
+          </Link>
+        </section>
+      )}
+      {page.slug === "radiators-not-heating-up" && (
+        <section className="seo-page__card">
+          <h2>Are all the rooms cold?</h2>
+          <p>
+            Tell us which rooms have heat, whether the hot water still works and
+            if the heating follows its usual schedule. In one SW15 home, the
+            repair involved the thermostat.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#repair-sw15">
+            Read about the thermostat repair in SW15
+          </Link>
+        </section>
+      )}
       <SeoBulletPanel
         items={page.doNotDiy}
         title="Do not DIY these repairs"
@@ -63,9 +117,9 @@ const ProblemPageTemplate = ({ company, page }: ProblemPageTemplateProps) => {
         <section className="seo-page__card">
           <h2>Could it be the hot water cylinder?</h2>
           <p>
-            In one W9 home, the taps ran cold because of a plumbing fault at
-            the tank. If you have a separate cylinder, mention it when you
-            call so the team can arrange the right visit.
+            In one W9 home, the taps ran cold because of a plumbing fault at the
+            tank. If you have a separate cylinder, mention it when you call so
+            the team can arrange the right visit.
           </p>
           <Link className="gg-text" href="/gas-engineer-london#repair-w9">
             Read the London hot water repair example
