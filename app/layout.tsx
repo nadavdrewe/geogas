@@ -4,8 +4,10 @@ import Signals from "@/components/site/Signals";
 import GeoChatbotSection from "@/components/chatbot/GeoChatbotSection";
 import { getSiteContent } from "@/lib/siteContent";
 
-// bootstrap five
-import "bootstrap/dist/css/bootstrap.min.css";
+// Only the reset and grid are shared by the current templates.
+import "bootstrap/dist/css/bootstrap-reboot.min.css";
+import "bootstrap/dist/css/bootstrap-grid.min.css";
+import "./layout-helpers.scss";
 // main styles
 import "@/public/scss/main.scss";
 import "./geogas.css";

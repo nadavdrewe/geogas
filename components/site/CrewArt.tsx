@@ -54,6 +54,7 @@ export default function CrewArt({
             height={540}
             alt=""
             loading="eager"
+            fetchPriority="low"
           />
         ))}
       </div>

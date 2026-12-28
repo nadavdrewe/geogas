@@ -1,0 +1,11 @@
+@use "bootstrap/scss/mixins/visually-hidden" as a11y;
+
+// Keep screen reader labels in the accessibility tree on every page.
+.visually-hidden {
+  @include a11y.visually-hidden();
+}
+
+// The standalone grid omits the spacing helper used by admin controls.
+.gap-2 {
+  gap: 0.5rem !important;
+}

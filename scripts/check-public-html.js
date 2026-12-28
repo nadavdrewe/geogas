@@ -208,6 +208,13 @@ for (const url of locations) {
     }
     assert.match(sky, /<img [^>]*src="\/geo\/hero-westminster\.webp"/);
     assert.match(sky, /fetchpriority="high"/i);
+    // Automatic portrait preloads used to compete with the skyline and text.
+    assert.doesNotMatch(html, /<link [^>]*href="\/geo\/crew\//);
+    const portraits = html.match(/<div class="gg-crew"[^>]*>(.*?)<\/div>/)?.[1] ?? "";
+    for (const [image] of portraits.matchAll(/<img [^>]+>/g)) {
+      assert.match(image, /loading="eager"/);
+      assert.match(image, /fetchpriority="low"/i);
+    }
   } else {
     assert.equal(sky, undefined, route + " must skip the skyline");
   }
