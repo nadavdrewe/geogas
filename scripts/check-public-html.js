@@ -303,6 +303,9 @@ for (const source of [
     source + " needs a supplier guide link",
   );
 }
+const booking = pageOutput("contact");
+assert.equal((booking.match(/id="request"/g) ?? []).length, 1);
+assert.match(booking, /<main[^>]+id="request"[^>]*>[\s\S]*?class="gg-notice"[\s\S]*?href="tel:0800111999"[\s\S]*?class="gg-enquiry gg-section"/);
 const london = pageOutput("gas-engineer-london");
 assert.match(london, /<h1[^>]*>Gas repairs <span>in London<\/span>/);
 assert.match(london, /id="gas-turned-off"/);

@@ -27,7 +27,7 @@ export default async function ContactPage() {
   return (
     <>
       <HeaderTwo />
-      <main className="gg-site">
+      <main className="gg-site" id="request">
         <SeoStructuredData
           items={[
             buildBusinessSchema(company),
@@ -40,6 +40,7 @@ export default async function ContactPage() {
             },
           ]}
         />
+        {/* Keep the emergency number in view when following a booking link. */}
         <SafetyNotice />
         <Enquiry />
       </main>

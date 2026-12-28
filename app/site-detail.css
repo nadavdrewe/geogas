@@ -1522,14 +1522,18 @@ body:has(.gg-header) .seo-page.gg-content {
   }
 }
 
+/* The page already reserves space for the chat bar above the notice. */
+.gg-site#request {
+  scroll-margin-top: 0;
+}
 /* Keep the angled background clear of the contact numbers. */
-.gg-site #request {
+.gg-site#request .gg-enquiry {
   background: #fff8e3;
   position: relative;
   isolation: isolate;
 }
 @media (min-width: 801px) {
-  .gg-site #request::before {
+  .gg-site#request .gg-enquiry::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -1555,7 +1559,7 @@ body:has(.gg-header) .seo-page.gg-content {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.gg-site #request .gg-urgent {
+.gg-site#request .gg-enquiry .gg-urgent {
   background:
     linear-gradient(95deg, #800016fa 45%, #820219bf),
     url("/geo/scenes/office.webp") right 55% / cover;

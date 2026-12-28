@@ -19,9 +19,11 @@ export default function Enquiry({ home = false }: { home?: boolean }) {
     ? "/contracts#contract-plans"
     : art === "gas-check" || art === "boiler-service"
       ? "/pricing#servicing-prices"
-      : art === "boiler-installation"
-        ? "/pricing#installation-prices"
-        : "/pricing#callout-rates";
+      : service === "gas-engineer-london"
+        ? "/gas-engineer-london#home-pricing"
+        : art === "boiler-installation"
+          ? "/pricing#installation-prices"
+          : "/pricing#callout-rates";
   const { content } = useSiteContent();
   const company = buildSeoCompanyInfo(content);
   const form = content.home.contact.form;
@@ -29,7 +31,7 @@ export default function Enquiry({ home = false }: { home?: boolean }) {
   return (
     <section
       className="gg-enquiry gg-section"
-      id={home ? "home-contact" : "request"}
+      id={home ? "home-contact" : undefined}
       aria-labelledby="gg-request-heading"
     >
       <div className="gg-wrap gg-pair">
@@ -104,9 +106,11 @@ export default function Enquiry({ home = false }: { home?: boolean }) {
               ? "Compare cover plans"
               : art === "gas-check" || art === "boiler-service"
                 ? "Service and inspection prices"
-                : art === "boiler-installation"
-                  ? "Installation prices"
-                  : "Check call-out rates"}
+                : service === "gas-engineer-london"
+                  ? "Estimate a London gas repair"
+                  : art === "boiler-installation"
+                    ? "Installation prices"
+                    : "Check call-out rates"}
             <small>New tab</small>
           </Link>
           {content.header.contactItems
