@@ -1,4 +1,5 @@
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
+import { asksForGasSafeCheck, gasSafe } from "@/lib/companyRegistration";
 import { needsConfirmation } from "@/lib/pricingHours";
 import { customerQuestions } from "@/lib/customerQuestions";
 import { gasEnquiry } from "@/lib/gasEnquiry";
@@ -379,6 +380,7 @@ function businessFacts(content: SiteContent) {
     sussexOffice: c.sussexOfficePhoneDisplay,
     urgentRepairs24h: c.emergencyPhoneDisplay,
     email: c.email,
+    gasSafeBusinessNumber: gasSafe.number,
     services: content.home.services.cards.map((s) => [s.title, s.description]),
     tariff: buildPricingKnowledgeText(content),
     plans: buildContractsKnowledgeText(content),
@@ -465,6 +467,12 @@ function quickAnswer(
     return {
       text: "We handle gas appliance and pipework repairs in London. Which appliance or pipework needs attention? When you request a visit, include your postcode so the team can check availability and match the right engineer.",
       href: "/gas-engineer-london",
+    };
+  }
+  if (asksForGasSafeCheck(question)) {
+    return {
+      text: `Geo Gas Services London Ltd’s Gas Safe business number is ${gasSafe.number}. Choose Check on the Gas Safe Register and enter that number. To check the individual engineer, use the licence number on their Gas Safe ID card and check the back for the type of work you need.`,
+      href: gasSafe.instructions,
     };
   }
   const tariff = content.pricingPage;

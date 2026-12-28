@@ -1,4 +1,5 @@
 import { gasEnquiry } from "@/lib/gasEnquiry";
+import { asksForGasSafeCheck, gasSafe } from "@/lib/companyRegistration";
 import { issues, issuePath } from "@/lib/comics";
 import { priceSections } from "@/lib/priceSections";
 import { customerQuestions } from "@/lib/customerQuestions";
@@ -556,6 +557,15 @@ export const searchSiteContent = async (
   const entries = await buildEntries(content);
 
   const intent = gasEnquiry(query);
+  if (!intent && asksForGasSafeCheck(query)) {
+    entries.unshift({
+      id: "gas-safe-check",
+      title: "Check our Gas Safe registration",
+      href: gasSafe.instructions,
+      category: "Page",
+      snippet: `Look up business number ${gasSafe.number} for Geo Gas Services London Ltd and check your engineer’s individual licence.`,
+    });
+  }
   if (intent === "follow-up") {
     entries.unshift({
       id: "gas-follow-up",
@@ -572,6 +582,7 @@ export const searchSiteContent = async (
       score:
         scoreEntry(entry, query, tokens) +
         (entry.id === "gas-follow-up" ||
+        entry.id === "gas-safe-check" ||
         (intent === "meter" && entry.id === "supplier-guide")
           ? 100
           : 0),

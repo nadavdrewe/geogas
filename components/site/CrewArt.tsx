@@ -15,7 +15,7 @@ export default function CrewArt({
     <>
       {/* Use native art direction so the preload scanner selects a single
         background. The separately pinned portraits stay pixel-for-pixel intact. */}
-      <picture className="gg-skyline" aria-hidden="true">
+      <picture className="gg-skyline">
         <source
           media="(max-width: 800px)"
           type="image/avif"

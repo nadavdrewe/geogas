@@ -19,6 +19,7 @@ import { buildBusinessSchema, buildBreadcrumbs } from "@/lib/seo/schema";
 import SeoStructuredData from "@/components/seo/SeoStructuredData";
 
 import { londonRates } from "@/lib/repairPricing";
+import { gasSafe } from "@/lib/companyRegistration";
 import { visitService } from "@/lib/seo/visit";
 
 const path = "/gas-engineer-london";
@@ -175,9 +176,11 @@ export default async function London() {
               in and whether a concierge holds the key to the meter cupboard.
             </p>
             <p>
-              Before work starts, you can{" "}
+              Check Geo Gas Services London Ltd on the{" "}
+              <a href={gasSafe.register}>Gas Safe Register</a> using business
+              number <strong>{gasSafe.number}</strong>.{" "}
               <Link href="/about#company-details">
-                check our company details and your engineer’s Gas Safe licence
+                See our company details and how to check your engineer’s ID
               </Link>
               .
             </p>

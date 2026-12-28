@@ -1,4 +1,4 @@
-import { registration } from "@/lib/companyRegistration";
+import { gasSafe, registration } from "@/lib/companyRegistration";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import { SeoFaqItem, SeoPage } from "@/lib/seo/types";
 
@@ -55,6 +55,16 @@ export const buildBusinessSchema = (company: SeoCompanyInfo) => ({
   "@id": company.siteUrl + "/#business",
   name: company.name,
   legalName: registration.name,
+  hasCertification: {
+    "@type": "Certification",
+    name: "Gas Safe business registration",
+    certificationIdentification: gasSafe.number,
+    issuedBy: {
+      "@type": "Organization",
+      name: "Gas Safe Register",
+      url: "https://www.gassaferegister.co.uk/",
+    },
+  },
   identifier: {
     "@type": "PropertyValue",
     propertyID: "UK Companies House",

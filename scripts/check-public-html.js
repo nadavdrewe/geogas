@@ -129,6 +129,7 @@ for (const route of [
   assert.ok(datedPages.has(route), route + " missing substantive edit date");
 }
 const register = "https://find-and-update.company-information.service.gov.uk/company/09115378";
+const gasSafeLookup = "https://www.gassaferegister.co.uk/find-an-engineer-or-check-the-register/";
 const logoPath = "/img/geologowhite.png";
 const logo = fs.readFileSync(path.join(__dirname, "..", "public", logoPath));
 assert.ok(logo.readUInt32BE(16) >= 112 && logo.readUInt32BE(20) >= 112);
@@ -167,15 +168,24 @@ for (const url of locations) {
   const html = fs.readFileSync(path.join(root, filename), "utf8");
   const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
   assert.ok(footer.includes('href="/about#company-details"'), route + " missing company link");
+  assert.match(footer, /href="\/about#gas-safe"[^>]*>Gas Safe business (?:<!-- -->)?526079/);
+  if (route === "/about" || route === "/gas-engineer-london") {
+    const body = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    assert.ok(body.includes('href="' + gasSafeLookup + '"'));
+    assert.match(body, /<strong>526079<\/strong>/);
+  }
   if (route === "/") {
     const strip = html.match(/<div class="gg-strip">([\s\S]*?)<\/div>/)?.[1] ?? "";
     assert.match(strip, /href="\/gas-engineer-london"[^>]*>.*?London gas repairs/);
+    assert.match(strip, /href="\/about#gas-safe"/);
     assert.match(html, /href="\/#home-team"/);
     assert.match(html, /id="home-team"/);
   }
   if (route === "/about") {
     assert.equal(html.match(/id="about-team"/g)?.length, 1);
     assert.equal(html.match(/id="company-details"/g)?.length, 1);
+    assert.equal(html.match(/id="gas-safe"/g)?.length, 1);
+    assert.match(html, /individual licence number/);
     assert.ok(html.includes('href="' + register + '"'));
     assert.match(html, /64 Star Street, London, England, W2 1QG/);
     assert.match(html, /gas-safe-register-check\.htm/);
@@ -277,6 +287,10 @@ for (const url of locations) {
     if (data["@type"] === "HVACBusiness") {
       assert.equal(data.legalName, "Geo Gas Services London Limited");
       assert.equal(data.identifier.value, "09115378");
+      assert.equal(data.hasCertification["@type"], "Certification");
+      assert.equal(data.hasCertification.certificationIdentification, "526079");
+      assert.equal(data.hasCertification.issuedBy.name, "Gas Safe Register");
+      assert.ok(!data.sameAs.includes(gasSafeLookup));
       assert.equal(data.identifier.url, register);
       assert.ok(data.sameAs.includes(register), route + " missing official record");
       assert.equal(data.logo, canonicalSite + logoPath);

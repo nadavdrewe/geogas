@@ -1,4 +1,4 @@
-import { registration } from "@/lib/companyRegistration";
+import { gasSafe, registration } from "@/lib/companyRegistration";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import { buildBusinessSchema } from "@/lib/seo/schema";
 import SeoStructuredData from "@/components/seo/SeoStructuredData";
@@ -157,14 +157,22 @@ export default async function Page() {
               View our Companies House record ↗
             </a>
           </div>
-          <div>
-            <h2>How to check your engineer</h2>
+          <div id="gas-safe">
+            <span className="gg-label">Gas Safe Register</span>
+            <h2>Check our registration</h2>
             <p>
-              When your engineer arrives, ask to see their Gas Safe ID card. Use
-              the licence number to check which appliances they’re qualified to
-              work on.
+              Our Gas Safe business number is <strong>{gasSafe.number}</strong>.
+              On the register, select <strong>Check</strong> and enter this
+              number. Look for Geo Gas Services London Ltd.
+            </p>
+            <p>
+              When your engineer arrives, ask to see their Gas Safe ID card.
+              Check the photo and expiry date, then look on the back for the
+              type of work you need. Use their individual licence number to
+              check the engineer online.
             </p>
             <div className="gg-area">
+              <a href={gasSafe.register}>Open the Gas Safe Register ↗</a>
               <a href="https://www.hse.gov.uk/gas/gas-safe-register-check.htm">
                 How to check a Gas Safe licence ↗
               </a>

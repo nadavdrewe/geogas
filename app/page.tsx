@@ -1,4 +1,5 @@
 import Reviews from "@/components/site/Reviews";
+import { gasSafe } from "@/lib/companyRegistration";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/site/SiteLink";
@@ -90,10 +91,10 @@ export default async function Home() {
         </section>
         <div className="gg-strip">
           <div className="gg-wrap">
-            <span>
+            <Link href={gasSafe.instructions}>
               <ShieldCheck />
               Gas Safe registered
-            </span>
+            </Link>
             <Link href="/emergency-boiler-repair">
               <Clock3 />
               24/7 emergency repairs

@@ -1,9 +1,10 @@
 import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
+import { gasSafe } from "@/lib/companyRegistration";
 
 // Rewrite only the original brochure text. An editor's changes take priority.
 const answers: Record<string, string> = {
   "01": "Yes. Customers with a home cover plan can call the helpline at any time. We aim to respond within 24 hours. Let us know if anyone at home is particularly vulnerable.",
-  "02": "Yes. Our gas engineers are Gas Safe registered. You can ask to see your engineer’s Gas Safe ID card when they arrive.",
+  "02": `Yes. Our Gas Safe business number is ${gasSafe.number}. Choose Check on the Gas Safe Register and enter that number to find Geo Gas Services London Ltd. Ask to see your engineer’s Gas Safe ID card and check that the work you need is listed on the back.`,
   "03": "We check the boiler, test how it fires, analyse flue gases, check and adjust pressure, and clean the condensate trap. We provide written confirmation afterwards.",
   "04": "The annual check is a separate plan benefit. It does not count as a repair claim.",
   "05": "Yes. We can arrange landlord gas safety checks and a CP12 record. Tell us how many gas appliances you have and whether you need a boiler service at the same visit.",

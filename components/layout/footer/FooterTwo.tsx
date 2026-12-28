@@ -2,7 +2,7 @@
 
 import Link from "@/components/site/SiteLink";
 import { ArrowUpRight } from "lucide-react";
-import { registration } from "@/lib/companyRegistration";
+import { gasSafe, registration } from "@/lib/companyRegistration";
 import Brand from "@/components/site/Brand";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
@@ -25,6 +25,9 @@ export default function FooterTwo() {
             </a>
             <Link href="/about#company-details">
               Current registered office <ArrowUpRight size={15} />
+            </Link>
+            <Link href={gasSafe.instructions}>
+              Gas Safe business {gasSafe.number} <ArrowUpRight size={15} />
             </Link>
           </div>
           <div>
