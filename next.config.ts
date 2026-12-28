@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Exact old paths seen in access logs. Leave unknown URLs as genuine 404s.
+  async redirects() {
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/contactus", destination: "/contact", permanent: true },
+      { source: "/contact.html", destination: "/contact", permanent: true },
+      {
+        source: "/boiler-repairs",
+        destination: "/boiler-repair",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     // Reuse shared artwork during a visit. These static files have stable
     // names, so bound freshness and leave pages, forms and APIs untouched.
@@ -43,7 +58,8 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Permissions-Policy",
-            value: "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+            value:
+              "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
           },
         ],
       },

@@ -130,6 +130,34 @@ const ServicePageTemplate = async ({
       )}
       {featureImage ? <SeoVisualFeature image={featureImage} /> : null}
       <SeoSectionList sections={page.sections.slice(1)} />
+      {page.slug === "gas-safety-certificate" && (
+        <section className="seo-page__card">
+          <h2>Has an appliance been switched off?</h2>
+          <p>
+            Leave it off and follow the engineer’s instructions. Check which
+            appliance the notice names and whether it calls for further work.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#gas-turned-off">
+            Gas repairs in London after a safety visit
+          </Link>
+        </section>
+      )}
+      {page.slug === "landlord-gas-safety-certificate" && (
+        <section className="seo-page__card">
+          <h2>What if the CP12 shows a defect?</h2>
+          <p>
+            Check the action recorded against each fault. If repairs are
+            outstanding, arrange them promptly with a Gas Safe registered
+            engineer. Keep any unsafe appliance out of use.
+          </p>
+          <Link
+            className="gg-text"
+            href="/gas-engineer-london#after-gas-safety-check"
+          >
+            Planning a London repair after a landlord check
+          </Link>
+        </section>
+      )}
       {page.slug === "landlord-gas-safety-certificate" && (
         <section className="seo-page__card">
           <h2>Handing over the keys to a new tenant?</h2>

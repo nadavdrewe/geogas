@@ -111,6 +111,22 @@ for (const route of [
 ]) {
   assert.ok(paths.has(route), "Missing sitemap path " + route);
 }
+const manifest = JSON.parse(
+  fs.readFileSync(path.resolve(root, "../../routes-manifest.json"), "utf8"),
+);
+for (const [source, destination] of Object.entries({
+  "/home": "/",
+  "/about-us": "/about",
+  "/contact-us": "/contact",
+  "/contactus": "/contact",
+  "/contact.html": "/contact",
+  "/boiler-repairs": "/boiler-repair",
+})) {
+  const rule = manifest.redirects.find((entry) => entry.source === source);
+  assert.equal(rule?.destination, destination, source);
+  assert.equal(rule.statusCode, 308, source);
+  assert.ok(paths.has(destination) && !paths.has(source), source);
+}
 const graph = new Map();
 const titles = new Set();
 const descriptions = new Set();
@@ -309,6 +325,9 @@ assert.match(booking, /<main[^>]+id="request"[^>]*>[\s\S]*?class="gg-notice"[\s\
 const london = pageOutput("gas-engineer-london");
 assert.match(london, /<h1[^>]*>Gas repairs <span>in London<\/span>/);
 assert.match(london, /id="gas-turned-off"/);
+assert.match(london, /id="after-gas-safety-check"/);
+assert.match(pageOutput("landlord-gas-safety-certificate"), /href="\/gas-engineer-london#after-gas-safety-check"/);
+assert.match(pageOutput("gas-safety-certificate"), /href="\/gas-engineer-london#gas-turned-off"/);
 const londonPrices = london.match(/<section [^>]*id="home-pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
 assert.match(londonPrices, /href="\/contact\?service=gas-engineer-london#request"/);
 if (londonPrices.includes("estimated labour")) {

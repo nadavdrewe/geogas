@@ -194,7 +194,9 @@ export default async function London() {
         <RateOverview content={content} london />
         <section className="gg-wrap gg-section gg-pair" id="gas-turned-off">
           <div>
-            <span className="gg-label">After an emergency visit</span>
+            <span className="gg-label">
+              After a gas safety check or emergency visit
+            </span>
             <h2>Has an engineer turned off your gas?</h2>
             <p>
               If you still smell gas or suspect a leak, call the National Gas
@@ -229,6 +231,47 @@ export default async function London() {
             >
               Request a follow-up repair <ArrowRight size={18} aria-hidden />
             </Link>
+          </div>
+        </section>
+        <section className="gg-muted" id="after-gas-safety-check">
+          <div className="gg-wrap gg-section gg-pair">
+            <div>
+              <span className="gg-label">Landlords and letting agents</span>
+              <h2>Does your gas safety record list a fault?</h2>
+              <p>
+                Read the defect and the action taken together. For example, if
+                the engineer isolated a boiler, the heating may still be off and
+                the fault may still need a repair. If the record says the fault
+                was fixed during the check, ask the engineer whether anything
+                remains outstanding.
+              </p>
+              <p>
+                Arrange outstanding repairs promptly. Leave unsafe equipment
+                off. If the heating appliance was disconnected, provide
+                emergency heating for your tenant while you arrange repairs.{" "}
+                <a href="https://www.hse.gov.uk/GAS/landlords/dealing.htm">
+                  Read the HSE guidance for landlords
+                </a>
+                .
+              </p>
+            </div>
+            <div>
+              <h3>What to tell us when you book</h3>
+              <p>
+                Give us the London postcode, the appliance or pipework named on
+                the record and the exact fault wording. Tell us if the occupants
+                have heating and hot water, who can let us in and who can
+                approve parts or a return visit.
+              </p>
+              <p>
+                Keep the engineer’s repair notes with your original safety
+                record so you can see which faults were resolved and when.
+              </p>
+              <RequestLink
+                job="gas-engineer-london"
+                label="Request a repair after a check"
+              />
+            </div>
           </div>
         </section>
         {routine.length > 0 && (
