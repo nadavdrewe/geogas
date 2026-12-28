@@ -40,7 +40,8 @@ export const jobs = {
   "gas-engineer-london": {
     label: "Gas engineer visit in London",
     art: "gas-engineer",
-    prompt: gasHint,
+    prompt:
+      "Which appliance or pipe needs attention? If an engineer has visited, what does the notice say?",
   },
   "emergency-boiler-repair": {
     label: "Urgent boiler repair",

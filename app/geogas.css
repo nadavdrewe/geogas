@@ -1708,3 +1708,31 @@ body:has(.whatsapp-widget) .gg-foot {
     max-height: calc(100dvh - 80px);
   }
 }
+
+.gg-hazard {
+  margin-block: 16px;
+  padding: 16px;
+  border-radius: 6px;
+  border-left: 5px solid #bf1724;
+  color: #142131;
+  background: #fff4d1;
+  font: 500 16px/1.5 Manrope, sans-serif;
+  overflow-wrap: anywhere;
+  max-width: 66ch;
+}
+.gg-hazard strong {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.gg-hazard a[href^="tel:"] {
+  display: inline-block;
+  font-size: 1.15em;
+  font-weight: 800;
+  color: #991123;
+  text-decoration: underline;
+}
+.site-search__form > .gg-hazard {
+  grid-column: 1 / -1;
+  width: 100%;
+}

@@ -24,6 +24,10 @@ async function ask(message, history = [], page = "") {
 async function check() {
   for (const message of [
     "I can smell gas",
+    "Gas meter leak after an emergency visit",
+    "I drilled through the gas pipe",
+    "My gas supply stopped unexpectedly",
+    "Gas pipe has been damaged",
     "I left my gas hob on",
     "CO alarm is beeping",
     "Hissing at my meter",
@@ -38,6 +42,12 @@ async function check() {
   ]);
   assert.deepEqual((await ask("Where can I leave a review?")).links, [
     "/#home-reviews",
+  ]);
+  assert.deepEqual((await ask("Gas meter repair")).links, [
+    "/gas-supplier-london",
+  ]);
+  assert.deepEqual((await ask("Gas turned off after emergency visit")).links, [
+    "/gas-engineer-london#gas-turned-off",
   ]);
   const repair = "gas repairs London";
   const intro = await ask(repair);

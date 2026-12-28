@@ -1,3 +1,7 @@
+import SearchField from "@/components/site/SearchField";
+import EmergencyNotice from "@/components/site/EmergencyNotice";
+import { gasEmergency } from "@/lib/gasEmergency";
+import HeaderTwo from "@/components/layout/header/HeaderTwo";
 import type { Metadata } from "next";
 import Link from "@/components/site/SiteLink";
 import StandardPage from "@/components/site/StandardPage";
@@ -92,6 +96,22 @@ const buildCategoryCounts = (results: SearchResult[]) => {
 const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
   const { query: rawQuery, category: rawCategory } =
     await readSearchInputs(searchParams);
+  if (gasEmergency(rawQuery)) {
+    return (
+      <>
+        <HeaderTwo />
+        <main className="gg-site">
+          <section className="gg-wrap gg-section">
+            <h1>Gas emergency advice</h1>
+            <EmergencyNotice />
+            <Link href="/search" className="gg-text">
+              Start a new search
+            </Link>
+          </section>
+        </main>
+      </>
+    );
+  }
   const query = rawQuery.trim().slice(0, 100);
   const siteContent = await getSiteContent();
   const searchContent = siteContent.searchPage;
@@ -128,24 +148,11 @@ const page = async ({ searchParams }: { searchParams?: SearchParams }) => {
                 >
                   What can we help you find?
                 </label>
-                <form
-                  className="site-search__form"
-                  action="/search"
-                  method="get"
-                  role="search"
-                >
-                  <input
-                    id="site-search-query"
-                    type="search"
-                    name="q"
-                    maxLength={100}
-                    defaultValue={query}
-                    placeholder={searchContent.inputPlaceholder}
-                  />
-                  <button className="gg-btn" type="submit">
-                    Search
-                  </button>
-                </form>
+                <SearchField
+                  key={query}
+                  query={query}
+                  placeholder={searchContent.inputPlaceholder}
+                />
               </div>
 
               {!query ? (

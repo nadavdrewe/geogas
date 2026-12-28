@@ -1,5 +1,7 @@
 "use client";
 
+import EmergencyNotice from "@/components/site/EmergencyNotice";
+import { gasEmergency } from "@/lib/gasEmergency";
 import { useEffect } from "react";
 import { useHistoryFilter } from "./useHistoryFilter";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
@@ -10,9 +12,12 @@ export default function Questions() {
   const [filter, setFilter] = useHistoryFilter("faqFilter");
   const questions = customerQuestions(content);
   const query = filter.toLowerCase().trim();
-  const results = questions.filter((item) =>
-    (item.question + " " + item.answer).toLowerCase().includes(query),
-  );
+  const hazard = gasEmergency(query);
+  const results = hazard
+    ? []
+    : questions.filter((item) =>
+        (item.question + " " + item.answer).toLowerCase().includes(query),
+      );
   useEffect(() => {
     function revealAnswer() {
       const target = document.getElementById(location.hash.slice(1));
@@ -41,13 +46,17 @@ export default function Questions() {
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         />
-        <span role="status">
-          {query
-            ? results.length
-              ? results.length + " of " + questions.length + " questions"
-              : "No matches. Try a different word or contact the team."
-            : ""}
-        </span>
+        {hazard ? (
+          <EmergencyNotice />
+        ) : (
+          <span role="status">
+            {query
+              ? results.length
+                ? results.length + " of " + questions.length + " questions"
+                : "No matches. Try a different word or contact the team."
+              : ""}
+          </span>
+        )}
       </div>
       {questions.map((item) => (
         <details

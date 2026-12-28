@@ -220,22 +220,42 @@ export default async function London() {
               use an appliance marked unsafe until a qualified engineer has
               confirmed it’s safe.
             </p>
+            <p>
+              <strong>Lost your gas supply unexpectedly?</strong> If the gas has
+              stopped throughout your home and you haven’t run out of prepayment
+              credit, call <a href="tel:0800111999">0800 111 999</a> from a safe
+              place. See{" "}
+              <a href="https://sgn.co.uk/help-and-advice/be-winter-ready/gas-meter-and-supply-issues">
+                SGN’s guide to gas supply problems
+              </a>
+              .
+            </p>
           </div>
           <div>
-            <h3>Check the report before booking</h3>
+            <h3>Who repairs the gas pipe?</h3>
             <p>
-              If the network is arranging a repair, use the contact details on
-              the report. If Cadent attended, you can{" "}
+              <strong>Up to the meter.</strong> The gas network looks after the
+              supply pipe. Follow the instructions on your report. If Cadent
+              attended, you can{" "}
               <a href="https://cadentgas.com/emergency-engineer-visit">
                 get a copy of the visit summary
               </a>
               .
             </p>
             <p>
-              If the report calls for a Gas Safe registered engineer to repair
-              your pipework or appliance, tell us what the notice says, your
-              postcode and whether one appliance or the whole supply is off. If
-              you rent, share the notice with your landlord or agent first.
+              <strong>The meter itself.</strong> For a blank display or a
+              reading problem,{" "}
+              <Link href="/gas-supplier-london#find-supplier">
+                contact your energy supplier
+              </Link>
+              .
+            </p>
+            <p>
+              <strong>After the meter.</strong> If the report calls for a Gas
+              Safe registered engineer, for example to repair the pipe to your
+              hob, tell us your postcode, what the notice says and which
+              appliances are off. If you rent, share it with your landlord or
+              agent first.
             </p>
             <Link
               href="/contact?service=gas-engineer-london#request"

@@ -267,9 +267,11 @@ export default async function SupplierGuide() {
                   Gas supplier
                 </h3>
                 <p>
-                  The company on your gas bill deals with payments, meter
-                  readings and tariffs. Two neighbours on the same street can
-                  have different suppliers.
+                  Contact the company on your gas bill about a blank meter
+                  display, a missing reading or a top-up problem. For a damaged
+                  meter or suspected leak, call{" "}
+                  <a href="tel:0800111999">0800 111 999</a> from a safe place
+                  immediately.
                 </p>
                 <a href="#find-supplier" className="gg-text">
                   Find your supplier <ArrowRight size={17} aria-hidden />
@@ -328,6 +330,9 @@ export default async function SupplierGuide() {
             </p>
           </div>
           <div className="gg-area">
+            <Link href="/gas-engineer-london#gas-turned-off">
+              After an engineer turns off your gas <ArrowRight size={18} />
+            </Link>
             <Link href="/gas-engineer-london">
               London gas engineers and rates <ArrowRight size={18} />
             </Link>

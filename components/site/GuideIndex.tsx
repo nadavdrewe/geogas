@@ -1,5 +1,7 @@
 "use client";
 
+import EmergencyNotice from "@/components/site/EmergencyNotice";
+import { gasEmergency } from "@/lib/gasEmergency";
 import Link from "@/components/site/SiteLink";
 import { useRef } from "react";
 import { useHistoryFilter } from "./useHistoryFilter";
@@ -31,22 +33,25 @@ export default function GuideIndex({ sections }: { sections: Topic[] }) {
   const input = useRef<HTMLInputElement>(null);
 
   const terms = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const matches = sections
-    .map(({ title, description, pages }, index) => ({
-      title,
-      description,
-      id: "guide-category-" + (index + 1),
-      pages: pages.filter(({ linkTitle, slug }) => {
-        const topic = Object.keys(aliases).find(
-          (key) => slug === key || slug.startsWith(key + "-"),
-        );
-        const words = [title, linkTitle, slug, topic && aliases[topic]]
-          .join(" ")
-          .toLowerCase();
-        return terms.every((term) => words.includes(term));
-      }),
-    }))
-    .filter((section) => section.pages.length);
+  const hazard = gasEmergency(query);
+  const matches = hazard
+    ? []
+    : sections
+        .map(({ title, description, pages }, index) => ({
+          title,
+          description,
+          id: "guide-category-" + (index + 1),
+          pages: pages.filter(({ linkTitle, slug }) => {
+            const topic = Object.keys(aliases).find(
+              (key) => slug === key || slug.startsWith(key + "-"),
+            );
+            const words = [title, linkTitle, slug, topic && aliases[topic]]
+              .join(" ")
+              .toLowerCase();
+            return terms.every((term) => words.includes(term));
+          }),
+        }))
+        .filter((section) => section.pages.length);
   const count = matches.reduce((n, topic) => n + topic.pages.length, 0);
 
   return (
@@ -80,16 +85,22 @@ export default function GuideIndex({ sections }: { sections: Topic[] }) {
             )}
           </div>
         </div>
-        <Link href="/gas-engineer-london" className="gg-text">
-          London call-out rates <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        {!hazard && (
+          <Link href="/gas-engineer-london" className="gg-text">
+            London call-out rates <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        )}
       </div>
-      <p role="status">
-        {query.trim() &&
-          (count
-            ? count + (count === 1 ? " guide found" : " guides found")
-            : "No guides found. Try a shorter search or clear the search to browse all topics.")}
-      </p>
+      {hazard ? (
+        <EmergencyNotice />
+      ) : (
+        <p role="status">
+          {query.trim() &&
+            (count
+              ? count + (count === 1 ? " guide found" : " guides found")
+              : "No guides found. Try a shorter search or clear the search to browse all topics.")}
+        </p>
+      )}
       {matches.length > 1 && (
         <SectionLinks
           label="Browse guide topics"

@@ -1,3 +1,4 @@
+import { gasEnquiry } from "@/lib/gasEnquiry";
 import { issues, issuePath } from "@/lib/comics";
 import { priceSections } from "@/lib/priceSections";
 import { customerQuestions } from "@/lib/customerQuestions";
@@ -104,7 +105,13 @@ const buildSeoEntries = (pages: SeoPage[]): SearchEntry[] => {
       ].filter(Boolean);
 
       const keywords = [
-        ...(page.slug === "boiler-repair" ? ["boiler repair cost", "boiler repair calculator", "repair estimate"] : []),
+        ...(page.slug === "boiler-repair"
+          ? [
+              "boiler repair cost",
+              "boiler repair calculator",
+              "repair estimate",
+            ]
+          : []),
         page.linkTitle,
         page.metaTitle,
         page.h1,
@@ -136,7 +143,7 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
       href: "/gas-supplier-london",
       category: "Guide",
       snippet:
-        "Find the energy company that bills your flat or house. Check an address, identify your gas supply point and get help with a move.",
+        "Find the energy company that bills your home. Contact them about your gas meter, a blank display, a missing reading or a top-up problem.",
       keywords: [
         "who supplies my gas",
         "find my supplier",
@@ -204,10 +211,17 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
       title: "Everyday Heroes comics",
       href: "/comics",
       category: "Page",
-      snippet: "Choose a Geo Gas adventure, read one panel at a time or print a comic strip.",
-      keywords: ["cartoons", "superheroes", "stories", "comic book", "comic strips"],
+      snippet:
+        "Choose a Geo Gas adventure, read one panel at a time or print a comic strip.",
+      keywords: [
+        "cartoons",
+        "superheroes",
+        "stories",
+        "comic book",
+        "comic strips",
+      ],
     },
-    ...issues.map(issue => ({
+    ...issues.map((issue) => ({
       id: "comic-" + issue.slug,
       title: issue.title,
       href: issuePath(issue),
@@ -457,10 +471,7 @@ const scoreEntry = (
   const route = entry.href.slice(1).replace(/-/g, " ");
   if (route === query || route + "s" === query) score += 24;
   if (entry.id.startsWith("seo-") && title.includes(query)) score += 3;
-  if (
-    entry.id === "page-london" &&
-    /gas engineers? (in )?london/.test(query)
-  )
+  if (entry.id === "page-london" && /gas engineers? (in )?london/.test(query))
     score += 24;
   if (
     entry.id === "supplier-guide" &&
@@ -544,10 +555,26 @@ export const searchSiteContent = async (
   const tokens = tokenize(queryInput);
   const entries = await buildEntries(content);
 
+  const intent = gasEnquiry(query);
+  if (intent === "follow-up") {
+    entries.unshift({
+      id: "gas-follow-up",
+      title: "After an engineer turns off your gas",
+      href: "/gas-engineer-london#gas-turned-off",
+      category: "Guide",
+      snippet:
+        "Leave the supply off. Check the report to see whether the gas network, your supplier or a Gas Safe registered engineer should handle the repair.",
+    });
+  }
   const rankedResults = entries
     .map((entry) => ({
       ...entry,
-      score: scoreEntry(entry, query, tokens),
+      score:
+        scoreEntry(entry, query, tokens) +
+        (entry.id === "gas-follow-up" ||
+        (intent === "meter" && entry.id === "supplier-guide")
+          ? 100
+          : 0),
       snippet: truncate(entry.snippet),
     }))
     .filter((entry) => entry.score > 0)

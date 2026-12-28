@@ -1,5 +1,7 @@
 "use client";
 
+import EmergencyNotice from "@/components/site/EmergencyNotice";
+import { gasEmergency } from "@/lib/gasEmergency";
 import { FormEvent, useId, useState } from "react";
 import { isJob, jobs } from "@/components/site/jobs";
 import JobPicker, { type ServiceChoice } from "./JobPicker";
@@ -222,6 +224,8 @@ const CalloutQuoteForm = ({
               aria-label="What can we help with?"
               required
             ></textarea>
+            {(gasEmergency(message) ||
+              (custom && gasEmergency(customSubject))) && <EmergencyNotice />}
           </div>
         </div>
         <div className="col-md-6 mb-30">

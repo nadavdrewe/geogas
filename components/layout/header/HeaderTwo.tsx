@@ -1,5 +1,7 @@
 "use client";
 
+import EmergencyNotice from "@/components/site/EmergencyNotice";
+import { gasEmergency } from "@/lib/gasEmergency";
 import { preload } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppWidget from "@/components/chatbot/WhatsAppWidget";
@@ -52,6 +54,7 @@ export default function HeaderTwo() {
   const company = buildSeoCompanyInfo(content);
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
+  const [hazard, setHazard] = useState(false);
   const [search, setSearch] = useState(false);
   const menuRef = usePanelFocus(menu, setMenu);
   const searchRef = usePanelFocus(search, setSearch);
@@ -218,6 +221,9 @@ export default function HeaderTwo() {
               <label htmlFor="gg-query">Search Geo Gas</label>
               <input
                 id="gg-query"
+                onChange={(event) =>
+                  setHazard(gasEmergency(event.currentTarget.value))
+                }
                 name="q"
                 type="search"
                 placeholder="Boiler repair"
@@ -229,15 +235,19 @@ export default function HeaderTwo() {
                 <Search />
               </button>
             </form>
-            <nav className="gg-search-shortcuts" aria-label="Quick links">
-              {links([
-                ["/boiler-repair", "Boiler repairs"],
-                ["/pricing", "Prices"],
-                ["/comics", "Comics"],
-                ["/landlord-gas-safety-certificate", "Landlord checks"],
-                ["/contact#request", "Request a visit"],
-              ])}
-            </nav>
+            {hazard ? (
+              <EmergencyNotice />
+            ) : (
+              <nav className="gg-search-shortcuts" aria-label="Quick links">
+                {links([
+                  ["/boiler-repair", "Boiler repairs"],
+                  ["/pricing", "Prices"],
+                  ["/comics", "Comics"],
+                  ["/landlord-gas-safety-certificate", "Landlord checks"],
+                  ["/contact#request", "Request a visit"],
+                ])}
+              </nav>
+            )}
             <button
               aria-label="Close site search"
               onClick={() => setSearch(false)}

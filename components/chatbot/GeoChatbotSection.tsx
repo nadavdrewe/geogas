@@ -82,6 +82,8 @@ const topics = [
   ["Call-out prices", "What are your call-out rates?"],
 ];
 function sourceName(path: string) {
+  if (path === "/gas-engineer-london#gas-turned-off")
+    return "After the emergency visit";
   if (path === "/gas-engineer-london#home-pricing")
     return "London repair costs";
   if (path === "/#home-reviews") return "Customer reviews";
@@ -786,6 +788,7 @@ function ChatDialog() {
                                 (h) =>
                                   /^\/[a-z0-9-]+$/.test(h) ||
                                   h === "/#home-reviews" ||
+                                  h === "/gas-engineer-london#gas-turned-off" ||
                                   h === "/gas-engineer-london#home-pricing",
                               )
                               .slice(0, 2)

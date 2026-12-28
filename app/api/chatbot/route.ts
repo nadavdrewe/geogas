@@ -1,6 +1,7 @@
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import { needsConfirmation } from "@/lib/pricingHours";
 import { customerQuestions } from "@/lib/customerQuestions";
+import { gasEnquiry } from "@/lib/gasEnquiry";
 import { gasEmergency, gasEmergencyAdvice } from "@/lib/gasEmergency";
 import {
   serviceForPage,
@@ -392,6 +393,17 @@ function quickAnswer(
 ) {
   const g = content.global;
   if (gasEmergency(question)) return { text: gasEmergencyAdvice, href: "" };
+  const intent = gasEnquiry(question);
+  if (intent === "follow-up")
+    return {
+      text: "If an engineer isolated the supply, leave it off and follow the notice. If the network is arranging repairs, use the contact on the report. If it asks for a Gas Safe registered engineer to repair your pipework or appliance, tell us what the notice says and your postcode. If you rent, contact your landlord or agent first.",
+      href: "/gas-engineer-london#gas-turned-off",
+    };
+  if (intent === "meter")
+    return {
+      text: "For a blank display, a reading problem or a top-up fault, contact the energy supplier on your gas bill. Our guide can help you find them. Geo Gas repairs appliances and pipework after the meter.",
+      href: "/gas-supplier-london",
+    };
   if (
     /\b(no (?:heating|hot water|heat)|major leak|burst pipe|boiler (?:has )?(?:stopped|not working|broken down)|urgent call[- ]?out|emergency (?:line|number|repair))\b/i.test(
       question,

@@ -380,6 +380,10 @@ assert.match(booking, /<main[^>]+id="request"[^>]*>[\s\S]*?class="gg-notice"[\s\
 const london = pageOutput("gas-engineer-london");
 assert.match(london, /<h1[^>]*>Gas repairs <span>in London<\/span>/);
 assert.match(london, /id="gas-turned-off"/);
+assert.ok(london.includes('href="/gas-supplier-london#find-supplier"'));
+assert.ok(supplier.includes('href="/gas-engineer-london#gas-turned-off"'));
+assert.ok(supplier.includes('id="find-supplier"'));
+assert.ok(london.includes('href="/contact?service=gas-engineer-london#request"'));
 assert.match(london, /id="after-gas-safety-check"/);
 assert.match(pageOutput("landlord-gas-safety-certificate"), /href="\/gas-engineer-london#after-gas-safety-check"/);
 assert.match(pageOutput("gas-safety-certificate"), /href="\/gas-engineer-london#gas-turned-off"/);
