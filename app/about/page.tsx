@@ -1,3 +1,7 @@
+import { registration } from "@/lib/companyRegistration";
+import { buildSeoCompanyInfo } from "@/lib/seo/company";
+import { buildBusinessSchema } from "@/lib/seo/schema";
+import SeoStructuredData from "@/components/seo/SeoStructuredData";
 import Reviews from "@/components/site/Reviews";
 import { sectionMetadata } from "@/lib/seo/sectionMetadata";
 import ProfileAnchor from "@/components/comics/ProfileAnchor";
@@ -33,6 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const content = await getSiteContent();
+  const company = buildSeoCompanyInfo(content);
   return (
     <StandardPage
       path={path}
@@ -119,6 +124,56 @@ export default async function Page() {
               </details>
             );
           })}
+        </div>
+      </section>
+      <section className="gg-muted" id="company-details">
+        <SeoStructuredData
+          items={[
+            buildBusinessSchema(company),
+            {
+              "@context": "https://schema.org",
+              "@type": "AboutPage",
+              url: company.siteUrl + path,
+              name: "About " + company.name,
+              mainEntity: { "@id": company.siteUrl + "/#business" },
+            },
+          ]}
+        />
+        <div className="gg-wrap gg-section gg-pair">
+          <div>
+            <span className="gg-label">Company details</span>
+            <h2>{registration.name}</h2>
+            <p>
+              Registered in {registration.jurisdiction} on{" "}
+              <time dateTime={registration.incorporated}>3 July 2014</time>.
+              Company number {registration.number}.
+            </p>
+            <p>
+              Registered office for correspondence
+              <br />
+              {registration.office}
+            </p>
+            <a className="gg-text" href={registration.record}>
+              View our Companies House record ↗
+            </a>
+          </div>
+          <div>
+            <h2>How to check your engineer</h2>
+            <p>
+              When your engineer arrives, ask to see their Gas Safe ID card. Use
+              the licence number to check which appliances they’re qualified to
+              work on.
+            </p>
+            <div className="gg-area">
+              <a href="https://www.hse.gov.uk/gas/gas-safe-register-check.htm">
+                How to check a Gas Safe licence ↗
+              </a>
+              <Link href="/gas-engineer-london#home-pricing">
+                Check London repair costs →
+              </Link>
+              <Link href="/contact#request">Request a home visit →</Link>
+            </div>
+          </div>
         </div>
       </section>
       <Reviews id="about-reputation" />

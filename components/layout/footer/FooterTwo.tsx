@@ -2,6 +2,7 @@
 
 import Link from "@/components/site/SiteLink";
 import { ArrowUpRight } from "lucide-react";
+import { registration } from "@/lib/companyRegistration";
 import Brand from "@/components/site/Brand";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
@@ -22,6 +23,9 @@ export default function FooterTwo() {
             <a href={content.global.brochurePdfPath}>
               Company brochure (PDF) <ArrowUpRight size={15} />
             </a>
+            <Link href="/about#company-details">
+              Current registered office <ArrowUpRight size={15} />
+            </Link>
           </div>
           <div>
             <h2>Services</h2>
@@ -74,7 +78,12 @@ export default function FooterTwo() {
           </div>
         </div>
         <div className="gg-copyright">
-          © {new Date().getFullYear()} {content.footer.copyrightName}
+          <span>
+            © {new Date().getFullYear()} {content.footer.copyrightName}
+          </span>
+          <span>
+            {registration.name} · {registration.number}
+          </span>
           <Link href="/contracts#contract-terms">Contract terms</Link>
         </div>
       </div>

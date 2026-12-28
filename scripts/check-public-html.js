@@ -111,6 +111,27 @@ for (const route of [
 ]) {
   assert.ok(paths.has(route), "Missing sitemap path " + route);
 }
+const datedPages = new Map();
+for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const modified = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+  if (!modified) continue;
+  const route = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
+  assert.match(modified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(new Date(modified).toISOString().slice(0, 10), modified);
+  assert.ok(Date.parse(modified) <= Date.now(), route + " has a future edit date");
+  datedPages.set(route, modified);
+}
+for (const route of [
+  "/gas-engineer-london", "/gas-pressure-regulator", "/boiler-not-igniting",
+  "/boiler-pressure-dropping", "/boiler-keeps-losing-pressure",
+  "/gas-safety-certificate", "/landlord-gas-safety-certificate", "/about",
+]) {
+  assert.ok(datedPages.has(route), route + " missing substantive edit date");
+}
+const register = "https://find-and-update.company-information.service.gov.uk/company/09115378";
+const logoPath = "/img/geologowhite.png";
+const logo = fs.readFileSync(path.join(__dirname, "..", "public", logoPath));
+assert.ok(logo.readUInt32BE(16) >= 112 && logo.readUInt32BE(20) >= 112);
 const manifest = JSON.parse(
   fs.readFileSync(path.resolve(root, "../../routes-manifest.json"), "utf8"),
 );
@@ -140,6 +161,14 @@ for (const url of locations) {
   assert.equal(url.origin, canonicalSite, "Mixed sitemap hosts");
   const filename = (route === "/" ? "index" : route.slice(1)) + ".html";
   const html = fs.readFileSync(path.join(root, filename), "utf8");
+  const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
+  assert.ok(footer.includes('href="/about#company-details"'), route + " missing company link");
+  if (route === "/about") {
+    assert.equal(html.match(/id="company-details"/g)?.length, 1);
+    assert.ok(html.includes('href="' + register + '"'));
+    assert.match(html, /64 Star Street, London, England, W2 1QG/);
+    assert.match(html, /gas-safe-register-check\.htm/);
+  }
   const skylineHints = [
     ...html.matchAll(/<link [^>]*href="\/geo\/hero-westminster[^>]+>/g),
   ].map((m) => m[0]);
@@ -231,6 +260,11 @@ for (const url of locations) {
       route + " missing schema context or type",
     );
     if (data["@type"] === "HVACBusiness") {
+      assert.equal(data.legalName, "Geo Gas Services London Limited");
+      assert.equal(data.identifier.value, "09115378");
+      assert.equal(data.identifier.url, register);
+      assert.ok(data.sameAs.includes(register), route + " missing official record");
+      assert.equal(data.logo, canonicalSite + logoPath);
       assert.ok(data.sameAs.includes(profile), route + " missing Google identity");
       assert.ok(!data.sameAs.includes(writeReview), route + " links to review form as identity");
     }

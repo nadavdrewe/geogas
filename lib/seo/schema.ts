@@ -1,3 +1,4 @@
+import { registration } from "@/lib/companyRegistration";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import { SeoFaqItem, SeoPage } from "@/lib/seo/types";
 
@@ -53,6 +54,14 @@ export const buildBusinessSchema = (company: SeoCompanyInfo) => ({
   "@type": "HVACBusiness",
   "@id": company.siteUrl + "/#business",
   name: company.name,
+  legalName: registration.name,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "UK Companies House",
+    value: registration.number,
+    url: registration.record,
+  },
+  logo: company.siteUrl + "/img/geologowhite.png",
   url: company.siteUrl,
   telephone: company.londonOfficePhoneHref.replace("tel:", ""),
   email: company.email,
@@ -64,7 +73,7 @@ export const buildBusinessSchema = (company: SeoCompanyInfo) => ({
       "Hackney",
     ]),
   ),
-  sameAs: company.profiles,
+  sameAs: [...company.profiles, registration.record],
   image: company.siteUrl + "/geo/engineer.webp",
   contactPoint: [
     {

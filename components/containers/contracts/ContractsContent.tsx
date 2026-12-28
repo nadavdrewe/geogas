@@ -254,6 +254,14 @@ const ContractsContent = () => {
             <div className="contracts__page-brochure">
               <h3>{contractsContent.brochureTitle}</h3>
               <p>{contractsContent.brochureDescription}</p>
+              <p>
+                The brochure lists our former registered office. For post, use
+                the{" "}
+                <Link className="gg-text" href="/about#company-details">
+                  current registered office address
+                </Link>
+                .
+              </p>
               <div className="contracts__page-brochure-grid">
                 {contractsContent.brochurePreviews.map((preview) => (
                   <a

@@ -166,6 +166,13 @@ export default async function London() {
               Booking for a London flat? Include the flat number, who can let us
               in and whether a concierge holds the key to the meter cupboard.
             </p>
+            <p>
+              Before work starts, you can{" "}
+              <Link href="/about#company-details">
+                check our company details and your engineer’s Gas Safe licence
+              </Link>
+              .
+            </p>
             <a className="gg-text" href={company.whatsappHref}>
               Message us on WhatsApp <ArrowRight size={18} />
             </a>
