@@ -1,3 +1,5 @@
+import { getSeoPagesByType } from "@/lib/seo/content";
+import { ArrowRight } from "lucide-react";
 import { isRepairPage } from "@/lib/seo/repairPages";
 import { getSiteContent } from "@/lib/siteContent";
 import RepairCost from "@/components/seo/RepairCost";
@@ -29,6 +31,28 @@ const ServicePageTemplate = async ({
     ? (await getSiteContent()).pricingPage
     : null;
   const urgent = page.slug === "emergency-boiler-repair";
+  const showAreas = isRepairPage(page.slug) || page.slug === "gas-engineer";
+  const localPages = showAreas
+    ? (await getSeoPagesByType("location_service"))
+        .filter((local) => local.type === "location_service")
+        .filter(
+          (local) => !local.noindex && local.parentServiceSlug === page.slug,
+        )
+        .sort((a, b) => a.location.localeCompare(b.location))
+    : [];
+  const sussex = page.areasCovered.filter((area) =>
+    ["Brighton", "Hove", "Haywards Heath"].includes(area),
+  );
+  const otherAreas = page.areasCovered.filter(
+    (area) =>
+      !sussex.includes(area) &&
+      !localPages.some((local) => local.location === area),
+  );
+  const localPaths = new Set(localPages.map((local) => "/" + local.slug));
+  if (showAreas) localPaths.add("/gas-engineer-london");
+  const related = (page.internalLinks || []).filter(
+    (link) => !localPaths.has(link.href),
+  );
   return (
     <SeoPageScaffold
       company={company}
@@ -43,7 +67,10 @@ const ServicePageTemplate = async ({
         },
       ]}
       sidebarExtra={
-        <SeoBulletPanel items={page.areasCovered} title="Areas covered" />
+        <SeoBulletPanel
+          items={showAreas ? otherAreas : page.areasCovered}
+          title={showAreas ? "Other areas covered" : "Areas covered"}
+        />
       }
     >
       {pricing && (
@@ -56,6 +83,60 @@ const ServicePageTemplate = async ({
           phone={company.emergencyPhoneDisplay}
           phoneHref={company.emergencyPhoneHref}
         />
+      )}
+      {showAreas && (
+        <section id="local-visits" className="seo-page__card">
+          <h2>
+            {urgent
+              ? "Urgent boiler repairs"
+              : page.slug === "boiler-repair"
+                ? "Boiler repairs"
+                : "Gas engineers"}{" "}
+            by area
+          </h2>
+          <p>
+            {urgent ? "Call the 24-hour line" : "Call London"} on{" "}
+            <a
+              href={
+                urgent
+                  ? company.emergencyPhoneHref
+                  : company.londonOfficePhoneHref
+              }
+            >
+              {urgent
+                ? company.emergencyPhoneDisplay
+                : company.londonOfficePhoneDisplay}
+            </a>{" "}
+            with your postcode to check when an engineer can visit.
+          </p>
+          <div className="seo-page__links-grid">
+            {localPages.map((local) => (
+              <Link
+                key={local.slug}
+                href={"/" + local.slug}
+                className="seo-page__link"
+              >
+                {local.location} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+            <Link href="/gas-engineer-london" className="seo-page__link">
+              London repairs and prices{" "}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <p>
+            For {urgent && "routine "}Sussex visits
+            {sussex.length > 0 &&
+              ", including " +
+                new Intl.ListFormat("en-GB").format(sussex) +
+                ","}{" "}
+            call{" "}
+            <a href={company.sussexOfficePhoneHref}>
+              {company.sussexOfficePhoneDisplay}
+            </a>
+            .
+          </p>
+        </section>
       )}
       {page.slug === "gas-safety-certificate" && (
         <section id="repair-after-check" className="seo-page__card">
@@ -261,7 +342,7 @@ const ServicePageTemplate = async ({
       />
       <SeoReviewsBlock page={page} />
       <SeoFaqBlock faq={page.faq} />
-      <SeoInternalLinks links={page.internalLinks || []} />
+      <SeoInternalLinks links={related} />
       <SeoCtaStrip company={company} cta={page.cta} />
     </SeoPageScaffold>
   );

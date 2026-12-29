@@ -402,6 +402,24 @@ const buildSeoIndex = async (): Promise<SeoPageIndex> => {
     }
   }
 
+  // Keep service coverage and structured data in step with published local pages.
+  // Preserve any area list customised by the editor.
+  for (const page of pages) {
+    if (
+      page.type !== "service" ||
+      !["boiler-repair", "gas-engineer"].includes(page.slug)
+    ) continue;
+    const seed = page.slug === "gas-engineer" ? engineerSeed : boilerSeed;
+    if (JSON.stringify(page.areasCovered) !== JSON.stringify(seed.areasCovered))
+      continue;
+    const places = pages
+      .filter((local) => local.type === "location_service")
+      .filter((local) => !local.noindex && local.parentServiceSlug === page.slug)
+      .map((local) => local.location)
+      .sort();
+    page.areasCovered = [...new Set([...places, ...page.areasCovered])];
+  }
+
   const enrichedPages = pages.map((page) => enrichLinks(page, bySlug));
   const enrichedBySlug = new Map(enrichedPages.map((page) => [page.slug, page] as const));
 

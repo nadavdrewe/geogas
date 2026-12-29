@@ -31,10 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Date of the substantive repair content update, never the time of a rebuild.
   const updated = [
     "/gas-supplier-london",
-    "/boiler-repair",
-    "/emergency-boiler-repair",
     "/about",
-    "/gas-engineer",
     "/gas-engineer-camden",
     "/gas-engineer-hackney",
     "/gas-engineer-islington",
@@ -68,6 +65,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const dates = new Map<string, string>();
   for (const path of updated) dates.set(path, "2026-12-28");
+  dates.set("/gas-engineer", "2026-12-29");
+  dates.set("/boiler-repair", "2026-12-29");
+  dates.set("/emergency-boiler-repair", "2026-12-29");
   dates.set("/", "2026-12-29");
   dates.set("/guides", "2026-12-29");
   dates.set("/pricing", "2026-12-29");

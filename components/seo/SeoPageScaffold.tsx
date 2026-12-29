@@ -43,6 +43,10 @@ const SeoPageScaffold = ({
     ...(isRepairPage(page.slug)
       ? [{ href: "#repair-cost", label: "Estimate repair costs" }]
       : []),
+    ...(page.type === "service" &&
+    (isRepairPage(page.slug) || page.slug === "gas-engineer")
+      ? [{ href: "#local-visits", label: "London areas and Sussex visits" }]
+      : []),
     ...(certificate
       ? [{ href: "#repair-after-check", label: "Fault on your report?" }]
       : []),
@@ -51,7 +55,12 @@ const SeoPageScaffold = ({
       label: section.heading,
     })),
     ...(page.type === "location_service" && heatingHelp(page)
-      ? [{ href: "#council-repairs", label: page.location + " Council repairs" }]
+      ? [
+          {
+            href: "#council-repairs",
+            label: page.location + " Council repairs",
+          },
+        ]
       : []),
     ...(["service", "location_service", "brand_service"].includes(page.type)
       ? [{ href: "#customer-reviews", label: "Customer reviews" }]

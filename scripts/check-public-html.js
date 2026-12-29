@@ -588,6 +588,19 @@ for (const route of paths) {
     route + " missing London link",
   );
 }
+for (const slug of ["gas-engineer", "boiler-repair", "emergency-boiler-repair"]) {
+  const body = pageOutput(slug).match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  assert.match(body, /href="#local-visits"/, slug);
+  const visits = body.match(/<section [^>]*id="local-visits"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(visits.includes('href="/gas-engineer-london"'), slug);
+  assert.ok(visits.includes('href="tel:+441444212395"'), slug);
+  const places = slug === "emergency-boiler-repair" ? ["camden", "islington"] : ["camden", "hackney", "islington"];
+  for (const area of places) {
+    const route = "/" + slug + "-" + area;
+    assert.ok(visits.includes('href="' + route + '"'), route);
+    assert.equal(body.split('href="' + route + '"').length, 2, route + " repeated");
+  }
+}
 for (const slug of ["boiler-repair", "emergency-boiler-repair"]) {
   const page = pageOutput(slug);
   const main = page.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";

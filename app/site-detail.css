@@ -938,6 +938,12 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   min-height: 48px;
   font-size: 15px;
 }
+#local-visits .seo-page__links-grid {
+  margin-bottom: 20px;
+}
+#local-visits a[href^="tel:"] {
+  white-space: nowrap;
+}
 .gg-content .seo-page__link:hover {
   background: #ffefaf;
   color: var(--ink);
