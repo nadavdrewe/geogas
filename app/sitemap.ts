@@ -70,6 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   dates.set("/emergency-boiler-repair", "2026-12-29");
   dates.set("/", "2026-12-29");
   dates.set("/guides", "2026-12-29");
+  dates.set("/faq", "2026-12-29");
   dates.set("/pricing", "2026-12-29");
   dates.set("/gas-engineer-london", "2026-12-29");
   dates.set("/gas-safety-certificate", "2026-12-29");

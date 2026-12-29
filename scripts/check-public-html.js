@@ -655,6 +655,16 @@ for (const name of ["index", "gas-engineer-london"]) {
   assert.match(pageOutput(name), /href="\/pricing#servicing-prices"/);
 }
 assert.match(pageOutput("faq"), /id="question-search"/);
+const customerFaq = pageOutput("faq").split("</main>")[0];
+for (const [id, href] of [
+  ["repair-cost", "/gas-engineer-london#home-pricing"],
+  ["one-off", "/contact?service=gas-engineer-london#request"],
+  ["boiler-fault", "/contact?service=boiler-repair#request"],
+  ["areas", "/gas-engineer-london#london-areas"],
+]) {
+  const answer = customerFaq.split('id="faq-item-' + id + '"')[1]?.split("</details>")[0];
+  assert.ok(answer?.includes('href="' + href + '"'), "Missing FAQ route " + id);
+}
 assert.match(pageOutput("guides"), /id="guide-search"/);
 const indexLinks = [...pageOutput("guides").split("</main>")[0].split('id="guide-search"')[1].matchAll(
   /<a class="seo-page__link" href="([^"]+)"|<a [^>]*href="(\/comics(?:\/[a-z-]+)?)"/g,

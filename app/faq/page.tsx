@@ -29,12 +29,13 @@ export default function Page() {
       crumb="FAQs"
       title="Frequently asked"
       accent="questions"
-      text="Check what happens during a visit, what your plan covers and when to contact the team."
+      text="Check repair costs, what to tell your engineer and what your home cover includes."
     >
       <section className="gg-wrap gg-section gg-pair gg-question-layout">
         <div>
           <h2>Planning a visit?</h2>
           <div className="gg-area">
+            <Link href="/gas-engineer-london">Gas repairs in London →</Link>
             <Link href="/boiler-repair#repair-cost">
               Estimate a boiler repair →
             </Link>

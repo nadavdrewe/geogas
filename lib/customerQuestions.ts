@@ -1,5 +1,11 @@
-import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
+import {
+  defaultSiteContent,
+  type FaqItem,
+  type SiteContent,
+} from "@/data/siteContent";
 import { gasSafe } from "@/lib/companyRegistration";
+import { londonRates } from "@/lib/repairPricing";
+import { requestPath } from "@/components/site/jobs";
 
 // Rewrite only the original brochure text. An editor's changes take priority.
 const answers: Record<string, string> = {
@@ -13,8 +19,61 @@ const answers: Record<string, string> = {
   "08": "Yes. Examples include pre-existing faults, frost damage, sludge or scale, shared drains and inaccessible buried pipes. Check the full terms for your plan, including limits for unoccupied homes.",
   "10": "No. Our home cover plans exclude guest houses and B&Bs.",
 };
-export function customerQuestions(content: SiteContent) {
-  return content.home.faq.items.map((item) => {
+type CustomerQuestion = FaqItem & {
+  link?: { href: string; label: string };
+};
+
+function repairQuestions(content: SiteContent): CustomerQuestion[] {
+  const rates = londonRates(content.pricingPage);
+  return [
+    {
+      number: "repair-cost",
+      question: "How much does a gas repair cost in London?",
+      answer: rates
+        ? `Our call-out rate (${rates.period}) is ${rates.first} for the first hour of labour, then ${rates.extra} per extra 15 minutes. For example, 90 minutes at that rate costs ${rates.ninety}. These prices include VAT. Parts cost extra.`
+        : "The labour rate depends on the time of your visit. Tell us your postcode and when you need an engineer so we can confirm the call-out cost and any extra charges.",
+      link: {
+        href: "/gas-engineer-london#home-pricing",
+        label: rates
+          ? "Estimate your London repair cost"
+          : "Check London repair rates",
+      },
+    },
+    {
+      number: "one-off",
+      question: "Can I book a one-off gas repair without home cover?",
+      answer:
+        "Yes. You can request a single visit for a faulty gas appliance or pipework. For a London flat, include your postcode, the appliance and who can give the engineer access. We’ll confirm availability before your visit.",
+      link: {
+        href: requestPath("gas-engineer-london"),
+        label: "Request a London gas repair",
+      },
+    },
+    {
+      number: "boiler-fault",
+      question: "What should I tell you if I have no heating or no hot water?",
+      answer:
+        "Tell us whether all the taps run cold and whether the radiators still heat up. Include the boiler make, any fault code already on display and whether you have a separate hot water cylinder. That helps us plan the visit.",
+      link: {
+        href: requestPath("boiler-repair"),
+        label: "Request a boiler repair",
+      },
+    },
+    {
+      number: "areas",
+      question: "Which parts of London do you cover for gas repairs?",
+      answer:
+        "We cover London, including Camden, Hackney and Islington. Send your postcode so the office can check availability on your street. If you need a particular appliance repaired, tell us which one when you enquire.",
+      link: {
+        href: "/gas-engineer-london#london-areas",
+        label: "Find your borough and service",
+      },
+    },
+  ];
+}
+
+export function customerQuestions(content: SiteContent): CustomerQuestion[] {
+  const existing = content.home.faq.items.map((item) => {
     const original = defaultSiteContent.home.faq.items.find(
       (q) => q.number === item.number,
     );
@@ -22,4 +81,13 @@ export function customerQuestions(content: SiteContent) {
       return item;
     return { ...item, answer: answers[item.number] ?? item.answer };
   });
+  return [
+    ...repairQuestions(content).filter(
+      (q) =>
+        !existing.some(
+          (item) => item.number === q.number || item.question === q.question,
+        ),
+    ),
+    ...existing,
+  ];
 }
