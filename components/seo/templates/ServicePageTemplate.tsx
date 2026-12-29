@@ -57,7 +57,97 @@ const ServicePageTemplate = async ({
           phoneHref={company.emergencyPhoneHref}
         />
       )}
+      {page.slug === "gas-safety-certificate" && (
+        <section id="repair-after-check" className="seo-page__card">
+          <h2>Has an appliance been switched off?</h2>
+          <p>
+            Leave it off and follow the engineer’s instructions. Check which
+            appliance the notice names and whether it calls for further work.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#gas-turned-off">
+            Gas repairs in London after a safety visit
+          </Link>
+        </section>
+      )}
+      {page.slug === "landlord-gas-safety-certificate" && (
+        <section id="repair-after-check" className="seo-page__card">
+          <h2>What if the CP12 shows a defect?</h2>
+          <p>
+            Check the action recorded against each fault. If repairs are
+            outstanding, arrange them promptly with a Gas Safe registered
+            engineer. Keep any unsafe appliance out of use.
+          </p>
+          <Link
+            className="gg-text"
+            href="/gas-engineer-london#after-gas-safety-check"
+          >
+            Plan a London repair after a landlord check
+          </Link>
+          <p>
+            If the letting agent is arranging access, agree who can approve
+            parts and when the tenant will hear back. Keep a private copy of the
+            repair plan alongside the engineer’s notes.
+          </p>
+          <a
+            className="gg-text"
+            href="/info/london-gas-repair-follow-up.pdf"
+            download
+          >
+            Download the repair follow-up sheet (PDF)
+          </a>
+        </section>
+      )}
       <SeoSectionList sections={page.sections.slice(0, 1)} />
+      {page.slug === "gas-safety-certificate" && (
+        <section className="seo-page__card">
+          <h2>Which visit should I book?</h2>
+          <p>
+            If you let the property,{" "}
+            <Link href="/landlord-gas-safety-certificate">
+              book a landlord check (CP12)
+            </Link>
+            . For routine boiler maintenance, see{" "}
+            <Link href="/boiler-service">what a boiler service includes</Link>.
+          </p>
+          <p>
+            If the boiler has stopped producing heat or hot water,{" "}
+            <Link href="/boiler-repair#repair-cost">
+              estimate the cost of a boiler repair
+            </Link>
+            .
+          </p>
+          <a
+            className="gg-text"
+            href="https://www.hse.gov.uk/gas/domestic/faqownerocc.htm"
+          >
+            HSE gas safety advice for homeowners
+          </a>
+        </section>
+      )}
+      {page.slug === "landlord-gas-safety-certificate" && (
+        <section className="seo-page__card">
+          <h2>What will the inspection cost?</h2>
+          <p>
+            Check the{" "}
+            <Link href="/pricing#servicing-prices">
+              landlord inspection and extra appliance prices
+            </Link>{" "}
+            for your appointment time. If the engineer finds a fault, ask how
+            much the repair will cost before agreeing to the work.
+          </p>
+          <p>
+            Read the Health and Safety Executive’s guidance on{" "}
+            <a href="https://www.hse.gov.uk/gas/landlords/gassaferecord.htm">
+              giving tenants their record
+            </a>{" "}
+            and{" "}
+            <a href="https://www.hse.gov.uk/gas/landlords/dealing.htm">
+              helping a tenant left without heating
+            </a>
+            .
+          </p>
+        </section>
+      )}
       {pricing && (
         <section className="seo-page__card">
           <h2>
@@ -142,42 +232,6 @@ const ServicePageTemplate = async ({
       )}
       {featureImage ? <SeoVisualFeature image={featureImage} /> : null}
       <SeoSectionList sections={page.sections.slice(1)} />
-      {page.slug === "gas-safety-certificate" && (
-        <section className="seo-page__card">
-          <h2>Has an appliance been switched off?</h2>
-          <p>
-            Leave it off and follow the engineer’s instructions. Check which
-            appliance the notice names and whether it calls for further work.
-          </p>
-          <Link className="gg-text" href="/gas-engineer-london#gas-turned-off">
-            Gas repairs in London after a safety visit
-          </Link>
-        </section>
-      )}
-      {page.slug === "landlord-gas-safety-certificate" && (
-        <section className="seo-page__card">
-          <h2>What if the CP12 shows a defect?</h2>
-          <p>
-            Check the action recorded against each fault. If repairs are
-            outstanding, arrange them promptly with a Gas Safe registered
-            engineer. Keep any unsafe appliance out of use.
-          </p>
-          <Link
-            className="gg-text"
-            href="/gas-engineer-london#after-gas-safety-check"
-          >
-            Plan a London repair after a landlord check
-          </Link>
-          <p>
-            If the letting agent is arranging access, agree who can approve
-            parts and when the tenant will hear back. Keep a private copy
-            of the repair plan alongside the engineer’s notes.
-          </p>
-          <a className="gg-text" href="/info/london-gas-repair-follow-up.pdf" download>
-            Download the repair follow-up sheet (PDF)
-          </a>
-        </section>
-      )}
       {page.slug === "landlord-gas-safety-certificate" && (
         <section className="seo-page__card">
           <h2>Handing over the keys to a new tenant?</h2>

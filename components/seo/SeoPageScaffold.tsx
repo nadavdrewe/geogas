@@ -33,12 +33,18 @@ const SeoPageScaffold = ({
   children,
   sidebarExtra,
 }: SeoPageScaffoldProps) => {
+  const certificate =
+    page.slug === "gas-safety-certificate" ||
+    page.slug === "landlord-gas-safety-certificate";
   const contentsLinks = [
     ...(page.type === "brand_service" && boilerCover(page)
       ? [{ href: "#boiler-cover", label: "Check manufacturer cover" }]
       : []),
     ...(isRepairPage(page.slug)
       ? [{ href: "#repair-cost", label: "Estimate repair costs" }]
+      : []),
+    ...(certificate
+      ? [{ href: "#repair-after-check", label: "Fault on your report?" }]
       : []),
     ...page.sections.map((section) => ({
       href: `#${seoSectionId(section.heading)}`,

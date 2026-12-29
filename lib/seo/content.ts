@@ -1,3 +1,4 @@
+import { updateCertificateCopy } from "./certificatePages";
 import { updateBoroughCopy } from "./boroughCopy";
 import { updateFaultGuide } from "./faultGuideCopy";
 import { cache } from "react";
@@ -362,6 +363,7 @@ const loadRawPages = async (): Promise<SeoPage[]> => {
       ...link,
       label: cleanRegion(link.label),
     }));
+    if (merged.type === "service") updateCertificateCopy(merged);
     if (merged.type === "service" && isRepairPage(merged.slug)) {
       updateRepairCopy(merged);
     }

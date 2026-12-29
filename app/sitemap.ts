@@ -55,7 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ideal-boiler-repair",
     "/vaillant-boiler-repair",
     "/worcester-bosch-boiler-repair",
-    "/gas-safety-certificate",
     "/boiler-thermostat",
     "/boiler-pressure-dropping",
     "/boiler-keeps-losing-pressure",
@@ -72,6 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   dates.set("/", "2026-12-29");
   dates.set("/pricing", "2026-12-29");
   dates.set("/gas-engineer-london", "2026-12-29");
+  dates.set("/gas-safety-certificate", "2026-12-29");
   dates.set("/landlord-gas-safety-certificate", "2026-12-29");
   return Array.from(paths, (path) => ({
     lastModified: dates.get(path),

@@ -461,6 +461,16 @@ for (const suffix of ["", "-camden", "-islington"]) {
   assert.ok(landlord.includes('href="/gas-engineer-london#after-gas-safety-check"'));
 }
 assert.match(pageOutput("gas-safety-certificate"), /href="\/gas-engineer-london#gas-turned-off"/);
+for (const slug of ["gas-safety-certificate", "landlord-gas-safety-certificate"]) {
+  const output = pageOutput(slug);
+  assert.equal((output.match(/id="repair-after-check"/g) || []).length, 1);
+  assert.ok(output.includes('href="#repair-after-check"'));
+  assert.ok(output.includes('href="/contact?service=' + slug + '#request"'));
+  assert.ok(output.includes('href="https://www.hse.gov.uk/gas/'));
+  assert.ok(output.includes(slug.startsWith("landlord")
+    ? 'href="/pricing#servicing-prices"'
+    : 'href="/boiler-repair#repair-cost"'));
+}
 const examples =
   london.match(/<section [^>]*id="london-repairs"[\s\S]*?<\/section>/)?.[0] ?? "";
 assert.equal((examples.match(/<article\b/g) ?? []).length, 3);
