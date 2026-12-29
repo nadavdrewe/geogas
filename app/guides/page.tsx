@@ -40,7 +40,7 @@ const GuidesPage = async () => {
           crumb="Guides"
           title="Heating &amp; gas"
           accent="guides"
-          text="Find a service, look up a boiler fault or learn what to expect from an engineer’s visit."
+          text="Find a repair, check prices or look up a boiler fault. Browse by topic or search for your area."
         />
         <GuideIndex
           sections={sections.map(({ title, description, pages }) => ({
@@ -48,8 +48,9 @@ const GuidesPage = async () => {
             description,
             pages: pages.map(({ slug, linkTitle }) => ({ slug, linkTitle })),
           }))}
-        />
-        <StoryRow selection="guides" />
+        >
+          <StoryRow selection="guides" />
+        </GuideIndex>
       </main>
     </SeoSiteShell>
   );

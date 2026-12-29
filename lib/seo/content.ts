@@ -2,6 +2,7 @@ import { updateCertificateCopy } from "./certificatePages";
 import { updateBoroughCopy } from "./boroughCopy";
 import { updateFaultGuide } from "./faultGuideCopy";
 import { cache } from "react";
+import { issues, issuePath } from "@/lib/comics";
 import { isRepairPage, updateRepairCopy } from "./repairPages";
 import boilerSeed from "@/content/services/boiler-repair.json";
 import camdenSeed from "@/content/location-services/boiler-repair-camden.json";
@@ -462,7 +463,10 @@ export const getSeoHubSections = async () => {
       title: "Core Services",
       description:
         "Arrange repairs, servicing, installation or a landlord safety check.",
-      pages: index.byType.service,
+      pages: [
+        { slug: "gas-engineer-london", linkTitle: "Gas repairs in London" },
+        ...index.byType.service,
+      ],
     },
     {
       title: "Local engineers",
@@ -496,7 +500,35 @@ export const getSeoHubSections = async () => {
         { slug: "gas-supplier-london", linkTitle: "Who is my gas supplier in London?" },
       ],
     },
-  ].filter((section) => section.pages.length > 0);
+    {
+      title: "Prices & bookings",
+      description: "Check a rate, compare cover or request a visit.",
+      pages: [
+        { slug: "pricing", linkTitle: "Prices and call-out rates" },
+        { slug: "services", linkTitle: "All services, including plumbing and drains" },
+        { slug: "contracts", linkTitle: "Home cover plans" },
+        { slug: "contact", linkTitle: "Contact us or book a visit" },
+        { slug: "faq", linkTitle: "Frequently asked questions" },
+        { slug: "help-and-advice", linkTitle: "Heating help and advice" },
+        { slug: "about", linkTitle: "Meet the team and check our registration" },
+        { slug: "", linkTitle: "Geo Gas Services homepage" },
+      ],
+    },
+    {
+      title: "Everyday Heroes",
+      description: "Read the team’s comic adventures.",
+      pages: [
+        { slug: "comics", linkTitle: "All comics" },
+        ...issues.map((issue) => ({
+          slug: issuePath(issue).slice(1),
+          linkTitle: issue.title,
+        })),
+      ],
+    },
+  ].map((section) => ({
+    ...section,
+    pages: section.pages.filter((page) => !("noindex" in page && page.noindex)),
+  })).filter((section) => section.pages.length > 0);
 };
 
 export const getSeoPageUrl = (slug: string) => `${SEO_COMPANY.siteUrl}/${slug}`;

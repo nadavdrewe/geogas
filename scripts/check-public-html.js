@@ -141,6 +141,9 @@ for (const [source, destination] of Object.entries({
   "/about-us": "/about",
   "/team": "/about#about-team",
   "/our-team": "/about#about-team",
+  "/meet-the-team": "/about#about-team",
+  "/sitemap": "/guides",
+  "/sitemap.html": "/guides",
   "/book": "/contact",
   "/book-now": "/contact",
   "/contact-us": "/contact",
@@ -625,6 +628,15 @@ for (const name of ["index", "gas-engineer-london"]) {
 }
 assert.match(pageOutput("faq"), /id="question-search"/);
 assert.match(pageOutput("guides"), /id="guide-search"/);
+const indexLinks = [...pageOutput("guides").split("</main>")[0].split('id="guide-search"')[1].matchAll(
+  /<a class="seo-page__link" href="([^"]+)"|<a [^>]*href="(\/comics(?:\/[a-z-]+)?)"/g,
+)].map((match) => match[1] || match[2]);
+assert.equal(indexLinks[0], "/gas-engineer-london");
+assert.deepEqual(
+  indexLinks.slice().sort(),
+  [...paths].filter((url) => url !== "/guides").sort(),
+  "The public guide index must link once to every other sitemap page",
+);
 const prices = pageOutput("pricing");
 assert.doesNotMatch(pageOutput("contracts"), /\/info\/price\.txt/);
 assert.match(pageOutput("contracts"), /href="\/pricing#callout-rates"/);

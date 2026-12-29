@@ -8,7 +8,7 @@ import s from "./connections.module.css";
 
 const selections = {
   services: ["garden", "freeze", "match"],
-  guides: ["freeze", "midnight", "call"],
+  guides: issues.map((issue) => issue.art),
   heating: ["freeze"],
 };
 

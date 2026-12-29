@@ -1042,7 +1042,7 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   color: #b60e20;
   flex: none;
 }
-.gg-guide-index h2::before {
+.gg-guide-index .seo-page__card h2::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -1052,7 +1052,7 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   background: var(--red);
   box-shadow: 10px 0 var(--gold);
 }
-.gg-content .gg-guide-index h2 {
+.gg-content .gg-guide-index .seo-page__card h2 {
   font: 400 31px/1.18 var(--display);
   letter-spacing: 0.006em;
   text-transform: uppercase;
@@ -1062,6 +1062,16 @@ body:has(.gg-header) .gg-trades button:focus-visible {
   border-top: 2px solid var(--ink);
   padding: 24px 0 10px;
   border-radius: 0;
+}
+.gg-content .gg-guide-index[data-filtering="true"] .seo-page__card {
+  padding-top: 0;
+  border-top: 0;
+}
+.gg-content .gg-guide-index[data-filtering="true"] .seo-page__links-grid {
+  margin-top: 8px;
+}
+.gg-guide-index[data-filtering="true"] p[role="status"]:not(:empty) {
+  margin-block: 8px;
 }
 :is(.gg-site, .gg-content) .section-links,
 .gg-site .contracts__page-jump {
