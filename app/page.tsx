@@ -1,3 +1,6 @@
+import { londonRates } from "@/lib/repairPricing";
+import JobArt from "@/components/site/JobArt";
+import styles from "./home-repairs.module.css";
 import Reviews from "@/components/site/Reviews";
 import { gasSafe } from "@/lib/companyRegistration";
 import type { Metadata } from "next";
@@ -33,11 +36,13 @@ import { getSiteContent } from "@/lib/siteContent";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { global } = await getSiteContent();
+  const { global, pricingPage } = await getSiteContent();
+  const rates = londonRates(pricingPage);
   return buildPageMetadata({
-    title: "Gas Engineers in London & Sussex | Geo Gas Services",
-    description:
-      "Book a Gas Safe registered engineer for boiler repairs, servicing, installation or landlord gas safety checks in London and Sussex. See rates and 24/7 call-outs.",
+    title: "Gas Repairs & Heating Engineers in London & Sussex | Geo Gas",
+    description: rates
+      ? `Book a Gas Safe registered engineer for gas and boiler repairs in London or Sussex. London labour from ${rates.first} for the first hour including VAT. Parts extra.`
+      : "Book a Gas Safe registered engineer for gas and boiler repairs in London and Sussex. Check call-out rates, servicing and landlord safety checks.",
     path: "/",
     siteUrl: global.siteUrl,
     siteName: global.companyName,
@@ -47,6 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const content = await getSiteContent();
   const company = buildSeoCompanyInfo(content);
+  const rates = londonRates(content.pricingPage);
   return (
     <>
       <HeaderTwo />
@@ -73,8 +79,8 @@ export default async function Home() {
                 Gas engineers in <span>London &amp; Sussex</span>
               </h1>
               <p>
-                Boiler repairs, servicing and plumbing from your local Gas Safe
-                registered team. Available 24/7.
+                Gas and boiler repairs, servicing and plumbing from your local
+                Gas Safe registered team. Call 24/7.
               </p>
               <div className="gg-actions">
                 <RequestLink label="Request a visit" />
@@ -109,7 +115,40 @@ export default async function Home() {
             </Link>
           </div>
         </div>
-        <ServiceGrid />
+        <ServiceGrid>
+          <article
+            id="london-gas-repairs"
+            className={styles.feature}
+            aria-labelledby="home-repair-title"
+          >
+            <div className={`gg-job-art ${styles.art}`}>
+              <JobArt art="gas-engineer" />
+            </div>
+            <div className={styles.copy}>
+              <h3 id="home-repair-title">
+                <Link href="/gas-engineer-london">Gas repairs in London</Link>
+              </h3>
+              <p>Faulty gas appliance, pipework or boiler?</p>
+              {rates ? (
+                <p>
+                  <strong>{rates.first} for the first hour</strong> of labour
+                  ({rates.period}), including VAT. Parts extra.
+                </p>
+              ) : (
+                <p>
+                  Tell us your postcode and the fault so we can confirm the rate.
+                </p>
+              )}
+            </div>
+            <div className={styles.actions}>
+              <RequestLink job="gas-engineer-london" label="Request a repair" />
+              <Link className="gg-text" href="/gas-engineer-london#home-pricing">
+                {rates ? "Estimate the cost" : "Check call-out rates"}{" "}
+                <ArrowRight size={17} aria-hidden />
+              </Link>
+            </div>
+          </article>
+        </ServiceGrid>
         <RateOverview content={content} />
         <ComicsFeature />
         <section
@@ -147,9 +186,15 @@ export default async function Home() {
                 and in Sussex, including Brighton, Hove and Haywards Heath. Call
                 with your postcode to check availability.
               </p>
-              <Link className="gg-text" href="/gas-engineer-london">
-                Gas repairs in London and call-out rates{" "}
-                <ArrowRight size={18} />
+              <p>
+                Read how customers in{" "}
+                <Link href="/gas-engineer-london#repair-w2">W2</Link>,{" "}
+                <Link href="/gas-engineer-london#repair-w9">W9</Link> and{" "}
+                <Link href="/gas-engineer-london#repair-sw15">SW15</Link>{" "}
+                described their boiler, hot water and thermostat repairs.
+              </p>
+              <Link className="gg-text" href="/gas-engineer-london#london-areas">
+                Find a London engineer by borough <ArrowRight size={18} />
               </Link>
             </div>
             <div className="gg-area">
@@ -185,6 +230,24 @@ export default async function Home() {
                 See{" "}
                 <Link href="/pricing">all call-out rates and fixed prices</Link>
                 .
+              </p>
+            </details>
+            <details>
+              <summary>
+                Who can help after an engineer turns my gas off?
+              </summary>
+              <p>
+                If you smell gas or suspect a leak, call the National Gas
+                Emergency Service immediately from a safe place on{" "}
+                <a href="tel:0800111999">0800 111 999</a>.
+              </p>
+              <p>
+                Once the emergency engineer has made things safe, leave the gas
+                off and keep the report. It helps us check which appliance or
+                pipe needs attention.{" "}
+                <Link href="/gas-engineer-london#gas-turned-off">
+                  Find out who handles the repair and what you may have to pay
+                </Link>.
               </p>
             </details>
             <details>

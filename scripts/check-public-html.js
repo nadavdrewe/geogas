@@ -201,6 +201,15 @@ for (const url of locations) {
     assert.match(strip, /href="\/about#gas-safe"/);
     assert.match(html, /href="\/#home-team"/);
     assert.match(html, /id="home-team"/);
+    const feature = html.match(/<article id="london-gas-repairs"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+    assert.match(feature, /href="\/gas-engineer-london">Gas repairs in London/);
+    assert.ok(feature.includes('href="/contact?service=gas-engineer-london#request"'));
+    assert.ok(feature.includes('href="/gas-engineer-london#home-pricing"'));
+    assert.ok(feature.includes('/geo/crew/geo_normal.webp'));
+    assert.ok(html.indexOf('id="london-gas-repairs"') < html.indexOf('class="gg-grid gg-jobs"'));
+    for (const id of ["repair-w2", "repair-w9", "repair-sw15", "london-areas", "gas-turned-off"]) {
+      assert.ok(html.includes('href="/gas-engineer-london#' + id + '"'));
+    }
   }
   if (route === "/about") {
     assert.equal(html.match(/id="about-team"/g)?.length, 1);
@@ -531,6 +540,12 @@ if (londonPrices.includes("estimated labour")) {
   const lowest = Math.min(...bands.map((row) => Number(row[2])));
   const hero = london.match(/<section class="gg-title gg-london gg-burst">([\s\S]*?)<\/section>/)?.[1] ?? "";
   assert.ok(hero.replace(/<!-- -->/g, "").includes("£" + lowest.toFixed(2).replace(/\.00$/, "") + " including VAT"));
+  const home = pageOutput("index").replace(/<!-- -->/g, "");
+  const featured = home.match(/<article id="london-gas-repairs"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+  const first = "£" + lowest.toFixed(2).replace(/\.00$/, "");
+  assert.ok(featured.includes(first + " for the first hour"));
+  assert.ok(featured.includes("including VAT. Parts extra."));
+  assert.ok(home.includes("London labour from " + first));
   assert.match(londonPrices, /including VAT/);
   assert.doesNotMatch(londonPrices, /NaN|Infinity/);
 }

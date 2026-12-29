@@ -63,7 +63,13 @@ const services: {
   },
 ];
 
-export function ServiceGrid({ full = false }: { full?: boolean }) {
+export function ServiceGrid({
+  full = false,
+  children,
+}: {
+  full?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
     <section
       className="gg-wrap gg-section"
@@ -83,6 +89,7 @@ export function ServiceGrid({ full = false }: { full?: boolean }) {
           <ArrowRight size={18} />
         </Link>
       </div>
+      {children}
       <div className="gg-grid gg-jobs">
         {services
           .slice(0, full ? services.length : 6)
