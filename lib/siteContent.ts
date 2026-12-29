@@ -39,7 +39,20 @@ export const getSiteContent = async (): Promise<SiteContent> => {
 
   try {
     const content = await getDatabaseSiteContent();
-    return mergeContent(fallback, content);
+    const merged = mergeContent(fallback, content);
+    // Only migrate the old stock answer. Preserve any custom office wording.
+    const current = fallback.contractsPage.faq.find(
+      (item) => item.question === "Are contract prices on this page the latest live rates?",
+    );
+    if (current) {
+      merged.contractsPage.faq = merged.contractsPage.faq.map((item) =>
+        item.question === current.question &&
+        item.answer === "Yes. The contracts and pricing pages show current rates. You can also view the live price list directly in /info/price.txt."
+          ? current
+          : item,
+      );
+    }
+    return merged;
   } catch {
     return fallback;
   }

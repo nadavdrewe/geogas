@@ -89,6 +89,8 @@ async function check() {
   );
   const question = "How much for a plumber?";
   const first = await ask(question);
+  assert.match(first.text, /£[\d.]+\/hour incl\. VAT/);
+  assert.doesNotMatch(first.text, /price\.txt/);
   const follow = await ask("What about 6:30am?", [
     { role: "user", text: question },
     { role: "assistant", text: first.text },

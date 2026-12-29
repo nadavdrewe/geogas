@@ -15,6 +15,27 @@ export function labour(hourlyPence: number, minutes: number) {
   };
 }
 
+function hourlyPence(price: string) {
+  const match = /^£(\d+(?:\.\d{1,2})?)\s*\+\s*VAT\s*\/\s*hour$/i.exec(
+    price.trim(),
+  );
+  if (!match) return null;
+  const pence = Math.round(Number(match[1]) * 100);
+  return pence > 0 && Number.isSafeInteger(pence) ? pence : null;
+}
+
+// Only convert an explicit plus-VAT hourly rate. Leave fixed jobs and
+// any unrecognised office wording exactly as published.
+export function hourlyTotal(price: string) {
+  const pence = hourlyPence(price);
+  return pence ? labour(pence, 60).total.replace(/\.00$/, "") : null;
+}
+
+export function hourlyLabel(price: string) {
+  const total = hourlyTotal(price);
+  return total ? total + "/hour incl. VAT" : price;
+}
+
 // Never estimate from a rate card with unknown terms, units or VAT treatment.
 export function hourlyBands(
   category: PricingCategory | undefined,
@@ -27,11 +48,9 @@ export function hourlyBands(
     return null;
   const bands = [];
   for (const { period, price } of category.rates) {
-    const match = /^£(\d+(?:\.\d{1,2})?)\s*\+\s*VAT\s*\/\s*hour$/i.exec(
-      price.trim(),
-    );
-    if (!match || !period.trim() || Number(match[1]) <= 0) return null;
-    bands.push({ period, pence: Math.round(Number(match[1]) * 100) });
+    const pence = hourlyPence(price);
+    if (!pence || !period.trim()) return null;
+    bands.push({ period, pence });
   }
   return bands;
 }

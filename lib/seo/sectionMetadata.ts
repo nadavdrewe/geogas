@@ -16,7 +16,7 @@ const snippets = {
   ],
   pricing: [
     "Gas Engineer Call-Out Rates & Boiler Service Prices | Geo Gas",
-    "Check London and Sussex gas engineer rates by time of day, boiler servicing prices, landlord inspection costs and extra appliance charges.",
+    "Compare hourly gas repair rates including VAT in London and Sussex. Estimate labour by visit length and check boiler servicing and landlord inspection prices.",
   ],
   contact: [
     "Book a Gas Engineer in London or Sussex | Geo Gas Services",

@@ -243,7 +243,19 @@ const ContractsContent = () => {
               <h3>{contractsContent.faqTitle}</h3>
               <DisclosureList label="contract questions" items={contractsContent.faq.map((faq) => ({
                 title: faq.question,
-                content: <p>{faq.answer}</p>,
+                content: (
+                  <p>
+                    {faq.answer}
+                    {faq.question === "Are contract prices on this page the latest live rates?" && (
+                      <>
+                        {" "}
+                        <Link className="gg-text" href="/pricing#callout-rates">
+                          Check one-off repair prices
+                        </Link>
+                      </>
+                    )}
+                  </p>
+                ),
               }))} />
             </div>
           </div>

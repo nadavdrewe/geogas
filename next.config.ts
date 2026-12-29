@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   // Exact old paths seen in access logs. Leave unknown URLs as genuine 404s.
   async redirects() {
     return [
+      { source: "/info/price.txt", destination: "/pricing", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/team", destination: "/about#about-team", permanent: true },
@@ -42,6 +43,18 @@ const nextConfig: NextConfig = {
       "/cartoons/van2.jpeg",
     ];
     return [
+      // Keep archived cover terms and text copies available to readers.
+      // Only the current linked brochure should appear in search.
+      ...[
+        "/info/geo-gas-brochure-2026.txt",
+        "/info/GEO%20Gas%20Brochure%202023.txt",
+        "/info/GEO%20Gas%20Brochure%202026.txt",
+        "/info/GEO%20Gas%20Brochure%202023.pdf",
+        "/info/GEO%20Gas%20Brochure%202026.pdf",
+      ].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
       ...artwork.map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=3600" }],

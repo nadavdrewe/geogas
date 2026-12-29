@@ -69,6 +69,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const dates = new Map<string, string>();
   for (const path of updated) dates.set(path, "2026-12-28");
+  dates.set("/", "2026-12-29");
+  dates.set("/pricing", "2026-12-29");
   dates.set("/gas-engineer-london", "2026-12-29");
   dates.set("/landlord-gas-safety-certificate", "2026-12-29");
   return Array.from(paths, (path) => ({

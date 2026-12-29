@@ -1798,7 +1798,7 @@ export const defaultSiteContent: SiteContent = {
       {
         question: "Are contract prices on this page the latest live rates?",
         answer:
-          "Yes. The contracts and pricing pages show current rates. You can also view the live price list directly in /info/price.txt.",
+          "Yes. The monthly prices here are for home cover. If you need a one-off repair, check the hourly call-out rates before requesting a visit.",
       },
       {
         question: "What is the fair call-out value in the brochure terms?",

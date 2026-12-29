@@ -598,6 +598,19 @@ for (const name of ["index", "gas-engineer-london"]) {
 assert.match(pageOutput("faq"), /id="question-search"/);
 assert.match(pageOutput("guides"), /id="guide-search"/);
 const prices = pageOutput("pricing");
+assert.doesNotMatch(pageOutput("contracts"), /\/info\/price\.txt/);
+assert.match(pageOutput("contracts"), /href="\/pricing#callout-rates"/);
+for (const sheet of [pageOutput("index"), prices]) {
+  const rows = sheet.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<!-- -->/g, "");
+  const netPrices = [...rows.matchAll(/£(\d+(?:\.\d{1,2})?) \+ VAT \/ hour/g)];
+  assert.ok(netPrices.length > 0);
+  for (const [rate, net] of netPrices) {
+    const pence = Math.round(Number(net) * 100);
+    const total = ((pence + Math.round(pence / 5)) / 100).toFixed(2).replace(/\.00$/, "");
+    assert.ok(rows.includes("£" + total + " incl. VAT</strong><small>" + rate + "</small>"), rate);
+  }
+  assert.ok(rows.includes('href="/gas-engineer-london#home-pricing"'));
+}
 const plannedRates =
   /<dt>(?:Boiler servicing|Landlord gas inspection)[^<]*<\/dt><dd>[^<]*<\/dd>/gi;
 assert.deepEqual(

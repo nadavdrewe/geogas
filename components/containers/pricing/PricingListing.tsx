@@ -2,7 +2,7 @@
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { requestPath } from "@/components/site/jobs";
 import { needsConfirmation } from "@/lib/pricingHours";
-import { trade } from "@/components/site/RateFinder";
+import { HourlyPrice, trade } from "@/components/site/RateFinder";
 import { priceSections } from "@/lib/priceSections";
 import Link from "@/components/site/SiteLink";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
@@ -26,7 +26,11 @@ export default function PricingListing() {
       </nav>
       <section id="callout-rates">
         <h2>Hourly call-out rates</h2>
-        <p>{prices.description}</p>
+        <p>
+          {prices.description} These hourly prices cover labour. Parts and
+          return visits cost extra. If your visit crosses two time bands, ask
+          us to confirm the total.
+        </p>
         <div className="gg-grid">
           {prices.hourlyCategories.map((c) => {
             const { Icon, job } = trade(c.title);
@@ -40,7 +44,7 @@ export default function PricingListing() {
                   {c.rates.map((r) => (
                     <div key={r.period}>
                       <dt>{r.period}</dt>
-                      <dd>{r.price}</dd>
+                      <HourlyPrice price={r.price} />
                     </div>
                   ))}
                 </dl>

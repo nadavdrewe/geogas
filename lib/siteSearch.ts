@@ -1,6 +1,7 @@
 import { gasEnquiry } from "@/lib/gasEnquiry";
 import { asksForGasSafeCheck, gasSafe } from "@/lib/companyRegistration";
 import { issues, issuePath } from "@/lib/comics";
+import { hourlyLabel } from "@/lib/repairPricing";
 import { priceSections } from "@/lib/priceSections";
 import { customerQuestions } from "@/lib/customerQuestions";
 import type { SiteContent } from "@/data/siteContent";
@@ -259,11 +260,11 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
     },
     {
       id: "page-pricing",
-      title: "Pricing",
+      title: "Price list and hourly rates",
       href: "/pricing",
       category: "Page",
       snippet:
-        "Current call-out rates, service pricing and works charges shown directly on the site.",
+        "Compare hourly rates including VAT, estimate London gas repair labour or find servicing and installation prices.",
       keywords: ["pricing", "cost", "rates", "call-out", "quote"],
     },
     {
@@ -421,7 +422,7 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
       href: "/pricing#callout-rates",
       category: "Pricing",
       snippet: category.rates
-        .map((rate) => `${rate.period}: ${rate.price}`)
+        .map((rate) => `${rate.period}: ${hourlyLabel(rate.price)}`)
         .join(" | "),
       keywords: [category.title, "hourly rates", "pricing", "call-out"],
     });
@@ -505,8 +506,8 @@ const scoreEntry = (
     if (entry.href === "/boiler-installation") score += 22;
   }
   if (
-    /^(price|prices|rates|costs|call[- ]out rates)$/.test(query) &&
-    entry.href === "/pricing"
+    /^(prices?|price list|pricelist|price txt|pricing|rates|costs|call[- ]out rates)$/.test(query) &&
+    entry.id === "page-pricing"
   )
     score += 32;
   if (score && entry.category === "Page") score += 1;

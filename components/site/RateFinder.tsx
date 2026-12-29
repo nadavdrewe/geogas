@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { PricingCategory } from "@/data/siteContent";
+import { hourlyTotal } from "@/lib/repairPricing";
 import { needsConfirmation } from "@/lib/pricingHours";
 import { requestPath } from "./jobs";
 
@@ -22,6 +23,18 @@ export function trade(title: string) {
   if (/drains/i.test(title))
     return { label: title, Icon: Waves, job: "drains" };
   return { label: title, Icon: Wrench, job: "" };
+}
+
+export function HourlyPrice({ price }: { price: string }) {
+  const total = hourlyTotal(price);
+  return total ? (
+    <dd>
+      <strong>{total} incl. VAT</strong>
+      <small>{price}</small>
+    </dd>
+  ) : (
+    <dd>{price}</dd>
+  );
 }
 
 export default function RateFinder({
@@ -62,7 +75,7 @@ export default function RateFinder({
           {category.rates.map(({ period, price }) => (
             <div key={period}>
               <dt>{period}</dt>
-              <dd>{price}</dd>
+              <HourlyPrice price={price} />
             </div>
           ))}
           {needsConfirmation(category) && (
@@ -74,6 +87,13 @@ export default function RateFinder({
             </div>
           )}
         </dl>
+        {current.job === "gas-engineer" && (
+          <p>
+            <Link href="/gas-engineer-london#home-pricing">
+              Estimate a London gas repair by visit length
+            </Link>
+          </p>
+        )}
         <Link
           href={requestPath(current.job)}
           className="gg-text"

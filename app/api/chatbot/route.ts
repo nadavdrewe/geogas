@@ -8,7 +8,7 @@ import {
   serviceForPage,
   serviceForQuestion,
 } from "@/components/chatbot/service";
-import { labour, londonRates } from "@/lib/repairPricing";
+import { hourlyLabel, labour, londonRates } from "@/lib/repairPricing";
 import { jobs, type JobKey } from "@/components/site/jobs";
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
@@ -176,7 +176,7 @@ const buildPricingKnowledgeText = (content: SiteContent): string[] => {
     ...pricing.hourlyCategories.map(
       (category) =>
         `${category.title}. ${category.rates
-          .map((rate) => `${rate.period}: ${rate.price}`)
+          .map((rate) => `${rate.period}: ${hourlyLabel(rate.price)}`)
           .join(". ")}`,
     ),
     `Service pricing. ${pricing.serviceItems
@@ -562,7 +562,7 @@ function quickAnswer(
       const rows = groups.map((c) =>
         [
           c.title,
-          ...c.rates.map((r) => r.period + " — " + r.price),
+          ...c.rates.map((r) => r.period + " — " + hourlyLabel(r.price)),
           ...(needsConfirmation(c) ? ["6am - 7am — ask us to confirm"] : []),
         ].join("\n"),
       );
