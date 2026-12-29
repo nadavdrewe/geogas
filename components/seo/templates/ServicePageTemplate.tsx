@@ -166,8 +166,16 @@ const ServicePageTemplate = async ({
             className="gg-text"
             href="/gas-engineer-london#after-gas-safety-check"
           >
-            Planning a London repair after a landlord check
+            Plan a London repair after a landlord check
           </Link>
+          <p>
+            If the letting agent is arranging access, agree who can approve
+            parts and when the tenant will hear back. Keep a private copy
+            of the repair plan alongside the engineer’s notes.
+          </p>
+          <a className="gg-text" href="/info/london-gas-repair-follow-up.pdf" download>
+            Download the repair follow-up sheet (PDF)
+          </a>
         </section>
       )}
       {page.slug === "landlord-gas-safety-certificate" && (

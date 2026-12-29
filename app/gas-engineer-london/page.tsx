@@ -299,35 +299,50 @@ export default async function London() {
           <div className="gg-wrap gg-section gg-pair">
             <div>
               <span className="gg-label">Landlords and letting agents</span>
-              <h2>Does your gas safety record list a fault?</h2>
+              <h2>Does your gas safety record (CP12) list a fault?</h2>
               <p>
-                Read the defect and the action taken together. For example, if
-                the engineer isolated a boiler, the heating may still be off and
-                the fault may still need a repair. If the record says the fault
-                was fixed during the check, ask the engineer whether anything
-                remains outstanding.
+                A completed check can still leave a repair outstanding. Read
+                the fault alongside the action taken. For example, “boiler
+                isolated” means the engineer cut off its gas supply. It
+                doesn’t tell you the fault was fixed.
               </p>
               <p>
-                Arrange outstanding repairs promptly. Leave unsafe equipment
-                off. If the heating appliance was disconnected, provide
-                emergency heating for your tenant while you arrange repairs.{" "}
+                Arrange repairs promptly. Leave unsafe equipment off until a
+                Gas Safe registered engineer confirms it’s safe to use. If a
+                heating appliance was disconnected, provide emergency heating
+                for your tenant while you arrange repairs.{" "}
                 <a href="https://www.hse.gov.uk/GAS/landlords/dealing.htm">
                   Read the HSE guidance for landlords
                 </a>
                 .
               </p>
+              <p>
+                <a
+                  className="gg-text"
+                  href="/info/london-gas-repair-follow-up.pdf"
+                  download
+                >
+                  Download the repair follow-up sheet (PDF)
+                </a>
+                <br />
+                Print it or fill in a private copy. Use one sheet per fault.
+              </p>
             </div>
             <div>
-              <h3>What to tell us when you book</h3>
+              <h3>Arranging a London repair after a check</h3>
               <p>
-                Give us the London postcode, the appliance or pipework named on
-                the record and the exact fault wording. Tell us if the occupants
-                have heating and hot water, who can let us in and who can
-                approve parts or a return visit.
+                <strong>Before you book</strong> — Give us the London postcode,
+                the appliance or pipework and the exact fault wording. Tell us
+                what’s off, including heating or hot water.
               </p>
               <p>
-                Keep the engineer’s repair notes with your original safety
-                record so you can see which faults were resolved and when.
+                <strong>For the visit</strong> — Agree who can let the engineer
+                in, who can approve parts and when the tenant will get an update.
+              </p>
+              <p>
+                <strong>Afterwards</strong> — Ask what the engineer repaired,
+                what’s safe to use and whether a return visit is needed. Keep
+                the repair notes with the original safety record.
               </p>
               <RequestLink
                 job="gas-engineer-london"

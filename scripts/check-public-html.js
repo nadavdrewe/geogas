@@ -448,7 +448,18 @@ assert.ok(supplier.includes('href="/gas-engineer-london#gas-turned-off"'));
 assert.ok(supplier.includes('id="find-supplier"'));
 assert.ok(london.includes('href="/contact?service=gas-engineer-london#request"'));
 assert.match(london, /id="after-gas-safety-check"/);
-assert.match(pageOutput("landlord-gas-safety-certificate"), /href="\/gas-engineer-london#after-gas-safety-check"/);
+const repairSheet = "/info/london-gas-repair-follow-up.pdf";
+for (const page of [london, pageOutput("landlord-gas-safety-certificate")]) {
+  assert.ok(page.includes('href="' + repairSheet + '"'));
+}
+assert.equal(
+  fs.readFileSync(path.join(__dirname, "..", "public", repairSheet), "ascii").slice(0, 5),
+  "%PDF-",
+);
+for (const suffix of ["", "-camden", "-islington"]) {
+  const landlord = pageOutput("landlord-gas-safety-certificate" + suffix);
+  assert.ok(landlord.includes('href="/gas-engineer-london#after-gas-safety-check"'));
+}
 assert.match(pageOutput("gas-safety-certificate"), /href="\/gas-engineer-london#gas-turned-off"/);
 const examples =
   london.match(/<section [^>]*id="london-repairs"[\s\S]*?<\/section>/)?.[0] ?? "";

@@ -1,3 +1,4 @@
+import Link from "@/components/site/SiteLink";
 import LondonHeatingHelp from "@/components/seo/LondonHeatingHelp";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
@@ -37,6 +38,19 @@ const LocationServicePageTemplate = ({
     >
       <SeoSectionList sections={page.sections} />
       <LondonHeatingHelp page={page} />
+      {page.serviceKey === "landlord-gas-safety-certificate" && (
+        <section className="seo-page__card">
+          <h2>Was a fault found during the check?</h2>
+          <p>
+            Check what the engineer left switched off and whether a repair
+            is still due. If you manage a rental in {page.location}, use our
+            printable sheet to agree access and the next update for the tenant.
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#after-gas-safety-check">
+            Get the repair sheet and arrange a visit
+          </Link>
+        </section>
+      )}
       <SeoReviewsBlock page={page} />
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />

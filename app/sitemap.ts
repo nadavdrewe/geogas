@@ -29,8 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pages.filter((page) => !page.noindex).map((page) => "/" + page.slug),
   ]);
   // Date of the substantive repair content update, never the time of a rebuild.
-  const updated = new Set([
-    "/gas-engineer-london",
+  const updated = [
     "/gas-supplier-london",
     "/boiler-repair",
     "/emergency-boiler-repair",
@@ -57,7 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/vaillant-boiler-repair",
     "/worcester-bosch-boiler-repair",
     "/gas-safety-certificate",
-    "/landlord-gas-safety-certificate",
     "/boiler-thermostat",
     "/boiler-pressure-dropping",
     "/boiler-keeps-losing-pressure",
@@ -68,9 +66,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/boiler-reset-button-not-working",
     "/radiators-not-heating-up",
     "/gas-pressure-regulator",
-  ]);
+  ];
+  const dates = new Map<string, string>();
+  for (const path of updated) dates.set(path, "2026-12-28");
+  dates.set("/gas-engineer-london", "2026-12-29");
+  dates.set("/landlord-gas-safety-certificate", "2026-12-29");
   return Array.from(paths, (path) => ({
-    ...(updated.has(path) ? { lastModified: "2026-12-28" } : {}),
+    lastModified: dates.get(path),
     url: new URL(path, content.global.siteUrl).href,
   }));
 }

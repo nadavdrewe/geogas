@@ -557,7 +557,21 @@ export const searchSiteContent = async (
   const entries = await buildEntries(content);
 
   const intent = gasEnquiry(query);
-  if (!intent && asksForGasSafeCheck(query)) {
+  const repairQuery = query.replace(/[-/]+/g, " ");
+  const afterCheck =
+    (/\b(?:cp ?12|gas safety (?:checks?|records?|certificates?|inspections?))\b/.test(repairQuery) &&
+      /\b(?:faults?|defects?|fail(?:ed|ure)?|repairs?|remedial|unsafe|follow up|isolated|switched off)\b/.test(repairQuery)) ||
+    /\brepair follow up sheet\b/.test(repairQuery);
+  if (!intent && afterCheck) {
+    entries.unshift({
+      id: "cp12-repair",
+      title: "Repairs after a landlord gas safety check (CP12)",
+      href: "/gas-engineer-london#after-gas-safety-check",
+      category: "Guide",
+      snippet:
+        "Check what still needs fixing, download the printable repair follow-up sheet and arrange a London visit.",
+    });
+  } else if (!intent && asksForGasSafeCheck(query)) {
     entries.unshift({
       id: "gas-safe-check",
       title: "Check our Gas Safe registration",
@@ -582,6 +596,7 @@ export const searchSiteContent = async (
       score:
         scoreEntry(entry, query, tokens) +
         (entry.id === "gas-follow-up" ||
+        entry.id === "cp12-repair" ||
         entry.id === "gas-safe-check" ||
         (intent === "meter" && entry.id === "supplier-guide")
           ? 100
