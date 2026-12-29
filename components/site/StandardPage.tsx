@@ -19,7 +19,7 @@ export default async function StandardPage({
   const company = path ? buildSeoCompanyInfo(await getSiteContent()) : null;
   return (
     <>
-      <HeaderTwo />
+      <HeaderTwo job={job} />
       <main className="gg-site">
         {path && company && (
           <SeoStructuredData

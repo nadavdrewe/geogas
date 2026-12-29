@@ -81,7 +81,7 @@ export default async function London() {
   const url = company.siteUrl + path;
   return (
     <>
-      <HeaderTwo />
+      <HeaderTwo job="gas-engineer-london" />
       <main className="gg-site">
         <SeoStructuredData
           items={[

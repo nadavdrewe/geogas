@@ -166,6 +166,24 @@ for (const url of locations) {
   assert.equal(url.origin, canonicalSite, "Mixed sitemap hosts");
   const filename = (route === "/" ? "index" : route.slice(1)) + ".html";
   const html = fs.readFileSync(path.join(root, filename), "utf8");
+  // The two navigation shortcuts should carry the same service as the page.
+  // Mixed-service pages must let the visitor choose.
+  const bodyLinks = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  const services = new Set(
+    [...bodyLinks.matchAll(/href="\/contact\?service=([a-z-]+)#request"/g)]
+      .map((match) => match[1]),
+  );
+  // Reading a fictional incident does not select a job for the visitor.
+  let job = services.size === 1 && !route.startsWith("/comics/")
+    ? [...services][0] : "";
+  if (/^\/gas-engineer-(london|camden|hackney|islington)$/.test(route))
+    job = "gas-engineer-london";
+  if (route === "/contracts") job = "contracts";
+  const booking = job ? "/contact?service=" + job + "#request" : "/contact#request";
+  const visit = html.match(/<a class="gg-mobile-visit"[^>]*href="([^"]+)"/)?.[1];
+  const quick = html.match(/<nav class="gg-search-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  assert.equal(visit, booking, route + " mobile visit");
+  assert.ok(quick.includes('href="' + booking + '"'), route + " quick visit");
   const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
   assert.ok(footer.includes('href="/about#company-details"'), route + " missing company link");
   assert.match(footer, /href="\/about#gas-safe"[^>]*>Gas Safe business (?:<!-- -->)?526079/);

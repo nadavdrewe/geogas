@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import Brand from "@/components/site/Brand";
+import { requestPath } from "@/components/site/jobs";
 import { useSiteContent } from "@/components/providers/SiteContentProvider";
 import { buildSeoCompanyInfo } from "@/lib/seo/company";
 import usePanelFocus from "./usePanelFocus";
@@ -42,7 +43,7 @@ const navigation = [
   ["/contact", "Contact"],
 ];
 
-export default function HeaderTwo() {
+export default function HeaderTwo({ job = "" }: { job?: string }) {
   for (const font of ["manrope", "anton"]) {
     preload("/geo/" + font + ".woff2", {
       as: "font",
@@ -53,6 +54,13 @@ export default function HeaderTwo() {
   const { content } = useSiteContent();
   const company = buildSeoCompanyInfo(content);
   const pathname = usePathname();
+  const visitHref = requestPath(job);
+  const visitLabel =
+    job === "contracts"
+      ? "Ask about cover"
+      : job === "gas-engineer-london" || job === "boiler-repair"
+        ? "Request a repair"
+        : "Request a visit";
   const [menu, setMenu] = useState(false);
   const [hazard, setHazard] = useState(false);
   const [search, setSearch] = useState(false);
@@ -175,10 +183,10 @@ export default function HeaderTwo() {
             </button>
             <Link
               className="gg-mobile-visit"
-              href="/contact#request"
+              href={visitHref}
               onClick={() => setMenu(false)}
             >
-              Request a visit <ArrowUpRight size={18} />
+              {visitLabel} <ArrowUpRight size={18} />
             </Link>
             <nav aria-label="Mobile navigation">
               {links([["/", "Home"], ...serviceLinks.slice(0, 2)])}
@@ -244,7 +252,7 @@ export default function HeaderTwo() {
                   ["/pricing", "Prices"],
                   ["/comics", "Comics"],
                   ["/landlord-gas-safety-certificate", "Landlord checks"],
-                  ["/contact#request", "Request a visit"],
+                  [visitHref, visitLabel],
                 ])}
               </nav>
             )}

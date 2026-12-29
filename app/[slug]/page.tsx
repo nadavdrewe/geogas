@@ -63,7 +63,7 @@ const SeoPageRoute = async ({ params }: SeoPageRouteProps) => {
       : page;
 
   return (
-    <SeoSiteShell>
+    <SeoSiteShell job={job}>
       <SeoPageRenderer company={company} page={linkedPage} />
     </SeoSiteShell>
   );
