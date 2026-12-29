@@ -1,3 +1,4 @@
+import { requestPath } from "@/components/site/jobs";
 import { gasEnquiry } from "@/lib/gasEnquiry";
 import { asksForGasSafeCheck, gasSafe } from "@/lib/companyRegistration";
 import { issues, issuePath } from "@/lib/comics";
@@ -139,6 +140,14 @@ const buildSeoEntries = (pages: SeoPage[]): SearchEntry[] => {
 
 const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
   const entries: SearchEntry[] = [
+    {
+      id: "plumbing-enquiry",
+      title: "Request a plumber",
+      href: requestPath("plumbing"),
+      category: "Service",
+      snippet: "Tell us about the leaking pipe, dripping tap or faulty toilet and give us your postcode.",
+      keywords: ["plumbers", "plumbing"],
+    },
     {
       id: "supplier-guide",
       title: "Who is my gas supplier in London?",
@@ -457,6 +466,37 @@ const buildEntries = async (content: SiteContent): Promise<SearchEntry[]> => {
   return entries;
 };
 
+// Local modifiers alone do not identify a boiler brand or a borough.
+// Keep specific terms so a named appliance, area or urgent job wins.
+const serviceDestination = (query: string, entries: SearchEntry[]) => {
+  const subject = query
+    .replace(/-/g, " ")
+    .replace(/\b(?:local|near me|in|greater|the)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const area = subject.match(/\b(camden|hackney|islington)\b/)?.[1];
+  const service = subject
+    .replace(/\b(?:london|sussex|camden|hackney|islington)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const localPage = (slug: string) => {
+    const local = "/" + slug + "-" + area;
+    return area && entries.some((entry) => entry.href === local)
+      ? local
+      : "/" + slug;
+  };
+  if (/^(?:gas )?boiler repairs?$/.test(service)) return localPage("boiler-repair");
+  if (/^(?:gas )?boiler servic(?:es?|ing)$/.test(service))
+    return localPage("boiler-service");
+  if (/^(?:emergency|urgent) boiler repairs?$/.test(service))
+    return localPage("emergency-boiler-repair");
+  if (/^plumb(?:ers?|ing)$/.test(service)) return requestPath("plumbing");
+  if (/^gas (?:repairs?|engineers?)$/.test(service))
+    return !area && /\blondon\b/.test(subject)
+      ? "/gas-engineer-london"
+      : localPage("gas-engineer");
+};
+
 const scoreEntry = (
   entry: SearchEntry,
   query: string,
@@ -536,7 +576,12 @@ const dedupeAndDiversify = (results: SearchResult[]): SearchResult[] => {
     if (titleSeen >= 2) continue;
 
     const hrefSeen = hrefCount.get(result.href) ?? 0;
-    const hrefLimit = result.category === "Page" ? 4 : 8;
+    const service = ["Service", "Service Page", "Location Page", "Brand Page"];
+    const hrefLimit = service.includes(result.category)
+      ? 1
+      : result.category === "Page"
+        ? 4
+        : 8;
     if (hrefSeen >= hrefLimit) continue;
 
     titleCount.set(titleKey, titleSeen + 1);
@@ -591,11 +636,22 @@ export const searchSiteContent = async (
         "Leave the supply off. Check the report to see whether the gas network, your supplier or a Gas Safe registered engineer should handle the repair.",
     });
   }
+  const preferred = serviceDestination(query, entries);
+  if (/^gas (?:cooker|hob) (?:fitters?|installation|fitting)(?: near me| in london| london)?$/.test(query)) {
+    entries.unshift({
+      id: "appliance-enquiry",
+      title: "Ask about fitting a gas cooker or hob",
+      href: requestPath("gas-engineer"),
+      category: "Service",
+      snippet: "Send the appliance model and postcode so the team can confirm whether they can take on the job.",
+    });
+  }
   const rankedResults = entries
     .map((entry) => ({
       ...entry,
       score:
         scoreEntry(entry, query, tokens) +
+        (entry.id === "appliance-enquiry" || entry.href === preferred ? 40 : 0) +
         (entry.id === "gas-follow-up" ||
         entry.id === "cp12-repair" ||
         entry.id === "gas-safe-check" ||

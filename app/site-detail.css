@@ -1265,6 +1265,13 @@ body:has(.gg-header) .gg-trades button:focus-visible {
 .gg-site .site-search__results-head h2 span {
   color: #b61221;
 }
+.gg-site .site-search__list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gg-site .site-search__item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .gg-site .site-search__item h3 {
   letter-spacing: -0.025em;
   line-height: 1.3;
