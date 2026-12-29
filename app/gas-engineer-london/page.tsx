@@ -31,7 +31,7 @@ function repairDescription(
     return (
       "Gas repairs in London from " +
       rates.first +
-      " including VAT for the first hour of labour. Parts extra. Estimate your visit and book a Gas Safe registered engineer."
+      " including VAT for the first hour of labour. Parts extra. Add a parts quote and compare call-out times with our calculator."
     );
   return "Book a Gas Safe registered engineer for gas repairs in London. Check call-out prices, request a boiler repair or call 24/7 for urgent heating faults.";
 }
@@ -167,9 +167,10 @@ export default async function London() {
               .
             </p>
             <p>
-              For a breakdown, tell us whether you’ve lost heating, hot water or
-              both, the boiler make and any fault code. For a landlord check,
-              include the appliance count and renewal date.
+              For a boiler breakdown, tell us whether you’ve lost heating, hot
+              water or both. Include the make and any fault code on the display.
+              Already have a price for parts?{" "}
+              <a href="#repair-estimate">Add it to the labour estimate</a>.
             </p>
             <p>
               Booking for a London flat? Include the flat number, who can let us

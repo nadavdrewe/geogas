@@ -1,3 +1,4 @@
+import { repairCalculator } from "@/lib/repairSearch";
 import { requestPath } from "@/components/site/jobs";
 import { gasEnquiry } from "@/lib/gasEnquiry";
 import { asksForGasSafeCheck, gasSafe } from "@/lib/companyRegistration";
@@ -474,6 +475,8 @@ const serviceDestination = (query: string, entries: SearchEntry[]) => {
     .replace(/\b(?:local|near me|in|greater|the)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  if (/\btrvs?\b/.test(subject)) return "/thermostatic-radiator-valve";
+  if (/\bprv\b/.test(subject)) return "/pressure-relief-valve";
   const area = subject.match(/\b(camden|hackney|islington)\b/)?.[1];
   const service = subject
     .replace(/\b(?:london|sussex|camden|hackney|islington)\b/g, "")
@@ -608,6 +611,7 @@ export const searchSiteContent = async (
     (/\b(?:cp ?12|gas safety (?:checks?|records?|certificates?|inspections?))\b/.test(repairQuery) &&
       /\b(?:faults?|defects?|fail(?:ed|ure)?|repairs?|remedial|unsafe|follow up|isolated|switched off)\b/.test(repairQuery)) ||
     /\brepair follow up sheet\b/.test(repairQuery);
+  const estimate = repairCalculator(query);
   if (!intent && afterCheck) {
     entries.unshift({
       id: "cp12-repair",
@@ -624,6 +628,14 @@ export const searchSiteContent = async (
       href: gasSafe.instructions,
       category: "Page",
       snippet: `Look up business number ${gasSafe.number} for Geo Gas Services London Ltd and check your engineer’s individual licence.`,
+    });
+  } else if (!intent && estimate) {
+    entries.unshift({
+      id: "repair-estimate",
+      title: estimate.title,
+      href: "/" + estimate.slug + estimate.anchor,
+      category: "Guide",
+      snippet: "Compare call-out times and add a parts quote to the estimated labour cost including VAT.",
     });
   }
   if (intent === "follow-up") {
@@ -653,6 +665,7 @@ export const searchSiteContent = async (
         scoreEntry(entry, query, tokens) +
         (entry.id === "appliance-enquiry" || entry.href === preferred ? 40 : 0) +
         (entry.id === "gas-follow-up" ||
+        entry.id === "repair-estimate" ||
         entry.id === "cp12-repair" ||
         entry.id === "gas-safe-check" ||
         (intent === "meter" && entry.id === "supplier-guide")

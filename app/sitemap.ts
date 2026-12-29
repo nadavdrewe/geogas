@@ -52,7 +52,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ideal-boiler-repair",
     "/vaillant-boiler-repair",
     "/worcester-bosch-boiler-repair",
-    "/boiler-thermostat",
     "/boiler-pressure-dropping",
     "/boiler-keeps-losing-pressure",
     "/boiler-making-noise",
@@ -65,6 +64,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const dates = new Map<string, string>();
   for (const path of updated) dates.set(path, "2026-12-28");
+  for (const slug of [
+    "boiler-diverter-valve",
+    "boiler-expansion-vessel",
+    "pressure-relief-valve",
+    "thermostatic-radiator-valve",
+    "boiler-thermostat",
+  ])
+    dates.set("/" + slug, "2026-12-29");
   dates.set("/gas-engineer", "2026-12-29");
   dates.set("/boiler-repair", "2026-12-29");
   dates.set("/emergency-boiler-repair", "2026-12-29");

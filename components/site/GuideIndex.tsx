@@ -1,5 +1,6 @@
 "use client";
 
+import { repairCalculator } from "@/lib/repairSearch";
 import EmergencyNotice from "@/components/site/EmergencyNotice";
 import type { ReactNode } from "react";
 import { gasEnquiry } from "@/lib/gasEnquiry";
@@ -19,7 +20,12 @@ type Topic = {
 // Common customer terms that don't appear in the published link titles.
 const aliases: Record<string, string> = {
   "gas-engineer-london":
-    "gas engineers pipe pipework pipes appliances repair costs prices rates call out estimate",
+    "gas engineers pipe pipework pipes appliances repair costs prices rates call out estimate calculator parts and labour quote vat",
+  "thermostatic-radiator-valve": "trv trvs valve head price cost replacement",
+  "pressure-relief-valve": "boiler prv discharge price cost replacement",
+  "boiler-expansion-vessel": "price cost replacement",
+  "boiler-diverter-valve": "price cost replacement",
+  "boiler-thermostat": "room thermostat price cost replacement",
   "gas-engineer": "gas engineers repairs",
   "boiler-repair": "boiler repairs",
   "emergency-boiler-repair": "urgent boiler repairs",
@@ -49,6 +55,7 @@ export default function GuideIndex({
   const filtering = !!query.trim();
   const hazard = gasEmergency(query);
   const enquiry = hazard ? undefined : gasEnquiry(query);
+  const calculator = hazard || enquiry ? undefined : repairCalculator(query);
   const matches = hazard
     ? []
     : sections
@@ -59,6 +66,7 @@ export default function GuideIndex({
           pages: pages.filter(({ linkTitle, slug }) => {
             if (enquiry === "meter") return slug === "gas-supplier-london";
             if (enquiry === "follow-up") return slug === "gas-engineer-london";
+            if (calculator) return slug === calculator.slug;
             const topic = Object.keys(aliases).find(
               (key) => slug === key || slug.startsWith(key + "-"),
             );
@@ -144,7 +152,7 @@ export default function GuideIndex({
                     href={
                       enquiry === "follow-up"
                         ? "/gas-engineer-london#gas-turned-off"
-                        : `/${slug}`
+                        : "/" + slug + (calculator?.anchor ?? "")
                     }
                     className="seo-page__link"
                   >
@@ -153,8 +161,9 @@ export default function GuideIndex({
                         ? "After an engineer has turned off your gas"
                         : enquiry === "meter"
                           ? "Gas meter problems and how to find your supplier"
-                          : linkTitle.charAt(0).toUpperCase() +
-                            linkTitle.slice(1)}
+                          : (calculator?.title ??
+                            linkTitle.charAt(0).toUpperCase() +
+                              linkTitle.slice(1))}
                     </span>
                     <ArrowRight size={18} aria-hidden="true" />
                   </Link>

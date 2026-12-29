@@ -1,3 +1,4 @@
+import { partQuote } from "@/lib/seo/partQuotes";
 import Link from "@/components/site/SiteLink";
 import { SeoCompanyInfo } from "@/lib/seo/company";
 import SeoBulletPanel from "@/components/seo/SeoBulletPanel";
@@ -13,7 +14,11 @@ type PartGuidePageTemplateProps = {
   page: PartGuidePage;
 };
 
-const PartGuidePageTemplate = ({ company, page }: PartGuidePageTemplateProps) => {
+const PartGuidePageTemplate = ({
+  company,
+  page,
+}: PartGuidePageTemplateProps) => {
+  const quote = partQuote(page.slug);
   return (
     <SeoPageScaffold
       company={company}
@@ -21,19 +26,27 @@ const PartGuidePageTemplate = ({ company, page }: PartGuidePageTemplateProps) =>
       summaryTitle="Component guide"
       summaryItems={[
         { label: "Replacement cost", value: page.replacementCost },
-        { label: "DIY repair", value: page.diyAllowed ? "Limited safe checks only" : "Engineer only" },
+        {
+          label: "DIY repair",
+          value: page.diyAllowed ? "Limited safe checks only" : "Engineer only",
+        },
         { label: "Safety", value: page.safetyWarning },
       ]}
-      sidebarExtra={<SeoBulletPanel items={page.symptoms} title="Signs it may have failed" />}
+      sidebarExtra={
+        <SeoBulletPanel
+          items={page.symptoms}
+          title="Signs it may have failed"
+        />
+      }
     >
       <SeoSectionList sections={page.sections} />
       {page.slug === "gas-pressure-regulator" && (
         <section className="seo-page__card">
           <h2>Who is arranging the repair?</h2>
           <p>
-            If an engineer has already visited, check the notice for the name
-            of the organisation handling the work. When you call, tell us
-            whether the notice mentions the meter, pipework or an appliance.
+            If an engineer has already visited, check the notice for the name of
+            the organisation handling the work. When you call, tell us whether
+            the notice mentions the meter, pipework or an appliance.
           </p>
           <Link className="gg-text" href="/gas-engineer-london#gas-turned-off">
             Check the next steps after a gas shut-off in London
@@ -53,6 +66,18 @@ const PartGuidePageTemplate = ({ company, page }: PartGuidePageTemplateProps) =>
           </Link>
         </section>
       )}
+      {quote && (
+        <section className="seo-page__card" id="repair-quote">
+          <h2>{quote.heading}</h2>
+          <p>{quote.detail}</p>
+          <p>
+            <Link href={"/" + quote.related}>{quote.label}</Link>
+          </p>
+          <Link className="gg-text" href="/gas-engineer-london#repair-estimate">
+            Estimate a London gas repair with parts and labour
+          </Link>
+        </section>
+      )}
       <SeoFaqBlock faq={page.faq} />
       <SeoInternalLinks links={page.internalLinks || []} />
       <SeoCtaStrip company={company} cta={page.cta} />
@@ -61,4 +86,3 @@ const PartGuidePageTemplate = ({ company, page }: PartGuidePageTemplateProps) =>
 };
 
 export default PartGuidePageTemplate;
-

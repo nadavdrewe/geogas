@@ -525,6 +525,21 @@ for (const [source, id] of [
 ]) {
   assert.ok(pageOutput(source).includes('href="/gas-engineer-london#' + id + '"'), source);
 }
+const partsQuestions = new Set();
+for (const slug of ["boiler-thermostat", "boiler-diverter-valve", "boiler-expansion-vessel", "pressure-relief-valve", "thermostatic-radiator-valve"]) {
+  const guide = pageOutput(slug);
+  assert.ok(datedPages.has("/" + slug));
+  assert.ok(guide.includes('href="#repair-quote"') && guide.includes('id="repair-quote"'));
+  assert.ok(guide.includes('href="/gas-engineer-london#repair-estimate"'));
+  const faq = guide.match(/<section [^>]*id="page-faq"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(faq && !faq.includes("Can this part always be repaired"), slug);
+  partsQuestions.add(faq);
+}
+assert.equal(partsQuestions.size, 5);
+assert.ok(london.includes('id="repair-estimate"'));
+for (const html of [london, pageOutput("boiler-repair"), pageOutput("emergency-boiler-repair")]) {
+  if (html.includes("estimated labour")) assert.ok(html.includes("Parts including VAT (£, optional)"));
+}
 const londonPrices = london.match(/<section [^>]*id="home-pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
 assert.match(londonPrices, /href="\/contact\?service=gas-engineer-london#request"/);
 assert.doesNotMatch(londonPrices, /gg-trades|service=(?:plumbing|drains)#/);

@@ -5,13 +5,25 @@ const pounds = new Intl.NumberFormat("en-GB", {
   currency: "GBP",
 });
 
-export function labour(hourlyPence: number, minutes: number) {
+export const formatPence = (pence: number) => pounds.format(pence / 100);
+
+// Work in whole pence and add a customer-supplied inclusive price only once.
+export function quotedParts(input: string) {
+  const amount = input.trim().replace(/^£\s*/, "");
+  if (!/^(?:\d{1,6}|\d{1,3},\d{3})(?:\.\d{1,2})?$/.test(amount))
+    return null;
+  const [whole, fraction = ""] = amount.replace(",", "").split(".");
+  return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+}
+
+export function labour(hourlyPence: number, minutes: number, partsPence = 0) {
   const net = Math.round((hourlyPence * minutes) / 60);
   const vat = Math.round(net * 0.2);
   return {
-    net: pounds.format(net / 100),
-    vat: pounds.format(vat / 100),
-    total: pounds.format((net + vat) / 100),
+    net: formatPence(net),
+    vat: formatPence(vat),
+    total: formatPence(net + vat),
+    combined: formatPence(net + vat + partsPence),
   };
 }
 
@@ -65,6 +77,7 @@ export function londonRates(pricing: SiteContent["pricingPage"]) {
   return {
     bands,
     period: lowest.period,
+    lowestPence: lowest.pence,
     first: labour(lowest.pence, 60).total.replace(/\.00$/, ""),
     extra: labour(lowest.pence, 15).total.replace(/\.00$/, ""),
     ninety: labour(lowest.pence, 90).total.replace(/\.00$/, ""),

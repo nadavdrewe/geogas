@@ -147,6 +147,8 @@ export function RateOverview({
                 <strong>{rates.period} · {rates.first} for the first hour</strong>{" "}
                 including VAT, then {rates.extra} per extra 15 minutes. A
                 90-minute visit at this rate costs {rates.ninety} in labour.
+                If your parts quote is £45 including VAT, that brings the
+                estimate to {labour(rates.lowestPence, 90, 4500).combined}.
               </p>
               <table className="gg-repair-bands">
                 <caption>Gas and boiler labour including VAT</caption>
@@ -179,10 +181,10 @@ export function RateOverview({
           </Link>
         </div>
         {london ? (
-          <div className="gg-repair-quote">
+          <div className="gg-repair-quote" id="repair-estimate">
             {rates ? (
               <>
-                <h3>Estimate your gas repair labour</h3>
+                <h3>Gas repair cost calculator</h3>
                 <LabourEstimate bands={rates.bands} />
               </>
             ) : (

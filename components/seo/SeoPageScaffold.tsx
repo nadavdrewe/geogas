@@ -1,3 +1,4 @@
+import { partQuote } from "@/lib/seo/partQuotes";
 import { heatingHelp } from "./LondonHeatingHelp";
 import { boilerCover } from "./BoilerCover";
 import { isRepairPage } from "@/lib/seo/repairPages";
@@ -46,6 +47,9 @@ const SeoPageScaffold = ({
     ...(page.type === "service" &&
     (isRepairPage(page.slug) || page.slug === "gas-engineer")
       ? [{ href: "#local-visits", label: "London areas and Sussex visits" }]
+      : []),
+    ...(page.type === "part_guide" && partQuote(page.slug)
+      ? [{ href: "#repair-quote", label: "Check a repair quote" }]
       : []),
     ...(certificate
       ? [{ href: "#repair-after-check", label: "Fault on your report?" }]

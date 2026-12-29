@@ -670,6 +670,9 @@
   color: var(--soft);
   font-size: 14px;
 }
+.gg-repair-quote {
+  scroll-margin-top: 150px;
+}
 .gg-repair-quote h3 {
   margin-bottom: 16px;
 }
